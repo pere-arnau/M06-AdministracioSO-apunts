@@ -4,7 +4,7 @@
 
 Guia de consulta del CFGS ASIX (curs 2026-27). La RA6 tracta la **convivència** dels sistemes lliures (Ubuntu, Proxmox, TrueNAS) i propietaris (Windows Server 2025, Windows 11) del PR1: per què hi són tots dos, com es comprova que es veuen a la xarxa i com **comparteixen recursos** (l'NFS de còpies del TrueNAS, les carpetes SMB del WS1, el portapapers i les carpetes de VirtualBox) amb els permisos que toquen. **No substitueix la rúbrica oficial ni les indicacions del professorat.**
 
-Versió 1.0 · 11/12/2026 · També la tens en PDF: [`pdf/PR1_M06_RA6_Guia.pdf`](pdf/PR1_M06_RA6_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
+Versió 1.1 · 15/12/2026 · També la tens en PDF: [`pdf/PR1_M06_RA6_Guia.pdf`](pdf/PR1_M06_RA6_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
 
 ## Índex
 

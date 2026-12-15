@@ -8,7 +8,7 @@
 
 **Què demana la rúbrica:** *especifica els serveis (i els sistemes en què funcionen) que permeten compartir recursos en xarxa a la infraestructura de l'empresa. Descriu breument la seva utilitat.*
 
-La rúbrica demana brevetat («a la Perogrullo»): una frase per servei que digui **per a què serveix**. El que compta és que **no te'n deixis cap** i que la taula quadri amb el que tens muntat.
+La rúbrica demana una descripció concreta de la funció de cada servei en el Projecte, sense formulacions genèriques ni tautològiques. Cal incloure-hi **tots** els serveis de compartició desplegats, i la taula ha de ser coherent amb la configuració real de la infraestructura.
 
 ## Com trobar-los tots
 
