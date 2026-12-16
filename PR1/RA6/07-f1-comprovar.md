@@ -8,9 +8,15 @@
 
 **Què demana la rúbrica:** *comprova el funcionament de tots els serveis instal·lats.*
 
-Que un servei estigui **actiu al servidor** no vol dir que **funcioni per al client**: el tallafoc, el DNS, els permisos o el camí poden fallar pel camí. La prova bona es fa **des del client que el fa servir** i, si pot ser, des d'un **sistema diferent** del servidor.
+### Què és
 
-## Una prova per servei *[FICTÍCIA]*
+Has de **provar cada servei de compartició des d'un client**, si pot ser d'un **sistema operatiu diferent** del servidor.
+
+Que un servei estigui **engegat al servidor** no vol dir que **funcioni per al client**: el tallafoc, el DNS o els permisos poden fallar. La prova bona és la que fa el client que el fa servir.
+
+### Com es fa al PR1
+
+#### Una prova per servei *[FICTÍCIA]*
 
 | Servei | Des de | Prova | Resultat esperat |
 |---|---|---|---|
@@ -26,7 +32,7 @@ Que un servei estigui **actiu al servidor** no vol dir que **funcioni per al cli
 | TFTP | UD1 o el portàtil | `tftp 192.168.6X.14 -c get ipxe.efi` (paquet `tftp-hpa`) | Es descarrega el fitxer |
 | HTTP d'arrencada | WC1 o UD1 | `curl -I http://192.168.6X.14/` | `HTTP/1.1 200 OK` |
 
-## SMB des de Linux: la prova heterogènia
+#### SMB des de Linux: la prova heterogènia
 
 UD1 és al domini (RA1), així que pot llegir la carpeta del WS1 amb **Kerberos**, sense escriure cap contrasenya:
 
@@ -39,7 +45,7 @@ smbclient -L ws1.grupX.xxx.yyy --use-kerberos=required   # llista els recursos (
 
 O al gestor de fitxers d'Ubuntu: *Altres ubicacions → Connecta al servidor* → `smb://ws1.grupX.xxx.yyy/Software$`.
 
-## NFS des de Windows (opcional)
+#### NFS des de Windows (opcional)
 
 Windows 11 i Windows Server porten un **client NFS** (només **NFSv3**) com a característica opcional:
 
@@ -50,7 +56,7 @@ mount.exe -o anon \\<IP_SERVIDOR>\mnt\<pool>\<dataset> N:
 
 Al PR1, **WC1 no ha de poder muntar l'NFS de còpies** (b.1). Si ho vols provar, fes-ho amb un altre dataset de proves, mai obrint el de les còpies.
 
-## Errors habituals
+### Errors habituals
 
 - Mirar l'estat al servidor (`systemctl status`, la web) i donar-ho per bo.
 - Provar des del mateix servidor (`localhost` sempre funciona).

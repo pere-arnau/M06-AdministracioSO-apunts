@@ -6,9 +6,18 @@
 
 > **Què has de saber:** Instal·lar Ansible a US1, preparar els clients, escriure l'inventari i els playbooks i desplegar-ho tot amb una ordre.
 
-Els quatre apartats I.2–I.5 demanen **Ansible**: US1 és el **controlador** (i client d'ell mateix) i US2, US3 i US4 són **clients**. Aquesta pàgina explica la part comuna; les pàgines següents, els serveis de cada màquina.
+### Què és
 
-## Què és Ansible
+**Ansible** configura màquines a distància des d'un **controlador**, connectant-s'hi per SSH. Al PR1:
+
+- **US1** és el **controlador** (i també es configura a ella mateixa).
+- **US2**, **US3** i **US4** són els **clients**.
+
+Aquesta pàgina explica la part comuna; les pàgines següents expliquen els serveis de cada màquina.
+
+### Com es fa al PR1
+
+#### Què és Ansible
 
 **Ansible** configura màquines **per SSH**, sense instal·lar cap agent als clients (només cal SSH i Python). Des del **controlador** (US1) llegeix:
 
@@ -17,7 +26,7 @@ Els quatre apartats I.2–I.5 demanen **Ansible**: US1 és el **controlador** (i
 
 Els mòduls d'Ansible són **idempotents**: si la màquina ja està com cal, no fan res. Per això pots executar el mateix playbook vint vegades. La segona execució ha d'acabar amb `changed=0`: és la prova que la provisió és neta.
 
-## Vagrant i Ansible: dues capes
+#### Vagrant i Ansible: dues capes
 
 | Capa | Qui la fa | Què fa | Per què aquí |
 |---|---|---|---|
@@ -26,7 +35,7 @@ Els mòduls d'Ansible són **idempotents**: si la màquina ja està com cal, no 
 
 Si ja tens els serveis instal·lats amb els scripts de shell de la RA2 i **es despleguen sols**, també val (criteri del professorat), sempre que Ansible funcioni a cada màquina i hi apliqui com a mínim el playbook comú (les còpies de d.2) i el de comprovació. Passar els serveis a playbooks és el que recomanem.
 
-## La carpeta del projecte
+#### La carpeta del projecte
 
 ```text
 pr1-vagrant/
@@ -43,7 +52,7 @@ pr1-vagrant/
     └── claus/                 # la crea la provisió (NO al repositori)
 ```
 
-## Capa 1: preparar els clients i el controlador
+#### Capa 1: preparar els clients i el controlador
 
 `provision/ansible-client.sh` (a les quatre màquines):
 
@@ -76,7 +85,7 @@ install -D -m 644 /vagrant/ansible/inventari.ini /etc/ansible/hosts
 
 Per què es copien `ansible.cfg` i l'inventari a `/etc/ansible/`: si el portàtil és Windows, la carpeta `/vagrant` es veu amb permisos 777, i **Ansible no llegeix un `ansible.cfg` d'una carpeta on tothom pot escriure** (per seguretat).
 
-## L'inventari i la configuració
+#### L'inventari i la configuració
 
 `ansible/inventari.ini`:
 
@@ -107,7 +116,7 @@ host_key_checking = False             ; laboratori: amb destroy + up, les claus 
 interpreter_python = auto_silent
 ```
 
-## Primeres ordres (dins d'US1, com a usuari `ansible`)
+#### Primeres ordres (dins d'US1, com a usuari `ansible`)
 
 ```bash
 vagrant ssh us1
@@ -118,7 +127,7 @@ ansible clients -a "uptime"               # una ordre a les tres màquines
 ansible-inventory --graph                 # l'inventari en forma d'arbre
 ```
 
-## Els playbooks
+#### Els playbooks
 
 `ansible/site.yml`:
 
@@ -171,7 +180,7 @@ ansible-inventory --graph                 # l'inventari en forma d'arbre
       changed_when: false
 ```
 
-## Desplegar-ho tot
+#### Desplegar-ho tot
 
 Des del **portàtil**, a la carpeta del projecte:
 
@@ -186,7 +195,7 @@ Al final, Ansible mostra el **resum** (*PLAY RECAP*): per a cada màquina, `ok`,
 
 **La prova final de tots els apartats I:** `vagrant destroy -f`, `vagrant up`, `vagrant provision us1 --provision-with desplegament` i, sense tocar res més, tot funciona.
 
-## Errors típics
+### Errors habituals
 
 | Símptoma | Causa | Solució |
 |---|---|---|

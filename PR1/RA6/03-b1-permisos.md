@@ -8,9 +8,18 @@
 
 **Què demana la rúbrica:** *especifica i aplica els permisos d'accés a cada recurs compartit en xarxa de la infraestructura de l'empresa.*
 
-Dues parts: **especificar** (una taula que diu qui hi pot entrar i què hi pot fer) i **aplicar** (la configuració real al servidor). La demostració bona sempre en té dues: **qui hi pot entrar ho aconsegueix** i **qui no hi ha d'entrar, no pot**.
+### Què és
 
-## Els mecanismes de cada sistema
+Per a cada **recurs compartit** del projecte has de decidir **qui hi pot entrar** i **què hi pot fer** (llegir o escriure). Té dues parts:
+
+1. **Especificar:** una taula amb qui pot entrar a cada recurs i amb quins permisos.
+2. **Aplicar:** configurar-ho de veritat al servidor.
+
+Ho demostres amb una **prova positiva** (qui hi pot entrar, hi entra) i una **negativa** (qui no hi ha d'entrar, no pot).
+
+### Com es fa al PR1
+
+#### Els mecanismes de cada sistema
 
 | Recurs | Capa 1: qui pot connectar-se | Capa 2: què hi pot fer |
 |---|---|---|
@@ -20,7 +29,7 @@ Dues parts: **especificar** (una taula que diu qui hi pot entrar i què hi pot f
 | TFTP d'US4 | Xarxa on escolta (Host-Only) | `tftpd-hpa --secure`: només el directori `/srv/tftp`, lectura |
 | Web d'arrencada (US3, US4) | Xarxa on escolta | Permisos dels fitxers (`www-data` només llegeix) |
 
-## Model de taula *[FICTÍCIA]*
+#### Model de taula *[FICTÍCIA]*
 
 | Recurs | Servidor | Qui hi accedeix | Permís | Mecanisme | Qui **no** hi accedeix (prova negativa) |
 |---|---|---|---|---|---|
@@ -29,7 +38,7 @@ Dues parts: **especificar** (una taula que diu qui hi pot entrar i què hi pot f
 | `compartida` (VirtualBox) | Portàtil | UD1 (grup `vboxsf`) i WC1 | Lectura i escriptura | Carpeta de VirtualBox + grup | Un usuari d'UD1 fora de `vboxsf` |
 | `/srv/tftp` | US4 | Clients PXE de la Host-Only | Lectura | `--secure` | Escriure-hi (`tftp put`) |
 
-## Aplicar-ho: NFS
+#### Aplicar-ho: NFS
 
 Al TrueNAS, *Shares → Unix (NFS) Shares* → l'exportació de `BackUps` → *Edit*:
 
@@ -44,7 +53,7 @@ sudo mount -t nfs 192.168.15X.101:/mnt/backups/BackUps /mnt/prova
 # mount.nfs: access denied by server while mounting ...   ← és el resultat esperat
 ```
 
-## Aplicar-ho: SMB a WS1
+#### Aplicar-ho: SMB a WS1
 
 ```powershell
 Get-SmbShare -Name 'Software$' | Format-List Name, Path, Description
@@ -62,7 +71,7 @@ Test-Path '\\ws1\Software$\7z-x64.msi'                     # True: pot llegir
 New-Item '\\ws1\Software$\prova.txt'                       # Accés denegat: no pot escriure
 ```
 
-## Errors habituals
+### Errors habituals
 
 - NFS sense *Hosts* ni *Networks*: obert a tota la xarxa, i el recurs conté **còpies amb secrets**.
 - `Everyone` amb control total al recurs SMB «perquè funcioni».

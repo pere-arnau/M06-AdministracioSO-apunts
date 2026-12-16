@@ -4,11 +4,11 @@
 
 [Inici](README.md)
 
-Aquest resum recull en poques pàgines el que has de saber i fer a la RA2. Per a cada apartat tens el detall a la [wiki](README.md).
+Aquest resum recull en poques pàgines el que has de saber i fer a la RA2. Tens la teoria completa a la pàgina de [teoria](01-processos-serveis.md) i el detall de cada apartat a la [wiki](README.md).
 
 ## La idea en un paràgraf
 
-La RA2 és el **gruix del primer projecte**. Has de demostrar que **tots els serveis de xarxa** de la infraestructura **s'engeguen sols** (apartats d), **funcionen per als clients després d'un reinici** (apartats g) i estan **documentats amb les seves dependències** (apartats i), en cinc entorns: el **portàtil** (WS1, WC1, UD1, UD2), **Vagrant** (US1–US4), el **CPD Proxmox**, **AWS** i **Isard**. A més, has de demostrar que **apagar el Proxmox** atura ordenadament les VM i el servidor físic (e.1 i g.6). I tot això és **administració de processos**: cada servei és un procés amb un PID, un pare, un estat i un lloc a la seqüència d'arrencada.
+Un **servei** és un **procés** que s'executa en segon pla i espera peticions. A la RA2 has de demostrar que **tots els serveis de xarxa** del PR1 **s'engeguen sols** (apartats d), **funcionen per als clients després de reiniciar** (apartats g) i estan **documentats amb les seves dependències** (apartats i). Ho fas en cinc entorns: el **portàtil**, **Vagrant** (la part més important), el **CPD Proxmox**, **AWS** i **Isard**. També has de demostrar que, en **apagar el Proxmox**, les màquines s'aturen en ordre i el servidor s'apaga (e.1 i g.6).
 
 ## Vagrant, el centre de la RA
 
@@ -25,24 +25,22 @@ Tots els serveis s'han d'instal·lar **des del Vagrantfile** (provisió), no a m
 
 | Concepte | En una frase |
 |---|---|
-| Procés · PID · PPID | Programa en execució; el seu número; el número del seu pare. |
-| Dimoni / servei | Procés en segon pla que espera peticions (`named`, `apache2`, `dhcpd`). |
-| Estats | R en execució · S dorm (normal en un servei) · D espera de disc · T aturat · Z zombi. |
-| Fil | Part d'un procés que s'executa i en comparteix la memòria (`NLWP` a `ps`). |
-| nice | Prioritat de −20 (més) a +19 (menys); per defecte 0. |
-| Senyals | SIGHUP recarregar · SIGTERM acabar bé · SIGKILL matar. |
-| start / enable | Engegar ara / engegar a cada arrencada. Necessites les dues. |
-| reload / restart | Rellegir la configuració (mateix PID) / aturar i tornar a engegar (PID nou). |
-| systemd · unitat | PID 1 de Linux i la descripció d'un servei (`.service`). |
-| critical-chain | `systemd-analyze critical-chain <servei>`: què ha esperat un servei per arrencar. |
-| /proc/&lt;PID&gt; | Els processos vistos com a fitxers: estat, ordre, fitxers oberts. |
-| Box · provisió | Imatge base de Vagrant · script que configura la VM. *Once* per defecte. |
-| Reserva DHCP | Adreça fixa per a una MAC concreta. |
-| Transferència de zona | El DNS secundari copia la zona del primari quan puja el serial. |
-| Proxy invers | Rep les peticions i les passa a un servidor intern. |
-| onboot · startup | A Proxmox: arrencar amb el node i en quin ordre. |
-| IPMI | Gestió del servidor físic encara que estigui apagat. |
-| Elastic IP | IP pública fixa d'AWS. |
+| Procés i PID | Un programa en execució i el número que l'identifica. |
+| Dimoni o servei | Un procés en segon pla que espera peticions (DNS, web, DHCP). |
+| Estats | Un procés pot estar en execució, preparat, bloquejat (esperant) o acabat. |
+| Fil | Una part d'un procés que fa una feina i en comparteix la memòria. |
+| Prioritat (nice) | Quins processos tenen preferència: de −20 (més) a 19 (menys). |
+| Senyals | Missatges a un procés: SIGTERM (acaba bé), SIGKILL (força), SIGHUP (rellegeix la configuració). |
+| start i enable | `start` engega el servei ara; `enable` fa que s'engegui sol en arrencar. Calen les dues. |
+| systemd | El primer procés de Linux (PID 1), que engega i controla els serveis. |
+| Registres | On queda escrit què ha fet cada servei: `journalctl` (Linux) i Visor d'esdeveniments (Windows). |
+| Vagrant i provisió | Vagrant crea les màquines des d'un fitxer; la provisió és l'script que les configura. |
+| Reserva DHCP | El DHCP dona sempre la mateixa adreça a una MAC concreta. |
+| DNS secundari | Una còpia del DNS primari que continua responent si el primari cau. |
+| Proxy invers | Un servidor que rep les peticions web i les passa a un altre servidor intern. |
+| Ordre d'arrencada | A Proxmox, quines màquines arrenquen primer i en quin ordre s'aturen. |
+| IPMI | Permet veure i controlar un servidor físic a distància, encara que estigui apagat. |
+| Elastic IP | L'adreça IP pública fixa d'AWS. |
 
 ## Ports que has de conèixer
 

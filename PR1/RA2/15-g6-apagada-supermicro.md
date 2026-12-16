@@ -6,9 +6,15 @@
 
 > **Què has de saber:** Demostrar per IPMI que el servidor físic s'apaga quan s'apaga Proxmox.
 
-L'e.1 comprova que les **VM** s'aturen ordenadament. El g.6 comprova el pas següent: que, en acabar, **el servidor físic Supermicro s'apaga** de veritat (l'alimentació queda tallada), com a conseqüència de l'apagada de Proxmox.
+### Què és
 
-### IPMI: veure el servidor sense ser-hi davant
+A e.1 has comprovat que les màquines virtuals s'aturen bé. A g.6 comproves el pas següent: que, en acabar, **el servidor físic s'apaga de veritat**.
+
+Com que el servidor és al CPD, ho comproves a distància amb **IPMI**, una connexió especial que permet veure si el servidor està engegat encara que el sistema estigui apagat.
+
+### Com es fa al PR1
+
+#### IPMI: veure el servidor sense ser-hi davant
 
 El Supermicro té un controlador **BMC** amb **IPMI**: una petita placa amb xarxa pròpia que funciona encara que el servidor estigui apagat. Permet consultar l'estat de l'alimentació, el registre d'esdeveniments del maquinari (**SEL**) i obrir una consola remota. La IP de l'IPMI es va configurar en preparar el servidor (Extra.3).
 
@@ -23,7 +29,7 @@ ipmitool -I lanplus -H <IP_IPMI> -U <usuari> -E sel elist | tail -5
 
 També ho pots veure a la **interfície web de l'IPMI** (`https://<IP_IPMI>`): estat de l'alimentació i *Event Log*.
 
-### La prova
+#### La prova
 
 1. **Abans**: `chassis power status` → *Chassis Power is on*.
 2. Apaga Proxmox ordenadament (és la mateixa apagada de l'e.1: podeu fer les dues proves alhora).
@@ -33,12 +39,16 @@ També ho pots veure a la **interfície web de l'IPMI** (`https://<IP_IPMI>`): e
 
 ⚠ **No facis servir `chassis power off`** per a la prova: és un tall d'alimentació dur, com desendollar el servidor. El que es vol demostrar és precisament que no cal.
 
-### Si no s'apaga
+#### Si no s'apaga
 
 - Proxmox s'atura però el servidor queda engegat: el sistema no arriba a fer el *power-off* per ACPI; revisa la BIOS.
 - El servidor s'apaga i es torna a engegar sol: revisa la política de *restauració d'alimentació* de la BIOS i del BMC.
 
-**Errors habituals.** Una sola foto del servidor apagat, sense hores. Apagar amb el BMC. Deixar l'IPMI accessible des de la xarxa de l'aula amb la contrasenya per defecte.
+### Errors habituals
+
+- Una sola foto del servidor apagat, sense hores.
+- Apagar amb el BMC.
+- Deixar l'IPMI accessible des de la xarxa de l'aula amb la contrasenya per defecte.
 
 
 ---

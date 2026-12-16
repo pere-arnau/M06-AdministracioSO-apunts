@@ -8,9 +8,15 @@
 
 **Què demana la rúbrica:** *utilitza (com a mínim 1) de les eines d'administració remota subministrades pel mateix sistema operatiu en cada sistema operatiu instal·lat en què s'empra alguna eina d'administració remota.*
 
-«Del mateix sistema» vol dir que **ve amb el sistema** (o és un component oficial seu), no un programa extern. PuTTY, Remmina, WinSCP o MobaXterm són eines **externes** (contingut 4.5): les pots fer servir, però no compten per a c.1.
+### Què és
 
-## Una eina pròpia per sistema
+Cada sistema operatiu porta **les seves pròpies eines** d'administració remota: OpenSSH a Linux, l'Escriptori remot i PowerShell a Windows, la web de Proxmox…
+
+Has de fer servir **com a mínim una eina pròpia de cada sistema**, i provar-la **des d'un altre equip**. Programes externs com PuTTY o Remmina es poden fer servir, però **no compten** per a aquest apartat.
+
+### Com es fa al PR1
+
+#### Una eina pròpia per sistema
 
 | Sistema | Eina pròpia del SO | Com la proves (des d'un altre equip) |
 |---|---|---|
@@ -24,7 +30,7 @@
 
 Per a cada sistema, n'hi ha prou amb **una**; si en fas servir més, millor. La mateixa prova pot servir per a altres apartats (per exemple, l'RDP de WC1 a WS1 també és de d.1, f.3 i g.1).
 
-## Exemples de prova
+#### Exemples de prova
 
 ```bash
 # Des de UD1 o WC1, a US2 (OpenSSH d'Ubuntu)
@@ -41,7 +47,7 @@ Invoke-Command -ComputerName ws1 -ScriptBlock { hostname; (Get-ADDomain).DNSRoot
 
 **`Enter-PSSession` o `Invoke-Command`?** El primer obre una **sessió interactiva** (el prompt canvia a `[ws1]: PS>`); el segon **executa un bloc i torna**, i accepta diverses màquines alhora (`-ComputerName ws1, wc1`).
 
-## Errors habituals
+### Errors habituals
 
 - Presentar PuTTY o Remmina com a eina del sistema.
 - Fer la prova des de la mateixa màquina (`ssh localhost`): no és remota.

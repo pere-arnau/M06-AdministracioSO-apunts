@@ -8,7 +8,15 @@
 
 **Què demana la rúbrica:** *classifica els diferents serveis de xarxa emprats en el projecte, especificant si són orientats a sessió o no.*
 
-## El criteri
+### Què és
+
+Has de fer una **taula amb tots els serveis de xarxa** del projecte i dir, per a cada un, si és **orientat a sessió** o **no**.
+
+La pregunta clau és: **el servidor recorda alguna cosa de mi entre dues peticions?** Si la resposta és sí (SSH, Escriptori remot), és orientat a sessió. Si cada petició va per separat (DNS, DHCP), no ho és. Cada fila ha de tenir una **justificació**.
+
+### Com es fa al PR1
+
+#### El criteri
 
 Pregunta't: **el servidor recorda alguna cosa de mi entre dues peticions?**
 
@@ -17,7 +25,7 @@ Pregunta't: **el servidor recorda alguna cosa de mi entre dues peticions?**
 
 No ho decideix TCP o UDP. HTTP és TCP i no té sessió; NFSv4 manté estat al servidor (fitxers oberts, bloquejos) i NFSv3 no.
 
-## Taula de referència
+#### Taula de referència
 
 Fes-la amb **els serveis que tu has fet servir** a tot el PR1. Aquesta és orientativa:
 
@@ -38,7 +46,7 @@ Fes-la amb **els serveis que tu has fet servir** a tot el PR1. Aquesta és orien
 | SNMP / Zabbix agent | 161 / 10050 | No | Consultes puntuals |
 | IPMI (RMCP+) | 623/UDP | No (consultes) · la consola KVM sí | Les ordres `ipmitool` són puntuals |
 
-## Errors habituals
+### Errors habituals
 
 - Classificar per TCP/UDP.
 - Deixar-se els serveis que no són d'accés remot (DNS, DHCP, TFTP, NFS...): la rúbrica diu **tots** els serveis de xarxa del projecte.

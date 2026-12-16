@@ -6,11 +6,19 @@
 
 > **Què has de saber:** DNS secundari i proxy invers (US2), FOG, NFS i LAMP (US3), iPXE, TFTP, Apache i RADIUS (US4).
 
-Aquestes tres màquines reben la IP per **reserva al DHCP d'US1** i fan servir US1 com a DNS i passarel·la. Per tant, **US1 ha d'estar aixecada abans** (per això va primera al Vagrantfile). Aquesta és la primera dependència que documentaràs a l'i.2.
+### Què és
 
-## US2 · DNS secundari i NGINX com a proxy invers
+Aquestes tres màquines reben la IP del **DHCP d'US1** i fan servir US1 com a DNS i passarel·la. Per això **US1 s'ha d'aixecar primer**.
 
-### DNS secundari
+- **US2**: **DNS secundari** (una còpia del DNS d'US1) i **NGINX** com a proxy invers.
+- **US3**: **FOG** (imatges de disc per xarxa), client **NFS** del TrueNAS i un servidor web amb **PHP i base de dades**.
+- **US4**: arrencada per xarxa (**iPXE** i **TFTP**) perquè UD2, que no té disc, arrenqui un Linux, i **RADIUS**.
+
+### Com es fa al PR1
+
+#### US2 · DNS secundari i NGINX com a proxy invers
+
+##### DNS secundari
 
 US2 té una **còpia** de les zones d'US1, que rep per **transferència de zona** (AXFR). Si US1 cau, US2 continua responent. Segons l'esquema, a més, ha de ser secundari de les zones dels **companys del grup**.
 
@@ -31,7 +39,7 @@ zone "6X.168.192.in-addr.arpa" {
 // zone "<zona_company>" { type secondary; primaries { <IP_US1_company>; }; file "/var/lib/bind/db.<zona_company>"; };
 ```
 
-#### Secundari de les zones dels companys
+###### Secundari de les zones dels companys
 
 Cada company té el seu portàtil amb les mateixes IP que tu a la Host-Only (192.168.6X.11…), així que no hi pots arribar per aquesta xarxa. Hi arribes per la **xarxa Bridge de l'aula**: el seu US1 té una IP de l'aula a l'adaptador Bridge (`enp0s10`, vegeu el client NFS a la pàgina d'US3) i el teu US2 hi surt a través del teu US1, que emmascara per la Bridge.
 
@@ -52,7 +60,7 @@ dig @192.168.6X.12 xxx.yyy SOA +short           # el serial ha de ser el mateix 
 journalctl -u named | grep -i transfer          # "transfer of 'xxx.yyy/IN' from ...: Transfer completed"
 ```
 
-### NGINX com a proxy invers
+##### NGINX com a proxy invers
 
 Un **proxy invers** rep les peticions web dels clients i les passa a un servidor intern. Així el client només veu US2, i US2 decideix on va cada petició.
 
@@ -84,9 +92,9 @@ ps -o pid,ppid,user,cmd -C nginx                  # un procés master (root) i w
 
 El **procés mestre** d'NGINX s'executa com a root (necessita obrir el port 80) i els **workers** com a `www-data`: és un bon exemple de mínim privilegi i de relació pare-fill per a la memòria.
 
-## US3 · FOG, client NFS i Apache2 + MariaDB + PHP
+#### US3 · FOG, client NFS i Apache2 + MariaDB + PHP
 
-### LAMP i phpinfo()
+##### LAMP i phpinfo()
 
 ```bash
 sudo apt-get install -y apache2 mariadb-server php libapache2-mod-php php-mysql
@@ -98,7 +106,7 @@ sudo mysql -e "SELECT VERSION();"
 
 [C] Quan ja ho hagis comprovat, esborra o protegeix `info.php`: mostra molta informació del servidor.
 
-### Client NFS cap al TrueNAS
+##### Client NFS cap al TrueNAS
 
 ```bash
 sudo apt-get install -y nfs-common
@@ -132,7 +140,7 @@ sudo netfilter-persistent save
 
 Després, des d'US3, `ping -c2 <IP_TRUENAS>` i `tracepath <IP_TRUENAS>` (el primer salt ha de ser US1). El professorat us donarà la IP del TrueNAS i us dirà si cal la ruta cap al CPD. Aquesta és una dependència **entre entorns** per a l'i.2: si US1 no té IP a la Bridge, US3 no munta el disc.
 
-### Servidor FOG
+##### Servidor FOG
 
 **FOG** és un servidor per capturar i desplegar imatges de disc per xarxa. Fa servir Apache, MariaDB, PHP, TFTP i NFS: per això conviu amb el LAMP. S'instal·la amb l'script oficial (interactiu, triga una estona):
 
@@ -144,7 +152,7 @@ cd ~/fogproject/bin && sudo ./installfog.sh
 
 Respostes importants: tipus d'instal·lació **Normal**, interfície **la de la Host-Only**, **no** instal·lar el DHCP de FOG (el DHCP és el d'US1). En acabar, obre `http://<IP_US3>/fog/management` i completa l'actualització de la base de dades. Com que l'instal·lador és interactiu, a la provisió de Vagrant pots deixar els paquets previs i documentar la instal·lació del FOG a part. Perquè UD1 arrenqui contra FOG, la seva reserva al DHCP d'US1 porta `next-server <IP_US3>;` i `filename "ipxe.efi";` (o `undionly.kpxe` si arrenca en mode BIOS).
 
-## US4 · iPXE, TFTP, Apache i RADIUS
+#### US4 · iPXE, TFTP, Apache i RADIUS
 
 L'objectiu és que **UD2**, una VM **sense disc**, arrenqui un Puppy Linux per la xarxa:
 
@@ -163,7 +171,7 @@ sequenceDiagram
     Note over UD2: arrenca el Puppy en memòria
 ```
 
-### TFTP
+##### TFTP
 
 ```bash
 sudo apt-get install -y tftpd-hpa ipxe
@@ -175,7 +183,7 @@ sudo systemctl enable --now tftpd-hpa
 
 El paquet `ipxe` d'Ubuntu porta els carregadors ja compilats. L'esquema diu que **`ipxe.efi`** ha d'estar a l'**arrel** del TFTP (arrencada UEFI); `undionly.kpxe` és per si la VM arrenca en mode BIOS.
 
-### Apache amb els fitxers d'arrencada
+##### Apache amb els fitxers d'arrencada
 
 L'esquema demana que l'Apache d'US4 tingui `index.html`, `real_boot_script.php.html` i **Puppy 9.5**. **Els has de crear tu.** Tot va a `provision/fitxers/us4/www/`, que `us4.sh` copia a `/var/www/html/` (així el `vagrant destroy` no ho esborra). La cadena és: el DHCP d'US1 dona `boot.ipxe` → aquest fa `chain` a `real_boot_script.php.html` → aquest carrega el nucli i l'initrd de Puppy.
 
@@ -292,7 +300,7 @@ curl -I http://192.168.6X.14/puppy/initrd.gz     # des d'una altra VM: 200 OK i 
 
 UD2 necessita com a mínim **2 GB de RAM**, perquè Puppy s'executa sencer en memòria. La demo 7 fa tot això pas a pas.
 
-### Opcions del DHCP d'US1 per a UD2
+##### Opcions del DHCP d'US1 per a UD2
 
 A `dhcpd.conf` d'US1 (basat en la guia d'ipxe.org que enllaça l'esquema):
 
@@ -313,7 +321,7 @@ host ud2 {
 }
 ```
 
-### RADIUS amb autenticació local
+##### RADIUS amb autenticació local
 
 ```bash
 sudo apt-get install -y freeradius freeradius-utils

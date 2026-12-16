@@ -8,9 +8,18 @@
 
 **Què demana la rúbrica:** *VirtualBox: configuració i demostració de la còpia bidireccional (portapapers) i les carpetes compartides.* L'esquema demana VirtualBox **amb Guest Additions i extensions**.
 
-**Bidireccional** vol dir **en tots dos sentits**: del portàtil a la VM **i** de la VM al portàtil. I els dos sistemes de convidat del projecte són diferents: **UD1** (Linux) i **WC1** (Windows).
+### Què és
 
-## Les peces
+A **VirtualBox** has de configurar i demostrar dues coses entre el **portàtil** i les màquines virtuals:
+
+- El **porta-retalls compartit**: copiar en un i enganxar a l'altre.
+- Les **carpetes compartides**: una carpeta del portàtil que es veu dins de la màquina virtual.
+
+Ha de funcionar **en tots dos sentits** (bidireccional) i amb les dues màquines del projecte: **UD1** (Linux) i **WC1** (Windows). Cal tenir instal·lades les **Guest Additions**.
+
+### Com es fa al PR1
+
+#### Les peces
 
 | Peça | On s'instal·la | Per a què |
 |---|---|---|
@@ -20,7 +29,7 @@
 
 Les Guest Additions han de ser de la **mateixa versió** que el VirtualBox (`VBoxManage --version` al portàtil).
 
-## 1. Instal·lar les Guest Additions
+#### 1. Instal·lar les Guest Additions
 
 **UD1 (Ubuntu Desktop).** Menú de la finestra de la VM: *Dispositius → Insereix la imatge de CD de les Guest Additions*. Després, al terminal d'UD1:
 
@@ -35,7 +44,7 @@ Les Guest Additions dels repositoris d'Ubuntu (`virtualbox-guest-*`) poden ser d
 
 **WC1 (Windows 11).** El mateix menú → a WC1, obre la unitat de CD → `VBoxWindowsAdditions.exe` → *Següent* fins al final → reinicia.
 
-## 2. El portapapers bidireccional
+#### 2. El portapapers bidireccional
 
 **Gràfic:** VM aturada o engegada → *Configuració → General → Avançat → Porta-retalls compartit:* **Bidireccional** (i, si vols, *Arrossega i deixa anar:* Bidireccional). També al menú *Dispositius* de la VM engegada.
 
@@ -49,7 +58,7 @@ VBoxManage showvminfo "UD1" | grep -i -E 'clipboard|drag'                       
 
 **La prova:** copia un text al portàtil i enganxa'l a la VM; copia un altre text a la VM i enganxa'l al portàtil. A totes dues VM.
 
-## 3. La carpeta compartida
+#### 3. La carpeta compartida
 
 **Gràfic:** *Configuració → Carpetes compartides → +* → *Camí de la carpeta:* una carpeta **concreta** del portàtil (p. ex. `C:\VM\compartida` o `~/VM/compartida`), *Nom:* `compartida`, **Muntatge automàtic** marcat.
 
@@ -71,17 +80,17 @@ echo "des d'UD1" > /media/sf_compartida/des-de-UD1.txt
 
 **La prova:** un fitxer creat al portàtil es veu a la VM, i un de creat a la VM es veu al portàtil. A totes dues VM.
 
-## «Treballa en grup»
+#### «Treballa en grup»
 
 L'apartat G del currículum és *treballar en grup per accedir a sistemes de fitxers des d'equips amb sistemes operatius diferents*. Organitzeu-vos perquè **cada membre** faci alguna de les proves (amb el seu portàtil i les seves VM) i que consti a la memòria qui ha fet què.
 
-## Seguretat
+#### Seguretat
 
 - Comparteix **una carpeta concreta**, mai el disc sencer ni la carpeta d'usuari del portàtil.
 - Si la VM no hi ha d'escriure, marca **Només lectura**.
 - El portapapers bidireccional pot passar contrasenyes d'un costat a l'altre: en una VM sensible, desactiva'l quan no el facis servir.
 
-## Errors habituals
+### Errors habituals
 
 | Símptoma | Causa | Solució |
 |---|---|---|

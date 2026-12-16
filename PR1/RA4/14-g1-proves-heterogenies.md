@@ -8,7 +8,15 @@
 
 **Què demana la rúbrica:** *considerant els tipus de sistemes (propietaris, lliures, servidors, escriptori, mòbils), indica en quins casos accedeix i administra remotament els sistemes d'un tipus des d'un altre sistema d'un altre tipus i explica per què. Indica en quins casos accedeix i administra des d'un sistema del mateix tipus i explica quina seria l'alternativa heterogènia (si existeix).*
 
-## Els tipus de sistemes del PR1
+### Què és
+
+Els sistemes del projecte són de **tipus diferents**: **propietaris** (Windows) o **lliures** (Linux), **servidors**, **escriptoris** o **mòbils**. Un accés és **heterogeni** quan l'origen i el destí són de tipus diferents (per exemple, de Linux a Windows).
+
+Has de fer una **taula origen × destí** amb proves reals i explicar-les. Quan una prova és entre sistemes del mateix tipus, has d'indicar quina seria l'**alternativa heterogènia**.
+
+### Com es fa al PR1
+
+#### Els tipus de sistemes del PR1
 
 | Sistema | Propietari / lliure | Servidor / escriptori / mòbil |
 |---|---|---|
@@ -19,7 +27,7 @@
 | Proxmox VE, TrueNAS | Lliure | Servidor (appliance) |
 | El teu mòbil | Propietari (iOS) o mixt (Android) | Mòbil |
 
-## La matriu: proves reals
+#### La matriu: proves reals
 
 Fes **almenys una prova real** per a cada combinació que facis servir, i marca si és **heterogènia** (tipus diferents) o **homogènia** (el mateix tipus). Per a les homogènies, digues l'**alternativa heterogènia**.
 
@@ -38,11 +46,11 @@ Fes **almenys una prova real** per a cada combinació que facis servir, i marca 
 
 **El mòbil.** Aquest curs, la prova des del mòbil és molt recomanable però no imprescindible per al 3. L'accés més fàcil és el **Proxmox** (té una targeta a la xarxa de l'aula; connecta el mòbil a la wifi que hi arriba) o la instància d'**AWS** (adreça pública). Al mòbil, apps com *Termius* (SSH) o *Windows App* (RDP).
 
-## Per què heterogeni
+#### Per què heterogeni
 
 Una infraestructura real té sistemes de tots els tipus i no sempre tens el mateix sistema a mà: has de poder administrar un Windows des d'un Linux i al revés, i el CPD des del mòbil en una urgència. Els protocols **oberts i estàndard** (SSH, RDP, HTTPS, LDAP/Kerberos) són els que ho fan possible.
 
-## Errors habituals
+### Errors habituals
 
 - **Matriu teòrica sense proves**: cada fletxa ha de tenir la seva captura o sortida.
 - Oblidar les **homogènies** i la seva alternativa.

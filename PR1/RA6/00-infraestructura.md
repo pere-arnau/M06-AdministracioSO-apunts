@@ -1,6 +1,6 @@
 [M06](../../README.md) › **Projecte 1 (PR1)** › [RA6 · Integració de sistemes](README.md)
 
-← Anterior · [Inici](README.md) · [Següent: Teoria →](01-teoria-integracio.md)
+[← Anterior: Teoria](01-teoria-integracio.md) · [Inici](README.md) · [Següent: a.1 →](02-a1-necessitat.md)
 
 # Context · La RA6 dins del PR1: sistemes diferents que comparteixen recursos
 
@@ -73,4 +73,4 @@ El TrueNAS guarda les còpies de tot el grup. Abans de tocar-ne el pool o els pe
 
 
 ---
-← Anterior · [Inici](README.md) · [Següent: Teoria →](01-teoria-integracio.md)
+[← Anterior: Teoria](01-teoria-integracio.md) · [Inici](README.md) · [Següent: a.1 →](02-a1-necessitat.md)

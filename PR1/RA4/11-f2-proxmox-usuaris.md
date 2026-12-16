@@ -8,7 +8,19 @@
 
 **Què demana la rúbrica:** *crea els comptes d'usuari i grups demanats a Proxmox.* L'esquema del PR1 demana, per a cada Proxmox: **un usuari per cada persona** i **un grup amb permisos d'administrador amb l'usuari `profe`/`profe`**.
 
-## Com funcionen els permisos a Proxmox
+### Què és
+
+El **Proxmox** té els seus propis **usuaris, grups i permisos**. Has de crear:
+
+- **Un usuari per a cada persona** del grup.
+- Un **grup d'administradors** que inclogui l'usuari **`profe`** (contrasenya `profe`).
+- Un **permís** que doni a aquest grup el rol **Administrator**.
+
+Després, cada usuari ha de poder entrar a la web del Proxmox amb el seu nom.
+
+### Com es fa al PR1
+
+#### Com funcionen els permisos a Proxmox
 
 | Peça | Què és | Exemple |
 |---|---|---|
@@ -20,13 +32,13 @@
 
 Fes servir el realm **`pve`**: els usuaris no necessiten compte al Linux del node i no poden entrar per SSH. I dona el permís **al grup**, no a cada usuari: quan entra un company nou, només l'afegeixes al grup.
 
-## Amb la interfície web
+#### Amb la interfície web
 
 1. *Centre de dades → Permisos → **Grups** → Crea*: nom `admins`, comentari *Administradors del grup X*.
 2. *Centre de dades → Permisos → **Usuaris** → Afegeix*: nom `apuig`, realm **Proxmox VE authentication server**, grup `admins`, contrasenya. Repeteix-ho per a cada membre i per a **`profe`** (contrasenya `profe`).
 3. *Centre de dades → **Permisos** → Afegeix → **Permís de grup***: camí `/`, grup `admins`, rol **Administrator**, *Propaga* marcat.
 
-## Amb ordres (shell del node)
+#### Amb ordres (shell del node)
 
 ```bash
 pveum group add admins --comment "Administradors del grup X"
@@ -40,12 +52,12 @@ pveum acl list
 
 `--password` sense valor demana la contrasenya pel teclat (no queda a l'historial). La documentació també mostra la forma curta (`-group`, `-role`).
 
-## Comprovar-ho
+#### Comprovar-ho
 
 - Tanca la sessió i entra amb **cada usuari** (realm *Proxmox VE authentication server*): ha de veure tot el node.
 - `pveum user permissions apuig@pve --path /` mostra els privilegis efectius.
 
-## Seguretat
+#### Seguretat
 
 - `profe/profe` és una contrasenya feble que demana l'esquema per a la correcció: no la facis servir per a res més i no la posis enlloc més.
 - `root@pam` queda només per a emergències. Recomanació: **2FA** (TOTP) als usuaris del grup (*Centre de dades → Permisos → Dos factors*).

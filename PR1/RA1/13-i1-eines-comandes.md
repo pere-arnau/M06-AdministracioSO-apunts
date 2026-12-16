@@ -4,44 +4,56 @@
 
 # i.1 · Eines gràfiques i comandes d'administració
 
-> **Què has de saber:** dcdiag, canvi de nom i nom alternatiu del DC amb netdom, i les consoles MMC.
+> **Què has de saber:** dcdiag, canviar el nom del DC, nom alternatiu i taula de consoles.
 
-L'apartat i.1 té **quatre parts**, que a la rúbrica es diuen a.1, a.2, a.3 i b, i va **sencer**: cal que les quatre parts estiguin fetes, comprovades i comentades. Per a cada comanda has de posar **l'ordre, la sortida en text i un comentari breu**.
+### Què és
 
-### a.1 · Estat del controlador de domini amb `dcdiag`
+L'apartat i.1 té **quatre parts** i s'avalua **sencer**: cal que les quatre estiguin fetes. Per a cada comanda posa **l'ordre, la sortida en text i un comentari breu**.
 
-`dcdiag` fa una bateria de proves al DC i diu si cadascuna passa o falla. Executa'l amb el detall complet:
+### a.1 · Comprovar l'estat del DC amb `dcdiag`
+
+`dcdiag` fa moltes proves al controlador de domini i diu si cadascuna **passa** o **falla**.
 
 ```bat
 dcdiag /v > C:\informes\dcdiag.txt
-dcdiag /test:dns
 ```
 
-No l'enganxis sense llegir-lo. Comenta com a mínim aquestes proves: **Connectivity** (el DC respon pel nom i per LDAP/RPC), **Advertising** (s'anuncia com a DC, KDC, catàleg global...), **NetLogons** (permisos de xarxa correctes), **SYSVOL / FrsEvent / DFSREvent** (la carpeta de directives es comparteix i replica bé), **Services** (els serveis necessaris estan en marxa) i **DNS**. Si alguna prova falla, explica per què i si és esperable (per exemple, avisos de replicació amb un sol DC).
+No l'enganxis sense llegir-lo. Comenta almenys aquestes proves:
 
-### a.2 · Canvi de nom del DC amb `netdom`
+| Prova | Què comprova |
+|---|---|
+| Connectivity | El DC respon per la xarxa |
+| Advertising | El DC s'anuncia com a controlador de domini |
+| NetLogons | Els permisos de xarxa són correctes |
+| SYSVOL | La carpeta de les directives es comparteix bé |
+| Services | Els serveis necessaris estan en marxa |
+| DNS | El DNS del domini funciona |
 
-Canviar el nom d'un DC no és com canviar el d'un equip qualsevol, perquè el nom és a l'AD, al DNS i als SPN de Kerberos. La manera segura és en quatre passos:
+Si alguna prova falla, explica per què (per exemple, és normal que surtin avisos de replicació si només hi ha un DC).
+
+### a.2 · Canviar el nom del DC amb `netdom`
+
+Canviar el nom d'un controlador de domini és delicat, perquè el nom és a l'Active Directory, al DNS i a Kerberos. Es fa en **quatre passos**:
 
 ```mermaid
 flowchart LR
-    A["/add:nou<br/>afegeix el nom nou"] --> B["/makeprimary:nou<br/>el fa principal"]
-    B --> C["Reiniciar"]
-    C --> D["/remove:antic<br/>esborra l'antic"]
+    A["1. Afegir<br/>el nom nou"] --> B["2. Fer-lo<br/>principal"]
+    B --> C["3. Reiniciar"]
+    C --> D["4. Esborrar<br/>el nom antic"]
 ```
 
 ```bat
-netdom computername <nom_actual_FQDN> /add:<nou_FQDN>
-netdom computername <nom_actual_FQDN> /makeprimary:<nou_FQDN>
+netdom computername <nom_actual> /add:<nom_nou>
+netdom computername <nom_actual> /makeprimary:<nom_nou>
 shutdown /r /t 0
-netdom computername <nou_FQDN> /remove:<antic_FQDN>
+netdom computername <nom_nou> /remove:<nom_antic>
 ```
 
-Si **ja vas canviar el nom per la interfície gràfica** abans de promoure, n'hi ha prou de documentar-ho (captura i explicació). **Fes una instantània abans de començar.**
+Si **ja vas canviar el nom per la interfície gràfica** abans de promoure, n'hi ha prou de documentar-ho. **Fes una instantània abans de començar.**
 
-### a.3 · Nom alternatiu del DC
+### a.3 · Afegir un nom alternatiu al DC
 
-Un **nom alternatiu** fa que el DC respongui també a un altre nom, per exemple `dc.grupX.xxx.yyy`. `netdom` el registra al DNS i als SPN.
+Un **nom alternatiu** fa que el DC respongui també a un altre nom, per exemple `dc.grupX.xxx.yyy`.
 
 ```bat
 netdom computername ws1.grupX.xxx.yyy /add:dc.grupX.xxx.yyy
@@ -50,24 +62,24 @@ netdom computername ws1.grupX.xxx.yyy /verify
 nslookup dc.grupX.xxx.yyy        (des de WC1)
 ```
 
-Fes les tres comprovacions (`/enumerate`, `/verify` i `nslookup`): demostren que el nom funciona de debò.
+Les tres últimes ordres demostren que el nom funciona de debò.
 
 ### b · Taula de consoles d'administració
 
-Fes una taula amb **totes les consoles que has fet servir** a la RA1, amb el títol de la finestra, la **ruta absoluta** del fitxer i un resum de la utilitat. Comprova cada ruta amb `where`:
+Fes una taula amb **totes les consoles** que has fet servir, amb el títol de la finestra, la **ruta completa** del fitxer i per a què serveix. Comprova cada ruta amb `where`:
 
 ```bat
-where dsa.msc gpmc.msc dnsmgmt.msc dhcpmgmt.msc dssite.msc domain.msc adsiedit.msc
+where dsa.msc gpmc.msc dnsmgmt.msc dhcpmgmt.msc
 ```
 
-| Títol de la finestra | Ruta absoluta | Utilitat |
+| Títol de la finestra | Ruta | Per a què serveix |
 |---|---|---|
 | Usuaris i equips de l'Active Directory | `C:\Windows\System32\dsa.msc` | Usuaris, grups, equips i UO |
 | Administració de directives de grup | `C:\Windows\System32\gpmc.msc` | Crear, vincular i comprovar GPO |
 | DNS | `C:\Windows\System32\dnsmgmt.msc` | Zones, registres i reenviadors |
 | ... | ... | ... |
 
-*(Les rutes de la taula són un exemple: escriu les que et doni `where` al teu servidor.)*
+*(Les rutes són un exemple: escriu les que et doni `where` al teu servidor.)*
 
 ---
 [← Anterior: h.2](12-h2-client-linux.md) · [Inici](README.md) · [Següent: j.1 →](14-j1-documentacio.md)

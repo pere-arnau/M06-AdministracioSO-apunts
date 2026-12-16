@@ -8,7 +8,15 @@
 
 **Què demana la rúbrica:** *connexió d'accés remot pel port 22 o un altre port redirigint un port remot a un port local (túnel). Per exemple: mostrar el port 8006 de Proxmox com si fos el port 4444 de l'ordinador personal (127.0.0.1:4444).*
 
-## Per què serveix un túnel
+### Què és
+
+Un **túnel SSH** fa passar una connexió **dins d'una connexió SSH xifrada**. Serveix per arribar a un servei que no pots veure directament.
+
+Al PR1, la web del **Proxmox** (port **8006**) l'has de veure al teu navegador com si fos al teu ordinador, a `https://127.0.0.1:4444`. El túnel passa per **US1**, que sí que arriba al Proxmox.
+
+### Com es fa al PR1
+
+#### Per què serveix un túnel
 
 El teu portàtil (o WC1) no sempre arriba directament a un servei: el Proxmox és a la xarxa interna del CPD, o el servei només escolta a `127.0.0.1`, o no vols obrir-ne el port. Si tens accés **SSH** a una màquina que **sí** hi arriba, pots fer passar la connexió **dins del túnel SSH xifrat**.
 
@@ -25,7 +33,7 @@ Els tres extrems que has de saber explicar:
 2. **Pont:** el servidor SSH on et connectes (US1). La connexió fins aquí va xifrada.
 3. **Sortida:** la màquina i el port de destí (`IP_PROXMOX:8006`). **És el pont qui fa aquesta connexió**, i per això el destí s'escriu tal com el veu el pont.
 
-## L'ordre
+#### L'ordre
 
 Des del portàtil o WC1 (Linux, macOS o PowerShell de Windows, tots porten `ssh`):
 
@@ -54,7 +62,7 @@ ssh -N -L 4444:127.0.0.1:8006 apuig@192.168.15X.100
 
 **Sense CPD (per practicar a casa).** El mateix amb un servei de les teves VM: `ssh -N -L 8080:192.168.6X.12:80 apuig@192.168.6X.11` i `http://127.0.0.1:8080` mostra l'NGINX d'US2.
 
-## Com demostrar-ho
+#### Com demostrar-ho
 
 ```bash
 ss -tlnp | grep 4444                              # Linux: el túnel escolta al client
@@ -63,7 +71,7 @@ netstat -ano | findstr 4444                       # Windows: el mateix
 
 A la memòria: l'ordre, la sortida de `ss`/`netstat`, una captura del navegador amb `127.0.0.1:4444` a la barra d'adreces i la web de Proxmox, i el dibuix del túnel amb els tres extrems.
 
-## Errors habituals
+### Errors habituals
 
 | Símptoma | Causa | Solució |
 |---|---|---|

@@ -8,9 +8,16 @@
 
 **Què demana la rúbrica:** *accedeix al recurs NFS de TrueNAS per tal de gestionar els fitxers de còpia de seguretat.*
 
-L'NFS que has creat a l'[e.2](06-e2-nfs-truenas.md) és el destí de les còpies de la **RA3**: les de les VM del CPD (Proxmox, `vzdump`) i les del programari d'US1–US4. Aquí es tracta d'**arribar-hi** des dels sistemes que el fan servir, que el muntatge **torni sol** després de reiniciar i de **gestionar** les còpies.
+### Què és
 
-## Des del Proxmox
+L'NFS **BackUps** que has creat a l'e.2 és on es guarden les **còpies de seguretat** de la RA3. Aquí has de demostrar que hi pots **arribar** i **gestionar les còpies**:
+
+- **Muntar-lo** des del Proxmox i des d'un Linux, i que torni a muntar-se sol després de **reiniciar**.
+- **Llistar**, **comprovar**, **restaurar** i **esborrar** còpies, amb els permisos previstos.
+
+### Com es fa al PR1
+
+#### Des del Proxmox
 
 **Web:** *Centre de dades → Emmagatzematge → Afegeix → NFS* (valors *[FICTÍCIA]*):
 
@@ -31,7 +38,7 @@ ls /mnt/pve/truenas-copies/dump/   # Proxmox el munta sol a /mnt/pve/<ID>
 
 El Proxmox torna a muntar l'emmagatzematge sol quan arrenca: no cal `fstab`.
 
-## Des d'un Linux (US3, o US1–US4)
+#### Des d'un Linux (US3, o US1–US4)
 
 L'esquema posa US3 com a **client NFS** del TrueNAS. A la RA3 (d.2), Ansible ja deixa el muntatge a `/etc/fstab` d'US1–US4; si el fas a mà:
 
@@ -52,7 +59,7 @@ ls /mnt/copies ; findmnt /mnt/copies
 
 **Persistència:** `sudo reboot` i, en tornar, `ls /mnt/copies` ha de funcionar.
 
-## Gestionar les còpies
+#### Gestionar les còpies
 
 | Operació | Proxmox | Linux (US3) |
 |---|---|---|
@@ -65,7 +72,7 @@ ls /mnt/copies ; findmnt /mnt/copies
 
 L'espai és de **10 GB per a tot el grup** (RA3): mira-ho abans de fer còpies noves i esborra les que sobren amb criteri.
 
-## Permisos
+#### Permisos
 
 Recorda la regla de [b.1](03-b1-permisos.md): només els equips autoritzats munten el recurs, i dins d'ells, només root (i qui fa les còpies) hi hauria d'escriure. Un usuari normal d'US3 no ha de poder esborrar les còpies:
 
@@ -74,7 +81,7 @@ ls -ld /mnt/copies /mnt/copies/dump
 touch /mnt/copies/prova-usuari      # com a usuari normal: Permission denied (correcte)
 ```
 
-## Errors habituals
+### Errors habituals
 
 | Símptoma | Causa | Solució |
 |---|---|---|

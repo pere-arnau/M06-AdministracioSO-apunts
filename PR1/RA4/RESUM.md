@@ -4,11 +4,11 @@
 
 [Inici](README.md)
 
-Aquest resum recull en poques pàgines el que has de saber i fer a la RA4. Per a cada apartat tens el detall a la [wiki](README.md).
+Aquest resum recull en poques pàgines el que has de saber i fer a la RA4. Tens la teoria completa a la pàgina de [teoria](01-teoria-acces-remot.md) i el detall de cada apartat a la [wiki](README.md).
 
 ## La idea en un paràgraf
 
-La RA4 és **administrar cada sistema del PR1 sense ser-hi davant**: US1–US4 per **SSH amb clau** (les claus dels administradors, desplegades amb **Ansible**), el Proxmox per la **web** (també a través d'un **túnel SSH**), el WS1 per **Escriptori remot**, **PowerShell Remoting**, **OpenSSH** i les **RSAT** de WC1, i tot amb **comptes nominals** (un per persona), el **mínim de permisos** i **canals xifrats**. Has de provar-ho **des d'altres equips**, també **heterogenis** (Linux → Windows, Windows → Linux, el mòbil), i documentar-ho. La regla: **instal·lat ≠ accessible ≠ segur ≠ documentat**.
+**Administrar a distància** vol dir gestionar un equip **sense ser-hi davant**, a través de la xarxa. A la RA4 ho fas amb cada sistema del PR1: les màquines **US1–US4** per **SSH amb clau** (la clau la reparteix **Ansible**), el **Proxmox** per la seva **web** (també a través d'un **túnel SSH**) i el **WS1** per **Escriptori remot**, **PowerShell** i les consoles **RSAT** de WC1. Cada persona entra amb **el seu compte**, amb **els permisos justos**, i les comunicacions van **xifrades**. Ho has de provar **des d'altres equips**, també de sistemes diferents (de Linux a Windows, des del mòbil…), i documentar-ho. Recorda: un servei **instal·lat** encara no és un servei **accessible**, **segur** i **documentat**.
 
 ## Apartats, què fer i com comprovar-ho
 
@@ -36,18 +36,18 @@ La RA4 és **administrar cada sistema del PR1 sense ser-hi davant**: US1–US4 p
 
 | Concepte | En una frase |
 |---|---|
-| Orientat a sessió | El servidor recorda qui ets entre peticions (SSH, RDP). HTTP, DNS i DHCP no. |
-| Parell de claus | Privada (es queda al teu equip) + pública (a `authorized_keys` del servidor). |
-| `known_hosts` | Empremtes dels servidors coneguts: avisa si un servidor canvia. |
-| Túnel `-L` | Port local → pel servidor SSH → destí remot. El destí es veu des del pont. |
-| `sshd -t` / `sshd -T` | Comprova la sintaxi / mostra la configuració efectiva. |
-| NLA | L'Escriptori remot autentica abans de crear la sessió. |
-| Límit de sessions | Windows Server sense RDS: 2 sessions remotes d'administració. |
-| WinRM | PowerShell Remoting (5985/5986). `Enter-PSSession` (sessió) · `Invoke-Command` (ordre). |
-| RSAT | Consoles d'administració de Windows Server al client (WC1). |
-| Realm `pve` / `pam` | Usuari propi de Proxmox / usuari del Linux del node. |
-| ACL de Proxmox | Qui (grup) + rol + camí: `admins` · `Administrator` · `/`. |
-| Fora de banda | IPMI/BMC: arribar al maquinari amb el SO aturat. |
+| Orientat a sessió | El servidor recorda qui ets entre una petició i la següent (SSH, RDP). El DNS i el DHCP no. |
+| Parell de claus | La privada es queda al teu equip; la pública es copia al servidor (`authorized_keys`). |
+| `known_hosts` | La llista de servidors que ja coneixes: SSH avisa si un servidor canvia. |
+| Túnel `-L` | Un port del teu equip porta, dins de l'SSH xifrat, a un servei d'una altra màquina. |
+| `sshd -t` | Comprova que la configuració de l'SSH no té errors abans de reiniciar-lo. |
+| NLA | L'Escriptori remot demana l'usuari i la contrasenya abans de mostrar l'escriptori. |
+| Límit de sessions | Un Windows Server normal accepta 2 sessions d'Escriptori remot alhora. |
+| WinRM | El servei de PowerShell Remoting (ports 5985/5986): executa ordres en un altre equip. |
+| RSAT | Les consoles d'administració de Windows Server instal·lades al client (WC1). |
+| Realm `pve` / `pam` | D'on surt l'usuari de Proxmox: del mateix Proxmox (`pve`) o del Linux (`pam`). |
+| Permís (ACL) de Proxmox | Qui (el grup `admins`) té quin rol (`Administrator`) i on (`/`, tot el servidor). |
+| Fora de banda | Arribar al maquinari encara que el sistema operatiu estigui aturat (IPMI). |
 
 ## Ordres que has de conèixer
 

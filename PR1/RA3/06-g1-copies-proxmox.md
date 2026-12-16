@@ -6,9 +6,13 @@
 
 > **Què has de saber:** Crear amb la interfície web de Proxmox una tasca de còpia periòdica de les VM i contenidors cap a l'NFS del TrueNAS.
 
-L'apartat g.1 és el de les **eines gràfiques** (lletra G de la rúbrica): has de programar la **còpia periòdica de les VM del CPD** amb la **interfície web de Proxmox**. Per dins, Proxmox fa servir l'eina `vzdump` i el dimoni `pvescheduler`.
+### Què és
 
-## Abans de començar: l'espai
+A g.1 programes la **còpia periòdica de les màquines virtuals del CPD** fent servir l'**eina gràfica**: la interfície web de Proxmox. Les còpies es desen al recurs **NFS del TrueNAS**.
+
+### Com es fa al PR1
+
+#### Abans de començar: l'espai
 
 L'esquema dona al TrueNAS un disc de còpies de **10 GB** per grup, i el disc **no es fa més gran**: l'espai és limitat i per això es treballa en grups. Una VM Ubuntu Server comprimida ocupa uns 1–3 GB i un Windows Server, 8 GB o més: **no hi cap una còpia de totes les VM**. Per això part de la feina de g.1 és **triar què es copia** i **demostrar que hi cap**:
 
@@ -24,7 +28,7 @@ espai necessari = (mida còpia USP1 + mida còpia Redmine) x 2 còpies + marge d
 
 Ha de ser més petit que l'espai lliure del disc (`pvesm status`, columna *Available*). Si no hi cap, redueix: treu el Redmine de la tasca o deixa `keep-last=1`, i explica-ho a la memòria.
 
-## 1. Afegir l'NFS del TrueNAS com a emmagatzematge
+#### 1. Afegir l'NFS del TrueNAS com a emmagatzematge
 
 Al TrueNAS (RA6), el recurs NFS de còpies ha de permetre l'accés del node Proxmox amb permisos d'escriptura per a root (*Maproot User* = `root` o *Mapall*). Després, a Proxmox:
 
@@ -39,7 +43,7 @@ Al TrueNAS (RA6), el recurs NFS de còpies ha de permetre l'accés del node Prox
 
 Amb ordres (equivalent): `pvesm add nfs truenas-copies --server <IP_TRUENAS> --export /mnt/<pool>/BackUps --content backup` i `pvesm status` (ha de sortir *active*).
 
-## 2. Crear la tasca de còpia
+#### 2. Crear la tasca de còpia
 
 **Interfície web:** *Centre de dades → Còpia de seguretat → Afegeix*:
 
@@ -59,7 +63,7 @@ Desa-la. La tasca apareix a la llista amb la **propera execució**.
 
 **Prova-la ara:** selecciona la tasca → **Executa ara** (*Run now*). Ves a *Tasques* (a baix de tot) i obre la tasca *Backup Job*: hi veuràs cada convidat amb el seu temps i mida i, al final, *TASK OK*.
 
-## 3. Comprovar que s'ha executat sola
+#### 3. Comprovar que s'ha executat sola
 
 L'endemà de la primera execució programada:
 
@@ -80,11 +84,11 @@ pvesm status                                     # espai total, usat i lliure de
 
 Amb dues còpies de cada convidat, el total que dona `du` és l'espai fix que necessitareu cada dia (la tercera còpia fa esborrar la més antiga).
 
-## 4. Coordinació amb l'apagada (b.1)
+#### 4. Coordinació amb l'apagada (b.1)
 
 La còpia de les 20:00 ha d'acabar abans de l'apagada (simulada) de les 21:00. Mira quant ha trigat l'*Executa ara* (al registre de la tasca) i ajusta l'hora si cal. El guió d'apagada, a més, **espera** si troba una còpia en marxa (pàgina b.1).
 
-## Errors típics
+### Errors habituals
 
 | Símptoma | Causa | Solució |
 |---|---|---|

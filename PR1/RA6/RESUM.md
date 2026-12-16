@@ -4,11 +4,11 @@
 
 [Inici](README.md)
 
-Aquest resum recull en poques pàgines el que has de saber i fer a la RA6. Per a cada apartat tens el detall a la [wiki](README.md).
+Aquest resum recull en poques pàgines el que has de saber i fer a la RA6. Tens la teoria completa a la pàgina de [teoria](01-teoria-integracio.md) i el detall de cada apartat a la [wiki](README.md).
 
 ## La idea en un paràgraf
 
-La RA6 és fer **conviure i compartir recursos** els sistemes lliures (Ubuntu, Proxmox, TrueNAS) i propietaris (Windows Server 2025, Windows 11) del PR1. Has de saber **per què** hi ha de tots dos (a.1), comprovar que **es veuen** per adreça, per nom i per port (c.1), fer l'inventari dels **serveis que comparteixen recursos** (d.1), crear al TrueNAS el recurs **NFS «BackUps» de 10 GB** (e.2) i fer-lo servir des del Proxmox i des d'un Linux per **gestionar les còpies** de la RA3 (g.2), posar **permisos** a cada recurs i demostrar-los amb una prova positiva i una de negativa (b.1), **provar tots els serveis** des dels clients (f.1), fer funcionar el **portapapers i les carpetes de VirtualBox** en tots dos sentits (g.1) i **documentar-ho** tot (h.1). La regla: **compartit ≠ accessible ≠ amb els permisos correctes ≠ persistent ≠ documentat**.
+**Integrar sistemes** vol dir fer que equips amb **sistemes operatius diferents** treballin junts i **comparteixin recursos**. Al PR1 conviuen sistemes **lliures** (Ubuntu, Proxmox, TrueNAS) i **propietaris** (Windows Server 2025, Windows 11). A la RA6 has d'explicar **per què** hi ha de tots dos (a.1), comprovar que **es veuen** entre ells (c.1), fer la llista dels **serveis que comparteixen recursos** (d.1), crear al TrueNAS la carpeta **NFS «BackUps» de 10 GB** (e.2) i fer-la servir per **gestionar les còpies** de la RA3 (g.2), posar **permisos** a cada recurs i provar-los (b.1), **provar tots els serveis** des dels clients (f.1), fer funcionar el **porta-retalls i les carpetes de VirtualBox** en tots dos sentits (g.1) i **documentar-ho** tot (h.1). Recorda: un recurs **compartit** encara no és un recurs **accessible**, amb **els permisos correctes**, **persistent** i **documentat**.
 
 ## Apartats, què fer i com comprovar-ho
 
@@ -30,17 +30,17 @@ L'**e.1** (LUN iSCSI al TrueNAS) està **anul·lat** aquest curs: no es fa, i ta
 
 | Concepte | En una frase |
 |---|---|
-| Escenari heterogeni | Sistemes de famílies diferents que cooperen: necessiten DNS comú, hora sincronitzada i ports oberts. |
-| NFS | Compartició de directoris d'Unix. NFSv4: un sol port, el 2049/TCP. |
-| `sec=sys` | El servidor es creu l'UID del client: per això cal limitar quins equips el munten. |
-| root_squash / Maproot | Què passa amb el root del client al servidor (per defecte, passa a `nobody`). |
-| Pool i dataset | El pool agrupa discos; el dataset és el que es comparteix (mai l'arrel del pool). |
-| SMB | Compartició de Windows (445/TCP). A Linux: `smbclient`, `mount -t cifs`, Samba. |
-| Recurs compartit vs NTFS | S'apliquen tots dos i guanya el més restrictiu. El `$` amaga, no protegeix. |
-| iSCSI | Comparteix un disc sencer (blocs), no fitxers. Anul·lat aquest curs. |
-| Guest Additions | Controladors dins la VM: portapapers, carpetes, resolució. Mateixa versió que VirtualBox. |
-| `vboxsf` | Grup de Linux que pot entrar a les carpetes compartides (`/media/sf_*`). |
-| `_netdev`, `nofail` | Opcions de `fstab` perquè un NFS es munti amb xarxa i no pengi l'arrencada. |
+| Escenari heterogeni | Una xarxa amb sistemes operatius diferents que treballen junts. Necessiten un DNS comú, la mateixa hora i els ports oberts. |
+| NFS | La manera de compartir carpetes de Linux i Unix. Fa servir el port 2049. |
+| Equips permesos (NFS) | L'NFS es fia del client: per això només s'hi deixa entrar els equips que el necessiten. |
+| root_squash / Maproot | El root del client no és root al servidor (per defecte, passa a ser l'usuari `nobody`). |
+| Pool i dataset | Al TrueNAS, el pool agrupa els discos i el dataset és la carpeta que es comparteix. |
+| SMB | La manera de compartir carpetes de Windows (port 445). A Linux: `smbclient`, `mount -t cifs` i Samba. |
+| Permisos del recurs i NTFS | A Windows s'apliquen tots dos i guanya el més restrictiu. El `$` amaga el recurs, però no el protegeix. |
+| iSCSI | Comparteix un disc sencer, no carpetes. Aquest curs no es fa. |
+| Guest Additions | Programes que s'instal·len dins la màquina virtual per tenir porta-retalls i carpetes compartides. |
+| `vboxsf` | El grup de Linux que pot entrar a les carpetes compartides de VirtualBox (`/media/sf_*`). |
+| `_netdev`, `nofail` | Opcions de `/etc/fstab` perquè l'NFS es munti quan hi ha xarxa i, si falla, l'equip arrenqui igualment. |
 
 ## Ordres que has de conèixer
 

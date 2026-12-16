@@ -6,15 +6,19 @@
 
 > **Què has de saber:** Provar des dels clients que els serveis de WS1 funcionen i que UD2 arrenca per xarxa.
 
-### La idea comuna de tots els apartats g)
+### Què és
 
-Els apartats g) demanen **comprovar el funcionament**. Una comprovació bona té tres parts:
+Els apartats **g** demanen **comprovar que els serveis funcionen**. Una bona comprovació:
 
-1. **Des d'un client**, no des del mateix servidor (provar `localhost` no demostra que la xarxa, el tallafoc i el DNS funcionin).
-2. **Després d'un reinici**, perquè la lletra G de la rúbrica parla de la **seqüència d'engegada**: el servei ha d'arrencar sol, en l'ordre correcte.
-3. **Amb la seqüència d'arrencada a la vista**: `systemd-analyze critical-chain <servei>.service` a Linux o l'ordre d'arrencada a Proxmox.
+1. Es fa **des d'un altre equip** (un client), no des del mateix servidor.
+2. Es fa **després d'un reinici**, per veure que el servei torna sol.
+3. Mostra l'**ordre d'arrencada** dels serveis.
 
-### Proves per servei
+A g.1 ho fas amb les màquines del portàtil que no són de Vagrant (WS1, WC1, UD1 i UD2).
+
+### Com es fa al PR1
+
+#### Proves per servei
 
 | Servei (màquina) | Prova | Des d'on | Què has de veure |
 |---|---|---|---|
@@ -25,7 +29,7 @@ Els apartats g) demanen **comprovar el funcionament**. Una comprovació bona té
 | Domini des de Linux | `getent passwd usuari@grupX.xxx.yyy` | UD1 | Retorna l'usuari del domini |
 | Arrencada per xarxa | Engegar UD2 | — | DHCP → TFTP → Puppy (captura de cada pantalla) |
 
-### La seqüència d'arrencada de WS1
+#### La seqüència d'arrencada de WS1
 
 Windows no té `systemd-analyze`, però pots veure quan ha arrencat cada servei al **Visor d'esdeveniments** (*Registres de Windows → Sistema*, origen *Service Control Manager*, esdeveniment **7036**: «el servei X ha entrat en estat d'execució»):
 
@@ -38,7 +42,11 @@ Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Service Control 
 
 Ordena'ls per hora i veuràs que el DNS i AD DS arrenquen abans que Netlogon, que en depèn.
 
-**Errors habituals.** Fer totes les proves des de WS1. WC1 amb un DNS que no és WS1 (no troba el domini, però sí Internet, i sembla que funciona). Captures d'UD2 que no mostren que arrenca per xarxa.
+### Errors habituals
+
+- Fer totes les proves des de WS1.
+- WC1 amb un DNS que no és WS1 (no troba el domini, però sí Internet, i sembla que funciona).
+- Captures d'UD2 que no mostren que arrenca per xarxa.
 
 
 ---

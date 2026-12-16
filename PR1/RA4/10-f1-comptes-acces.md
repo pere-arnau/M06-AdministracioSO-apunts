@@ -8,9 +8,15 @@
 
 **Què demana la rúbrica:** *crea tots els comptes d'usuari necessaris per a l'accés remot previst en el projecte (com a mínim 1).*
 
-El principi és el **mínim privilegi**: cada accés remot es fa amb un compte que és d'**una persona** (o d'**un servei**), i que té els permisos que necessita i prou. Si tothom entra com a `root` o `Administrador`, no saps qui ha fet què i, si algú perd la contrasenya, la perd tot el grup.
+### Què és
 
-## Els comptes del PR1
+Cada accés remot s'ha de fer amb un **compte d'usuari** que sigui d'**una persona** (o d'**un servei**), amb **els permisos justos** (mínim privilegi).
+
+Si tothom entra com a `root` o `Administrador`, no se sap **qui ha fet què**, i si algú perd la contrasenya la perd tot el grup. Has de fer la llista dels comptes del projecte i crear-los.
+
+### Com es fa al PR1
+
+#### Els comptes del PR1
 
 | Compte | Sistema | Tipus | Grup / permisos | Per a què | On es crea |
 |---|---|---|---|---|---|
@@ -23,7 +29,7 @@ El principi és el **mínim privilegi**: cada accés remot es fa amb un compte q
 
 **Comptes que no s'han de fer servir per a l'accés remot habitual:** `root` (SSH tancat amb `PermitRootLogin no`), l'`Administrador` del domini (només per a emergències), `root@pam` de Proxmox (només per a emergències).
 
-## Crear un compte a Linux a mà (si no fas servir el playbook)
+#### Crear un compte a Linux a mà (si no fas servir el playbook)
 
 ```bash
 sudo adduser apuig                    # crea l'usuari, el directori i demana contrasenya
@@ -34,7 +40,7 @@ getent passwd apuig
 
 Amb el playbook de l'a.3 el compte es crea a les quatre màquines alhora i queda documentat al codi: és la manera recomanada.
 
-## Comprovar el mínim privilegi
+#### Comprovar el mínim privilegi
 
 ```bash
 sudo -l -U apuig                      # què pot fer amb sudo

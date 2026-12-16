@@ -8,9 +8,18 @@
 
 **Què demana la rúbrica:** *utilitza tots els comandaments i totes les eines gràfiques necessàries per gestionar correctament els serveis d'accés i d'administració remota necessaris en el projecte.*
 
-A d.1 has deixat els serveis funcionant; aquí es mira que els sàpigues **gestionar**: canviar-ne la configuració amb seguretat, saber **qui hi és connectat**, **expulsar** una sessió, mirar els **registres** i transferir fitxers. Calen **ordres i eines gràfiques**.
+### Què és
 
-## SSH a Linux
+A d.1 has deixat els serveis funcionant. Aquí has de demostrar que els saps **gestionar**, **amb ordres i amb eines gràfiques**:
+
+- **Canviar la configuració** sense quedar-te fora.
+- Saber **qui hi ha connectat** i **tancar una sessió**.
+- Mirar els **registres** (qui ha entrat i quan).
+- **Transferir fitxers**.
+
+### Com es fa al PR1
+
+#### SSH a Linux
 
 | Què | Ordre | Per a què |
 |---|---|---|
@@ -24,7 +33,7 @@ A d.1 has deixat els serveis funcionant; aquí es mira que els sàpigues **gesti
 
 **El procediment segur per canviar la configuració d'SSH:** (1) obre una **segona** sessió i deixa-la oberta; (2) edita el fitxer; (3) `sshd -t`; (4) `systemctl reload ssh`; (5) obre una **tercera** sessió nova per comprovar que pots entrar; (6) només llavors tanca la de reserva.
 
-## Escriptori remot i Windows
+#### Escriptori remot i Windows
 
 | Què | Ordre | Eina gràfica |
 |---|---|---|
@@ -37,17 +46,17 @@ A d.1 has deixat els serveis funcionant; aquí es mira que els sàpigues **gesti
 | Registre d'inicis de sessió | `Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624,4625} -MaxEvents 10` | Visor d'esdeveniments → *Seguretat* (4624 correcte, 4625 error; tipus 10 = remot) |
 | Sessions remotes de PowerShell | `Get-PSSession` · `Remove-PSSession` | — |
 
-## Proxmox (web)
+#### Proxmox (web)
 
 - **Qui hi és i què fa:** el panell inferior *Tasques* i *Registre del clúster*; `journalctl -u pveproxy` per SSH.
 - **Usuaris:** *Centre de dades → Permisos → Usuaris* (activar, desactivar, caducitat) i `pveum user list`.
 - **Consoles de les VM:** botó **Consola** (noVNC) de cada VM.
 
-## Eines gràfiques externes (contingut 4.5)
+#### Eines gràfiques externes (contingut 4.5)
 
 PuTTY (SSH i túnels a Windows), WinSCP (transferència), Remmina (RDP, SSH i VNC des de Linux), MobaXterm. No compten per a c.1, però sí com a eines de gestió per a e.1.
 
-## Taula resum
+#### Taula resum
 
 | Servei | Acció de gestió | Ordre | Eina gràfica | Evidència |
 |---|---|---|---|---|

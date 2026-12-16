@@ -6,14 +6,18 @@
 
 > **Què has de saber:** Validar el calendari, provar la tasca sense apagar el CPD i comprovar les condicions de seguretat.
 
-Una apagada programada mal feta pot apagar el CPD de tot el grup a mitja classe. L'apartat b.2 demana la **comprovació prèvia**: demostrar, **abans** que s'executi de veritat, que la tasca farà el que toca. *[PENDENT DE CONFIRMAR]* Els materials consideren que la comprovació té quatre parts:
+### Què és
 
-1. El **calendari** és el que vols (dies i hora local).
+Una apagada programada mal feta podria apagar el CPD a mitja classe. Per això cal **comprovar-la abans** que s'executi de veritat. La comprovació té quatre parts:
+
+1. El **calendari** és correcte (dies i hora).
 2. La **tasca funciona** (apagada simulada, sense apagar).
-3. Les **condicions** es respecten (no apaga si hi ha una còpia, ni si existeix `/root/NO_APAGAR`).
-4. L'**apagada serà ordenada** i es pot **cancel·lar**.
+3. Les **condicions** es respecten: no apaga si hi ha una còpia en marxa ni si existeix el fitxer `/root/NO_APAGAR`.
+4. L'**apagada seria ordenada** i es pot **cancel·lar**.
 
-## 1. Validar el calendari
+### Com es fa al PR1
+
+#### 1. Validar el calendari
 
 ```bash
 systemd-analyze calendar "Mon..Fri 21:00" --iterations=5
@@ -35,7 +39,7 @@ Normalized form: Mon..Fri *-*-* 21:00:00
 cat /etc/cron.d/apagada-jornada                   # la línia que cron farà servir realment
 ```
 
-## 2. Provar la tasca sense apagar
+#### 2. Provar la tasca sense apagar
 
 Sense paràmetre, el guió fa l'**apagada simulada**: només envia l'avís (`shutdown -k`):
 
@@ -60,7 +64,7 @@ sudo shutdown -c
 
 Posa a la línia temporal **l'hora d'ara més dos minuts** (minut primer, hora després). És la prova que cron executa el guió sol a l'hora indicada. (Amb l'alternativa del timer: `systemd-run --on-calendar="$(date -d '+2 min' '+%F %H:%M')" /usr/local/sbin/apagada-jornada.sh`.)
 
-## 3. Provar les condicions
+#### 3. Provar les condicions
 
 **L'excepció manual:**
 
@@ -81,7 +85,7 @@ journalctl -t apagada-jornada -n 3                # "Còpia (vzdump) en curs: es
 
 Quan la còpia acaba, el guió continua i fa l'avís simulat (treu-lo amb `sudo shutdown -c`). Esborra la còpia de prova des de *local → Còpies de seguretat*.
 
-## 4. Si fos real: apagada ordenada i cancel·lació
+#### 4. Si fos real: apagada ordenada i cancel·lació
 
 ```bash
 sudo shutdown -h +10 "Prova: aquesta apagada es cancel·larà"
@@ -95,11 +99,11 @@ for id in $(qm list | awk 'NR>1 {print $1}'); do echo "VM $id: $(qm config $id |
 for id in $(pct list | awk 'NR>1 {print $1}'); do echo "CT $id: $(pct config $id | grep -E '^(onboot|startup)' | paste -sd' ')"; done
 ```
 
-## 5. La primera execució programada
+#### 5. La primera execució programada
 
 Deixa la línia de `/etc/cron.d/apagada-jornada` i espera a les 21:00 d'un dia feiner. L'endemà, el registre (`journalctl -t apagada-jornada --since yesterday`) és l'evidència de b.1.
 
-## Errors típics
+### Errors habituals
 
 | Símptoma | Causa | Solució |
 |---|---|---|

@@ -4,11 +4,11 @@
 
 [Inici](README.md)
 
-Aquest resum recull en poques pàgines el que has de saber i fer a la RA3. Per a cada apartat tens el detall a la [wiki](README.md).
+Aquest resum recull en poques pàgines el que has de saber i fer a la RA3. Tens la teoria completa a la pàgina de [teoria](01-teoria-automatitzacio.md) i el detall de cada apartat a la [wiki](README.md).
 
 ## La idea en un paràgraf
 
-La RA3 és fer que el sistema **treballi sol**. Per una banda, **planificar tasques**: el Proxmox del grup té programada l'apagada en acabar la jornada (b.1, simulada aquest curs) i ho has comprovat abans (b.2); les màquines fan **còpies de seguretat periòdiques** (d.2 i, amb l'eina gràfica de Proxmox, g.1) i hi ha un **manual** per crear-les i restaurar-les (h.1). Per l'altra, **desplegar automàticament** la infraestructura: el **Vagrantfile** crea US1–US4 amb les quatre xarxes i el pont **br0** (d.1 i I.1), i **Ansible** (controlador a US1) hi instal·la els serveis (I.2–I.5). La regla: **programat ≠ executat ≠ verificat ≠ documentat**.
+**Automatitzar** vol dir fer que l'ordinador faci sol les feines que es repeteixen. A la RA3 ho fas de dues maneres. Primer, **programant tasques**: el Proxmox del grup avisa cada dia a les 21:00 que s'apagaria (b.1, apagada simulada aquest curs), ho comproves abans (b.2), les màquines fan **còpies de seguretat** cada dia (d.2 i g.1) i escrius un **manual** per fer-les i restaurar-les (h.1). Després, **desplegant la xarxa automàticament**: el fitxer **Vagrantfile** crea les quatre màquines US1–US4 amb les seves xarxes (d.1 i I.1) i **Ansible** hi instal·la els serveis (I.2–I.5). Recorda: una tasca **programada** encara no és una tasca **feta**, **comprovada** i **documentada**.
 
 ## Apartats, què fer i com comprovar-ho
 
@@ -38,14 +38,14 @@ La RA3 és fer que el sistema **treballi sol**. Per una banda, **planificar tasq
 | `shutdown -k` | Només envia l'avís: serveix per provar sense apagar. `shutdown -c` cancel·la. |
 | `cron.allow` / `cron.deny` | Qui pot programar tasques. |
 | Programador de tasques | L'eina gràfica de Windows (`taskschd.msc`); amb ordres, `schtasks` i `Register-ScheduledTask`. |
-| vzdump | L'eina de còpies de Proxmox. Mode *snapshot*: sense aturar la VM. |
+| vzdump | L'eina de còpies de Proxmox. Pot fer la còpia sense aturar la màquina. |
 | Retenció | Quantes còpies es guarden (`keep-last=2`). |
 | Restaurar a un ID nou | La manera segura de provar una còpia de VM sense tocar l'original. |
 | Vagrantfile · box · provisió | Fitxer que descriu les VM · imatge base · script que les configura. |
-| br0 | Pont (switch dins d'US1) entre la Interna i el Bridge RJ45. La IP va a br0. |
+| br0 | Un pont: funciona com un switch dins d'US1 que uneix dues xarxes. L'adreça IP es posa a br0. |
 | Mode promiscu | Cal permetre'l (`allow-all`) a les targetes del pont. |
 | Ansible | Configura màquines per SSH des d'un controlador, amb inventari i playbooks. |
-| Idempotència | Executar-ho dues vegades deixa el mateix resultat (`changed=0`). |
+| Idempotència | Si ho executes dues vegades, el resultat és el mateix (la segona vegada surt `changed=0`). |
 
 ## Ordres que has de conèixer
 

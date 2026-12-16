@@ -8,9 +8,15 @@
 
 **Què demana la rúbrica:** *documenta la configuració dels serveis instal·lats a la infraestructura informàtica de l'empresa.*
 
-La pregunta que ha de respondre la documentació: **si demà es perd el TrueNAS (o el WS1), un company podria refer el recurs i tornar-hi a connectar els clients només amb el que has escrit?** Una captura sense explicació no respon aquesta pregunta.
+### Què és
 
-## Una fitxa per recurs
+Has d'escriure una **fitxa per a cada servei de compartició**: servidor, recurs, clients, permisos, opcions, com es munta i com es comprova.
+
+La pregunta que ha de respondre: **si demà es perd el TrueNAS (o el WS1), un company podria refer el recurs i tornar-hi a connectar els clients només amb el que has escrit?** Una captura sense explicació no és suficient.
+
+### Com es fa al PR1
+
+#### Una fitxa per recurs
 
 Model per a l'NFS de còpies *[FICTÍCIA]*:
 
@@ -29,14 +35,14 @@ Model per a l'NFS de còpies *[FICTÍCIA]*:
 
 Fes el mateix per a `Software$` (camí `C:\Software`, permisos del recurs i NTFS, GPO que el fa servir), la carpeta compartida de VirtualBox i els serveis d'arrencada.
 
-## Bones pràctiques
+#### Bones pràctiques
 
 - **Text + configuració + prova:** cada fitxa diu què s'ha fet, mostra la configuració (captura o sortida d'ordre) i acaba amb la prova que funciona.
 - **Coherència:** les rutes, les IP i els noms de la fitxa han de ser exactament els que hi ha muntats.
 - **Sense secrets:** cap contrasenya ni clau a la documentació.
 - **Les decisions també es documenten:** per què un sol disc, per què *Maproot*, per què aquests clients.
 
-## Errors habituals
+### Errors habituals
 
 - Captures sense cap text.
 - Rutes o adreces que no coincideixen amb la configuració real.

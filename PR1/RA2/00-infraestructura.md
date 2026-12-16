@@ -1,6 +1,6 @@
 [M06](../../README.md) › **Projecte 1 (PR1)** › [RA2 · Processos i serveis de xarxa](README.md)
 
-← Anterior · [Inici](README.md) · [Següent: Teoria →](01-processos-serveis.md)
+[← Anterior: Teoria](01-processos-serveis.md) · [Inici](README.md) · [Següent: d.1 →](02-d1-serveis-portatil.md)
 
 # Context · La RA2 dins del PR1: cinc entorns i molts serveis
 
@@ -71,4 +71,4 @@ La RA2 té **14 apartats ordinaris** (d.1–d.5, e.1, g.1–g.6, i.1, i.2) i **5
 
 
 ---
-← Anterior · [Inici](README.md) · [Següent: Teoria →](01-processos-serveis.md)
+[← Anterior: Teoria](01-processos-serveis.md) · [Inici](README.md) · [Següent: d.1 →](02-d1-serveis-portatil.md)

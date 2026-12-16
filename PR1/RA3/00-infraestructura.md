@@ -1,6 +1,6 @@
 [M06](../../README.md) › **Projecte 1 (PR1)** › [RA3 · Automatització de tasques](README.md)
 
-← Anterior · [Inici](README.md) · [Següent: Teoria →](01-teoria-automatitzacio.md)
+[← Anterior: Teoria](01-teoria-automatitzacio.md) · [Inici](README.md) · [Següent: b.1 →](02-b1-apagada-proxmox.md)
 
 # Context · La RA3 dins del PR1: planificar i desplegar sense intervenció
 
@@ -90,4 +90,4 @@ Les tasques programades no poden trepitjar-se. Aquest és el calendari (l'hora d
 
 
 ---
-← Anterior · [Inici](README.md) · [Següent: Teoria →](01-teoria-automatitzacio.md)
+[← Anterior: Teoria](01-teoria-automatitzacio.md) · [Inici](README.md) · [Següent: b.1 →](02-b1-apagada-proxmox.md)

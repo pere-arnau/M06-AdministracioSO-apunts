@@ -1,6 +1,6 @@
 [M06](../../README.md) › **Projecte 1 (PR1)** › [RA4 · Administració remota](README.md)
 
-← Anterior · [Inici](README.md) · [Següent: Teoria →](01-teoria-acces-remot.md)
+[← Anterior: Teoria](01-teoria-acces-remot.md) · [Inici](README.md) · [Següent: a.1 →](02-a1-inventari.md)
 
 # Context · La RA4 dins del PR1: administrar-ho tot sense ser-hi davant
 
@@ -76,4 +76,4 @@ Abans de tocar la configuració d'SSH d'una màquina, **deixa una sessió oberta
 
 
 ---
-← Anterior · [Inici](README.md) · [Següent: Teoria →](01-teoria-acces-remot.md)
+[← Anterior: Teoria](01-teoria-acces-remot.md) · [Inici](README.md) · [Següent: a.1 →](02-a1-inventari.md)

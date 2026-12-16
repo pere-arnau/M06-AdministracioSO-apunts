@@ -8,11 +8,19 @@
 
 **Què demana la rúbrica:** *crea un usuari per membre de l'equip i l'afegeix al grup d'Administradors del Domini. Documenta l'inici i manteniment de dues o més sessions simultànies de diferents usuaris (via MSTSC o Remmina) al controlador de domini.*
 
-## Per què un compte per membre
+### Què és
+
+Cada membre del grup ha de tenir **el seu propi usuari de domini**, dins del grup **Administradors del domini**. Així el registre diu **qui** ha fet cada canvi.
+
+Després has de demostrar **dues sessions alhora** al controlador de domini (WS1) amb usuaris diferents: una des de **Windows** (MSTSC) i una des de **Linux** (Remmina).
+
+### Com es fa al PR1
+
+#### Per què un compte per membre
 
 Encara que tots siguin administradors, cadascú ha de tenir **el seu compte**: el registre de seguretat diu **qui** ha fet cada canvi, cadascú pot canviar la seva contrasenya i, si algú marxa del grup, es desactiva el seu compte sense tocar els altres. El compte `Administrador` queda per a emergències.
 
-## Crear els usuaris i afegir-los al grup
+#### Crear els usuaris i afegir-los al grup
 
 Els usuaris nominals ja els has creat a la RA1 (b.1). Si no, a WS1 o a WC1 amb RSAT:
 
@@ -28,7 +36,7 @@ El grup *Administradors del domini* té el **RID 512**: buscar-lo pel SID (`<SID
 
 **Gràfic:** `dsa.msc` → *Users* → *Administradors del domini* → *Membres* → *Afegeix*.
 
-## Les dues sessions: una des de Windows i una des de Linux
+#### Les dues sessions: una des de Windows i una des de Linux
 
 **Des de WC1 (MSTSC):** `mstsc /v:ws1.grupX.xxx.yyy` → *Més opcions* → usuari `GRUPX\apuig`.
 
@@ -41,7 +49,7 @@ remmina -c rdp://bsoler@ws1.grupX.xxx.yyy
 
 O amb la interfície: *Remmina → +* → Protocol **RDP**, Servidor `ws1.grupX.xxx.yyy`, Usuari `bsoler`, Domini `GRUPX`, *Avançat → Seguretat: NLA* → **Connecta**. Accepta el certificat la primera vegada (comprova'n l'empremta).
 
-## Documentar l'inici i el manteniment
+#### Documentar l'inici i el manteniment
 
 «Manteniment» vol dir que les dues sessions **continuen actives a la vegada** una estona i fent feina. Proposta de documentació:
 
@@ -59,7 +67,7 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624} -MaxEvents 50 |
 
 Aquesta ordre mostra l'hora, l'usuari i l'**adreça d'origen** de cada inici remot: així demostres des de quin equip ve cada sessió.
 
-## Errors habituals
+### Errors habituals
 
 | Símptoma | Causa | Solució |
 |---|---|---|

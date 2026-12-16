@@ -1,14 +1,24 @@
 [M06](../../README.md) › **Projecte 1 (PR1)** › [RA2 · Processos i serveis de xarxa](README.md)
 
-[← Anterior: Teoria](01-processos-serveis.md) · [Inici](README.md) · [Següent: d.2 →](03-d2-vagrant.md)
+[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · [Següent: d.2 →](03-d2-vagrant.md)
 
 # d.1 · Iniciar els serveis de les VM del portàtil
 
 > **Què has de saber:** Engegar i deixar automàtics els serveis de WS1, UD1 i UD2, identificant-ne el procés.
 
-L'apartat d.1 avalua els serveis de les màquines virtuals del **portàtil que no gestiona Vagrant**: sobretot **WS1** (que ja vas muntar a la RA1), i també **UD1** i **UD2**. *Iniciar* un servei vol dir tres coses: que **està en marxa**, que **s'engegarà sol** quan arrenqui la màquina i que saps **quin procés** hi ha darrere.
+### Què és
 
-### Quins serveis
+A d.1 treballes amb les màquines del portàtil que **no** gestiona Vagrant: sobretot **WS1**, i també **UD1** i **UD2**.
+
+*Iniciar* un servei vol dir tres coses:
+
+1. Que **està en marxa** ara.
+2. Que **s'engegarà sol** quan arrenqui la màquina (tipus d'inici automàtic o `enable`).
+3. Que saps **quin procés** hi ha darrere (el seu PID).
+
+### Com es fa al PR1
+
+#### Quins serveis
 
 | Màquina | Servei | Nom curt (Windows) / unitat (Linux) |
 |---|---|---|
@@ -20,7 +30,7 @@ L'apartat d.1 avalua els serveis de les màquines virtuals del **portàtil que n
 | UD1 | Client SSSD (domini, RA1), SSH, client FOG | `sssd`, `ssh` |
 | UD2 | Cap servei local: arrenca **per xarxa** (iPXE) | — |
 
-### Windows: veure, engegar i fixar l'inici automàtic
+#### Windows: veure, engegar i fixar l'inici automàtic
 
 Obre **PowerShell com a administrador** a WS1:
 
@@ -50,7 +60,7 @@ Get-Service NTDS -DependentServices
 
 **Alternativa gràfica.** `services.msc` (Windows + R): doble clic al servei → pestanya *General* (estat i tipus d'inici) i pestanya *Dependències*. Al **Gestor de tasques → Serveis** veuràs el PID de cada servei i, amb botó dret → *Vés als detalls*, el procés.
 
-### Linux (UD1): el mateix amb systemd
+#### Linux (UD1): el mateix amb systemd
 
 ```bash
 systemctl status sssd
@@ -59,7 +69,7 @@ systemctl is-enabled sssd ssh ; systemctl is-active sssd ssh
 ps -o pid,ppid,stat,user,cmd -C sssd
 ```
 
-### UD2: arrencar sense disc
+#### UD2: arrencar sense disc
 
 UD2 és un Puppy Linux **sense disc dur** que arrenca per la xarxa Host-Only gràcies al DHCP d'US1 i al servidor iPXE d'US4 (apartat d.2). A d.1 has de demostrar que la VM està ben preparada:
 
@@ -67,12 +77,17 @@ UD2 és un Puppy Linux **sense disc dur** que arrenca per la xarxa Host-Only gr�
 - L'adaptador de xarxa de la Host-Only, amb la **MAC fixa** que tens a la reserva del DHCP d'US1.
 - En engegar-la, has de veure com demana adreça (DHCP), descarrega el carregador (TFTP) i arrenca el Puppy.
 
-### Demostrar que torna sol
+#### Demostrar que torna sol
 
 Reinicia WS1 (o UD1) i, quan torni, repeteix `Get-Service ... | Select Name, Status, StartType`. Si un servei torna a estar en *Running* sense que hagis fet res, el d.1 està complet.
 
-**Errors habituals.** Servei en marxa però en *Manual* (no torna després del reinici). Confondre el nom visible (*Servidor DNS*) amb el nom curt (`DNS`). DNS de WS1 que no arrenca bé perquè WS1 no té IP fixa. UD2 que arrenca des d'un disc oblidat en lloc de la xarxa.
+### Errors habituals
+
+- Servei en marxa però en *Manual* (no torna després del reinici).
+- Confondre el nom visible (*Servidor DNS*) amb el nom curt (`DNS`).
+- DNS de WS1 que no arrenca bé perquè WS1 no té IP fixa.
+- UD2 que arrenca des d'un disc oblidat en lloc de la xarxa.
 
 
 ---
-[← Anterior: Teoria](01-processos-serveis.md) · [Inici](README.md) · [Següent: d.2 →](03-d2-vagrant.md)
+[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · [Següent: d.2 →](03-d2-vagrant.md)

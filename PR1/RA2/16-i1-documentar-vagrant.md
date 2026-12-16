@@ -6,9 +6,17 @@
 
 > **Què has de saber:** Una fitxa per servei d'US1–US4 coherent amb el Vagrantfile real.
 
-L'i.1 és **documentació**, però no és copiar el Vagrantfile. Es tracta que algú que no et coneix pugui entendre **què fa cada servei**, **com l'aixeca el Vagrantfile** i **com es comprova**, en cinc minuts.
+### Què és
 
-### La fitxa de cada servei
+**Documentar** no és copiar el Vagrantfile. És explicar-lo perquè una altra persona entengui en pocs minuts:
+
+- **què fa** cada servei,
+- **com l'aixeca** el Vagrantfile,
+- **com es comprova** que funciona.
+
+### Com es fa al PR1
+
+#### La fitxa de cada servei
 
 Fes una taula per màquina amb aquestes columnes:
 
@@ -29,7 +37,7 @@ done
 sudo ss -tulpn | grep -E 'named|dhcpd|apache2'
 ```
 
-### El Vagrantfile comentat
+#### El Vagrantfile comentat
 
 Al principi del Vagrantfile i de cada script, comentaris que expliquin què fa cada bloc. I a la memòria, una explicació de:
 
@@ -38,7 +46,11 @@ Al principi del Vagrantfile i de cada script, comentaris que expliquin què fa c
 - **D'on surt cada fitxer** de configuració (carpeta `provision/fitxers/...` del projecte, vista com a `/vagrant` dins la VM).
 - Què **no** fa el Vagrantfile (per exemple, l'instal·lador interactiu del FOG) i com s'ha fet aquesta part.
 
-**Errors habituals.** Documentar serveis que el Vagrantfile no instal·la (comentats o fets a mà). No dir d'on surten els fitxers. Una llista de serveis sense ports, ni processos, ni comprovació.
+### Errors habituals
+
+- Documentar serveis que el Vagrantfile no instal·la (comentats o fets a mà).
+- No dir d'on surten els fitxers.
+- Una llista de serveis sense ports, ni processos, ni comprovació.
 
 
 ---

@@ -1,90 +1,151 @@
 [M06](../../README.md) › **Projecte 1 (PR1)** › [RA6 · Integració de sistemes](README.md)
 
-[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · [Següent: a.1 →](02-a1-necessitat.md)
+← Anterior · [Inici](README.md) · [Següent: Context →](00-infraestructura.md)
 
-# Teoria · Integració de sistemes: escenaris heterogenis, compartició de recursos i permisos
+# Teoria · La integració de sistemes explicada de manera senzilla
 
-> **Què has de saber:** Què és un escenari heterogeni i què necessita per funcionar, quins serveis comparteixen recursos (NFS, SMB, carpetes de VirtualBox, iSCSI), com es controla l'accés i quins ports fan servir.
+> **Què has de saber:** Què és un escenari heterogeni, què cal perquè els equips s'entenguin, com es comparteixen fitxers amb SMB i NFS, els permisos, els usuaris comuns i altres recursos compartits.
 
-## Escenaris heterogenis
 
-Una xarxa és **heterogènia** quan hi conviuen sistemes de famílies diferents que han de cooperar. És el cas normal a les empreses: Windows domina l'escriptori i el directori (Active Directory), i Linux domina els servidors de xarxa, la virtualització i l'emmagatzematge. Cada servei va al sistema que el fa millor o més barat, i el preu que es paga és la **interoperabilitat**: tots han d'entendre els mateixos protocols.
+Aquesta pàgina és la **teoria general** de la RA6. No parla encara del projecte: explica els conceptes que després faràs servir a cada apartat. És el mateix que la presentació de classe.
 
-Tres condicions prèvies perquè un Linux i un Windows cooperin (Teoria Base, 6.1):
+### 1. Què és un escenari heterogeni
 
-1. **DNS comú.** Tots han de resoldre els mateixos noms, i els clients del domini han de fer servir el DC com a DNS (troben el domini pels registres SRV, `_ldap._tcp.grupX.xxx.yyy`).
-2. **Hora sincronitzada.** Kerberos rebutja els tiquets si la diferència de rellotge passa de **5 minuts**. A Linux, `chrony` o `systemd-timesyncd`; a Windows, el servei *Hora de Windows* (el DC és la font).
-3. **Ports oberts on cal.** Els tallafocs (`ufw`, `firewalld`, *Windows Defender Firewall*) han de deixar passar els ports dels serveis compartits, i només a les xarxes que els fan servir.
+Un **escenari heterogeni** és una xarxa on conviuen **sistemes operatius diferents**:
 
-## Els serveis que comparteixen recursos
+- **Lliures:** Linux (Ubuntu, Debian), TrueNAS, Proxmox…
+- **Propietaris:** Windows, Windows Server, macOS…
 
-| Servei | Què comparteix | Origen | Clients | Port |
-|---|---|---|---|---|
-| **NFS** (*Network File System*) | Directoris (sistemes de fitxers) | Unix i Linux | Linux, Proxmox, macOS, Windows (client opcional, NFSv3) | 2049/TCP (v4); v3 també 111 i ports dinàmics |
-| **SMB/CIFS** | Carpetes i impressores | Windows | Windows; Linux amb `smbclient`, `mount -t cifs` o Samba | 445/TCP |
-| **Samba** | Fa que un Linux sigui servidor SMB (o membre o DC d'un domini) | Linux | Windows i Linux | 445/TCP |
-| **iSCSI** | Un **disc sencer** (bloc), no fitxers: el client el formata | Estàndard | Iniciadors de Windows i Linux | 3260/TCP |
-| **Carpetes compartides de VirtualBox** | Una carpeta de l'amfitrió dins la VM | VirtualBox | VM amb Guest Additions | Cap (no passa per la xarxa) |
-| **TFTP / HTTP** | Fitxers d'arrencada | Estàndard | Clients PXE / iPXE | 69/UDP · 80/TCP |
-| **CUPS / IPP** | Impressores | Estàndard (Linux, macOS) | Tots | 631/TCP |
+És el cas **més habitual** a les empreses: servidors Linux, ordinadors amb Windows, mòbils… L'objectiu és que **tots puguin compartir recursos** (fitxers, impressores, usuaris) com si fossin del mateix sistema. Això s'anomena **interoperabilitat**.
 
-**Fitxers o blocs.** NFS i SMB comparteixen **fitxers**: el servidor gestiona el sistema de fitxers i molts clients hi poden escriure alhora. iSCSI comparteix un **disc**: el client el formata i el gestiona com si fos local, i normalment només un client el fa servir (o un clúster que ho sap coordinar).
+Hi ha dues maneres d'organitzar una xarxa:
 
-### NFS
-
-El servidor **exporta** un directori i el client el **munta** en una carpeta seva. A un Linux qualsevol, les exportacions es declaren a `/etc/exports` i s'apliquen amb `exportfs -ra`; al **TrueNAS**, es fa des de la web (*Shares → Unix (NFS) Shares*) i ell s'encarrega del fitxer.
-
-- **NFSv3** no guarda estat (cada petició és independent) i fa servir diversos serveis auxiliars (`rpcbind` al 111, `mountd`). **NFSv4** fa servir un sol port (**2049/TCP**) i sí que guarda estat (fitxers oberts, bloquejos).
-- **Qui és qui.** Amb la seguretat per defecte (`sec=sys`) el servidor **es creu l'UID i el GID** que li envia el client. Per això cal limitar quins equips poden muntar el recurs: qualsevol que sigui root a la seva màquina pot fer-se passar per qualsevol usuari.
-- **root_squash.** Per defecte, el root del client es converteix al servidor en un usuari sense privilegis (`nobody`). Al TrueNAS ho controlen **Maproot User/Group** (què passa amb el root del client) i **Mapall User/Group** (tots els usuaris del client passen a ser un de sol).
-- **Kerberos** (`sec=krb5`, `krb5i`, `krb5p`) afegeix autenticació d'usuari, integritat i, amb `krb5p`, xifratge. Exigeix un KDC (l'AD el té) i registrar el servidor.
-
-### SMB i Samba
-
-A Windows, una carpeta compartida té **dos nivells de permisos** que s'apliquen alhora: els **permisos del recurs compartit** (Lectura, Canvi, Control total) i els **permisos NTFS** de la carpeta. **Guanya el més restrictiu.** La pràctica habitual és posar el recurs compartit ample (Usuaris autenticats: Lectura, o Control total als administradors) i afinar amb NTFS.
-
-Un `$` al final del nom (`Software$`) **amaga** el recurs a la llista de l'explorador, però no el protegeix: qui en sap el nom hi pot entrar si té permisos.
-
-Des de Linux s'hi arriba amb `smbclient` (com un client FTP), muntant-lo amb `mount -t cifs` (paquet `cifs-utils`) o des del gestor de fitxers (`smb://servidor/recurs`). Amb **Samba**, un Linux fa el paper invers: és el servidor (configuració a `/etc/samba/smb.conf`, validada amb `testparm`).
-
-### Permisos a Linux: tradicionals i ACL
-
-Els permisos clàssics (propietari, grup, altres; `chmod`, `chown`) es queden curts quan dos grups diferents necessiten accés diferent a la mateixa carpeta. Les **ACL POSIX** hi afegeixen entrades per usuari o per grup: `setfacl -m g:copies:rwx /dir` i `getfacl /dir`. El TrueNAS, als datasets amb el *preset* **Generic**, fa servir permisos i ACL POSIX.
-
-### ZFS al TrueNAS: pool i dataset
-
-- **Pool:** un o més discos agrupats (amb redundància o sense). Amb un sol disc no hi ha redundància: si el disc falla, es perd tot.
-- **Dataset:** un sistema de fitxers dins del pool, amb permisos, quota i opcions propis. **Es comparteix el dataset, mai l'arrel del pool**: així es poden tenir diversos recursos amb permisos diferents i aplicar-hi quotes i instantànies per separat.
-
-### Les carpetes i el portapapers de VirtualBox
-
-Les **Guest Additions** són controladors que s'instal·len **dins** de la VM i hi afegeixen el portapapers compartit, l'arrossegar i deixar anar, les carpetes compartides i el canvi automàtic de resolució. Cada funció té quatre modes: **desactivat**, **amfitrió → convidat**, **convidat → amfitrió** i **bidireccional**. A Linux, la carpeta compartida es munta a `/media/sf_<nom>` i només hi poden entrar root i el grup **`vboxsf`**. A Windows, surt com a unitat de xarxa `\\VBOXSVR\<nom>`.
-
-## Ports dels serveis de compartició i d'integració
-
-| Servei | Port | Comentari |
+| | Grup de treball (igualitària) | Domini (centralitzada) |
 |---|---|---|
-| NFSv4 | 2049/TCP | Un sol port |
-| NFSv3 | 111 (rpcbind), 2049, `mountd` (dinàmic o fix) | `showmount -e` necessita `mountd` |
-| SMB | 445/TCP | El 139 (NetBIOS) ja no cal |
-| iSCSI | 3260/TCP | Anul·lat aquest curs |
-| Kerberos · LDAP · DNS | 88 · 389 · 53 | Integració amb l'AD |
-| TFTP · HTTP | 69/UDP · 80/TCP | Arrencada per xarxa |
-| Web del TrueNAS | 443/TCP (80 redirigeix) | Administració |
+| Organització | Tots els equips són **iguals** | Hi ha un **servidor** que mana |
+| Usuaris | Cada equip té **els seus** usuaris | Usuaris **comuns** a tota la xarxa |
+| Administració | Equip per equip | Des d'**un sol lloc** |
+| Adequada per a… | Xarxes petites (casa, oficina petita) | Empreses i centres educatius |
 
-## Eines per comprovar la xarxa
+### 2. Què cal perquè els equips s'entenguin
 
-| Què vols saber | Linux | Windows |
+Abans de compartir res, els equips s'han de **poder comunicar**:
+
+- **Xarxa:** adreces IP de la mateixa xarxa o un encaminador entre elles.
+- **Noms:** un **DNS** comú perquè es trobin pel nom.
+- **Hora** sincronitzada (sobretot si hi ha Kerberos).
+- **Ports** oberts al tallafoc i un **protocol comú** (SMB, NFS…).
+
+Es comprova amb `ping`, `nslookup` i, per a un port concret, `Test-NetConnection -Port 445` (Windows) o `nc -zv equip 445` (Linux).
+
+### 3. SMB i Samba
+
+**SMB** (*Server Message Block*) és el protocol de Windows per compartir **carpetes** i **impressores**. Fa servir el **port 445**.
+
+- A Windows, es comparteix una carpeta des de les seves **Propietats → Compartir**.
+- A Linux, el programa **Samba** permet compartir carpetes amb SMB, de manera que els equips Windows les veuen com si fossin d'un Windows.
+
+Una carpeta que acaba amb el signe `$` (per exemple, `Software$`) és **oculta**: no surt a la llista, però s'hi pot entrar si se'n sap el nom.
+
+El mateix recurs es pot fer servir des de sistemes diferents:
+
+| Des de… | Com s'hi accedeix |
+|---|---|
+| Windows (Explorador) | Escriure `\\servidor\recurs` a la barra d'adreces |
+| Windows (ordres) | `net use Z: \\servidor\recurs` connecta una unitat de xarxa |
+| Linux (gràfic) | Al gestor de fitxers: `smb://servidor/recurs` |
+| Linux (ordres) | `smbclient //servidor/recurs -U usuari` o muntar-lo amb `mount -t cifs` |
+
+### 4. NFS
+
+**NFS** (*Network File System*) és el sistema per compartir carpetes propi de **Linux i Unix**. Fa servir el **port 2049**.
+
+Al servidor, el fitxer `/etc/exports` diu què es comparteix i amb qui:
+
+```text
+/dades  192.168.1.0/24(rw)
+```
+
+```bash
+sudo exportfs -ra                                   # aplica els canvis (servidor)
+sudo mount -t nfs servidor:/dades /mnt/dades        # munta la carpeta (client)
+```
+
+El servidor decideix **quins equips** hi poden accedir (per adreça IP) i si poden **escriure** (`rw`) o només **llegir** (`ro`). Per muntar-lo cada vegada que arrenca l'equip, s'afegeix a `/etc/fstab`.
+
+### 5. SMB o NFS?
+
+| | SMB | NFS |
 |---|---|---|
-| Adreces i rutes | `ip -br addr`, `ip route` | `ipconfig /all`, `Get-NetIPConfiguration` |
-| Arriba? (capa 3) | `ping -c2 <IP>` | `ping`, `Test-NetConnection <IP>` |
-| Per on passa? | `tracepath`, `traceroute` | `tracert` |
-| Resol el nom? | `resolvectl query <nom>`, `dig <nom>` | `Resolve-DnsName <nom>`, `nslookup` |
-| El port és obert? | `nc -zv <IP> <port>`, `nmap -p <port> <IP>` | `Test-NetConnection <IP> -Port <port>` |
-| Qui escolta al servidor? | `ss -tulpn` | `Get-NetTCPConnection -State Listen` |
+| Origen | Windows | Linux / Unix |
+| Port | 445 | 2049 |
+| Qui pot entrar | Es controla per **usuari i contrasenya** | Es controla sobretot per **equip** (adreça IP) |
+| Ús típic | Carpetes compartides amb **usuaris** de Windows i Linux | Carpetes entre **servidors** Linux (còpies, màquines virtuals) |
 
-**Un ping que falla no vol dir que no hi hagi xarxa.** El tallafoc de Windows bloqueja l'ICMP per defecte: prova el port del servei abans de concloure res.
+Tots dos es poden fer servir des de Windows i des de Linux.
+
+### 6. Compartir fitxers o compartir discos
+
+Hi ha dues maneres d'oferir emmagatzematge per la xarxa:
+
+- **Compartir fitxers** (**NAS**): el servidor ofereix **carpetes** amb SMB o NFS. Diversos equips hi poden treballar alhora.
+- **Compartir blocs** (**SAN**, per exemple **iSCSI**): el servidor ofereix un **disc sencer**. El client el veu com un disc propi i l'ha de formatar. Normalment només el fa servir un equip.
+
+Un **TrueNAS** pot fer les dues coses.
+
+### 7. Permisos dels recursos compartits
+
+Una carpeta compartida de **Windows** té **dos nivells de permisos**:
+
+- **Permisos del recurs compartit:** s'apliquen quan s'hi entra **per la xarxa** (Lectura, Canvi, Control total).
+- **Permisos NTFS** (pestanya **Seguretat**): s'apliquen **sempre**, també en local, i són més detallats.
+
+Quan s'hi entra per la xarxa, **guanya el més restrictiu** dels dos. Per exemple: recurs amb Control total i NTFS amb Lectura = **Lectura**.
+
+A **NFS**, la seguretat es basa sobretot en **quins equips** poden muntar la carpeta:
+
+- A `/etc/exports` es posen **només** les adreces que ho necessiten, no tota la xarxa.
+- `ro` o `rw`: només lectura o lectura i escriptura.
+- **root_squash** (per defecte): el root del client **no** és root al servidor.
+- A més, s'apliquen els **permisos de Linux** de la carpeta (propietari, grup i altres).
+
+Cal fer sempre una **prova positiva** (un equip o usuari permès hi entra) i una **negativa** (un de no permès no hi entra).
+
+### 8. Usuaris comuns
+
+Si cada sistema té els seus usuaris, cal crear-los **a tots els equips** i recordar moltes contrasenyes. La solució és una **identitat comuna** per a tota la xarxa:
+
+- Un **domini d'Active Directory**: els equips Linux s'hi uneixen amb **SSSD** (RA1).
+- **Kerberos**: l'usuari s'identifica una vegada i accedeix als recursos sense tornar a escriure la contrasenya.
+
+Així, el mateix usuari pot obrir una carpeta SMB des de **Windows** i des de **Linux**.
+
+### 9. Altres recursos compartits
+
+**Impressores:**
+
+- **Windows:** es comparteixen amb **SMB** des de les propietats de la impressora.
+- **Linux:** el servei **CUPS** gestiona les impressores i les comparteix amb el protocol **IPP** (port **631**).
+- Moltes impressores actuals tenen **xarxa pròpia** i parlen IPP directament.
+
+**Màquines virtuals:** també cal compartir coses entre l'**amfitrió** (el portàtil) i el **convidat** (la màquina virtual):
+
+- **Porta-retalls compartit:** copiar en un sistema i enganxar a l'altre.
+- **Carpetes compartides:** una carpeta de l'amfitrió es veu dins de la màquina virtual.
+
+A VirtualBox calen les **Guest Additions** instal·lades al convidat, i es pot configurar perquè sigui **bidireccional** (en tots dos sentits).
+
+### Resum
+
+- Un **escenari heterogeni** barreja sistemes **lliures** i **propietaris** que han de poder treballar junts.
+- Primer cal **connectivitat**: xarxa, DNS, hora i ports.
+- **SMB** (445) i **Samba** comparteixen carpetes per usuari; **NFS** (2049) les comparteix per equip.
+- A Windows guanya el permís **més restrictiu** entre el del recurs i l'NTFS.
+- Una **identitat comuna** (domini i Kerberos) permet fer servir el mateix usuari a tot arreu.
+
+La pàgina següent explica com es fa tot això a la **xarxa del PR1**.
+
 
 
 ---
-[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · [Següent: a.1 →](02-a1-necessitat.md)
+← Anterior · [Inici](README.md) · [Següent: Context →](00-infraestructura.md)

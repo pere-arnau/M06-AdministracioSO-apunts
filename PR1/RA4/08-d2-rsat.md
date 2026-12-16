@@ -8,15 +8,21 @@
 
 **Què demana la rúbrica:** *instal·la RSAT en Windows 11. Comprova el funcionament.* L'esquema del PR1 diu, per a WC1: *RSAT Tools (rsat powershell)*.
 
-**RSAT** (*Remote Server Administration Tools*) són les consoles d'administració de Windows Server (Usuaris i equips de l'AD, DNS, Directiva de grup, DHCP...) instal·lades al **client**. Així administres el DC sense obrir-hi sessió: és el que es fa a les empreses (i és més segur que entrar per RDP al DC per a cada canvi).
+### Què és
 
-## Abans de començar
+**RSAT** (*Remote Server Administration Tools*) són les **consoles d'administració de Windows Server** (Usuaris i equips de l'AD, DNS, directives de grup…) instal·lades en un **client** Windows 11.
+
+Al PR1 les instal·les a **WC1** amb PowerShell i administres el **WS1** des d'allà, sense entrar-hi. Has de demostrar que un canvi fet des de WC1 (per exemple, crear un usuari) apareix al servidor.
+
+### Com es fa al PR1
+
+#### Abans de començar
 
 - WC1 ha d'estar **al domini** (RA1) i has d'iniciar sessió amb un **compte de domini** amb permisos (p. ex. `GRUPX\apuig`, administrador del domini).
 - WC1 ha de fer servir **WS1 com a DNS** i tenir accés a Internet (les RSAT es descarreguen de Windows Update).
 - A Windows 11, les RSAT són **característiques opcionals**: no es baixen d'un instal·lador a part.
 
-## Instal·lar-les amb PowerShell (com diu l'esquema)
+#### Instal·lar-les amb PowerShell (com diu l'esquema)
 
 PowerShell **com a administrador** a WC1:
 
@@ -34,7 +40,7 @@ Get-WindowsCapability -Online -Name "Rsat*" | Where-Object State -eq Installed |
 
 Copia els noms exactes de la primera ordre: poden variar lleugerament entre versions de Windows.
 
-## Comprovar que funciona (la part important)
+#### Comprovar que funciona (la part important)
 
 Una consola instal·lada no demostra res: has de **fer una acció a WS1 des de WC1** i veure-la al servidor.
 
@@ -54,7 +60,7 @@ Get-DnsServerResourceRecord -ComputerName ws1 -ZoneName grupX.xxx.yyy -Name prov
 
 Després, **a WS1** (o des d'UD1 amb `ldapsearch -Y GSSAPI`), comprova que l'usuari i el registre hi són. Esborra'ls en acabar.
 
-## Errors habituals
+### Errors habituals
 
 | Símptoma | Causa | Solució |
 |---|---|---|

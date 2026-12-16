@@ -4,14 +4,14 @@
 
 Guia de consulta del CFGS ASIX (curs 2026-27). La RA3 té dues parts: **planificar tasques** (apagada automàtica del Proxmox, còpies de seguretat periòdiques i el manual de les còpies) i **desplegar automàticament** la infraestructura de serveis de xarxa amb **Vagrant i Ansible** (US1–US4, les quatre xarxes i el pont br0). **No substitueix la rúbrica oficial ni les indicacions del professorat.**
 
-Versió 1.2 · 11/12/2026 · També la tens en PDF: [`pdf/PR1_M06_RA3_Guia.pdf`](pdf/PR1_M06_RA3_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
+Versió 2.0 · 16/12/2026 · També la tens en PDF: [`pdf/PR1_M06_RA3_Guia.pdf`](pdf/PR1_M06_RA3_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
 
 ## Índex
 
 | Apartat | Què has de saber |
 |---|---|
+| [Teoria · L'automatització de tasques explicada de manera senzilla](01-teoria-automatitzacio.md) | On és la informació del sistema, com es programen tasques, la seguretat, les còpies de seguretat i la infraestructura com a codi |
 | [Context · La RA3 dins del PR1: planificar i desplegar sense intervenció](00-infraestructura.md) | Quines tasques s'automatitzen, a quina màquina, amb quina eina i com es relaciona amb la RA2 i la RA6 |
-| [Teoria · Automatitzar tasques: at, cron, systemd timers i el Programador de tasques](01-teoria-automatitzacio.md) | Per què s'automatitza, com es programa una tasca puntual o repetitiva a Linux i a Windows, i com es limita qui ho pot fer |
 | [b.1 · Programar l'apagada automàtica del Proxmox](02-b1-apagada-proxmox.md) | Programar amb ordres que el node Proxmox s'apagui sol i de manera ordenada en acabar la jornada docent |
 | [b.2 · Comprovar l'apagada programada abans de confiar-hi](03-b2-comprovacio-apagada.md) | Validar el calendari, provar la tasca sense apagar el CPD i comprovar les condicions de seguretat |
 | [d.1 · Configurar les màquines virtuals amb Vagrant](04-d1-vagrant-maquines.md) | Descriure al Vagrantfile cada VM (box, nom, recursos, xarxes, provisió) de manera que es pugui refer des de zero |
@@ -27,7 +27,7 @@ Versió 1.2 · 11/12/2026 · També la tens en PDF: [`pdf/PR1_M06_RA3_Guia.pdf`]
 
 ## Com fer servir aquesta guia
 
-Comença pel [context](00-infraestructura.md) i per la pàgina de [teoria](01-teoria-automatitzacio.md): cron, systemd timers, el Programador de tasques de Windows i les restriccions de seguretat surten a tots els apartats. Després segueix l'ordre de la rúbrica. Els apartats **I** fan servir el mateix projecte Vagrant que la RA2: aquí el que compta és que **tot es desplegui sol, des de zero**, i que **Ansible** hi treballi. Substitueix sempre `X` (número de grup), `xxx.yyy`, `grupX` i les adreces d'exemple pels valors del teu grup.
+Comença per la pàgina de [teoria](01-teoria-automatitzacio.md), que explica els conceptes generals, i després pel [context](00-infraestructura.md): cron, systemd timers, el Programador de tasques de Windows i les restriccions de seguretat surten a tots els apartats. Després segueix l'ordre de la rúbrica. Els apartats **I** fan servir el mateix projecte Vagrant que la RA2: aquí el que compta és que **tot es desplegui sol, des de zero**, i que **Ansible** hi treballi. Substitueix sempre `X` (número de grup), `xxx.yyy`, `grupX` i les adreces d'exemple pels valors del teu grup.
 
 ## Fonts
 

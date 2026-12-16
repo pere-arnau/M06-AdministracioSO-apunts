@@ -1,175 +1,109 @@
 [M06](../../README.md) › **Projecte 1 (PR1)** › [RA3 · Automatització de tasques](README.md)
 
-[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · [Següent: b.1 →](02-b1-apagada-proxmox.md)
+← Anterior · [Inici](README.md) · [Següent: Context →](00-infraestructura.md)
 
-# Teoria · Automatitzar tasques: at, cron, systemd timers i el Programador de tasques
+# Teoria · L'automatització de tasques explicada de manera senzilla
 
-> **Què has de saber:** Per què s'automatitza, com es programa una tasca puntual o repetitiva a Linux i a Windows, i com es limita qui ho pot fer.
+> **Què has de saber:** On és la informació del sistema, com es programen tasques, la seguretat, les còpies de seguretat i la infraestructura com a codi.
 
-## Per què automatitzar
 
-Una tasca que fas a mà cada dia acabarà fallant: un dia te n'oblidaràs, un altre la faràs diferent. Automatitzar-la té quatre avantatges:
+Aquesta pàgina és la **teoria general** de la RA3. No parla encara del projecte: explica els conceptes que després faràs servir a cada apartat. És el mateix que la presentació de classe.
 
-- **Fiabilitat:** es fa sempre igual i a l'hora prevista, encara que no hi siguis.
-- **Eficiència:** s'executa quan el sistema està menys carregat (de nit, en acabar la jornada).
-- **Traçabilitat:** queda registrada (`journalctl`, registre de tasques de Proxmox, historial del Programador de tasques).
-- **Reproductibilitat:** el mateix guió o el mateix Vagrantfile dona el mateix resultat a qualsevol màquina.
+### 1. La informació del sistema
 
-El preu és que una tasca automàtica mal feta també falla sola i sense avisar. Per això a la RA3 sempre es demana **comprovar-la** (b.2) i **documentar-la** (h.1).
+Cada sistema guarda la informació en **llocs fixos**:
 
-## Tasques puntuals i repetitives
+| Què hi trobem | Linux | Windows |
+|---|---|---|
+| Configuració | `/etc` | Registre (`C:\Windows\System32\config`) |
+| Programes | `/usr/bin`, `/bin` | `C:\Program Files` |
+| Carpetes dels usuaris | `/home/usuari` (i `/root`) | `C:\Users\usuari` |
+| Registres (logs) | `/var/log` | Visor d'esdeveniments |
+| Fitxers temporals | `/tmp` | `C:\Windows\Temp` |
 
-| Tipus | Exemple al PR1 | Eina a Linux | Eina a Windows |
+Per buscar informació, les **ordres** són la millor opció, perquè es poden automatitzar:
+
+| Per a… | Linux | Windows (PowerShell) |
+|---|---|---|
+| Buscar fitxers | `find / -name "*.conf"` | `Get-ChildItem -Recurse -Filter *.conf` |
+| Buscar text | `grep -r "error" /var/log` | `Select-String -Path *.log -Pattern error` |
+| Veure l'ús del disc | `df -h`, `du -sh carpeta` | `Get-PSDrive` |
+
+A Linux, **/proc**, **/sys** i **/dev** no són al disc: els crea el nucli per mostrar l'estat del sistema (**sistema de fitxers virtual**).
+
+### 2. Per què automatitzar
+
+Un administrador fa moltes tasques **cada dia**: còpies, actualitzacions, neteja, apagar servidors… Si es fan a mà, és fàcil **oblidar-se'n** o fer-les **malament**, i cal que algú hi sigui, també de nit.
+
+La solució: escriure la tasca **una vegada** (un script) i dir al sistema **quan** l'ha d'executar.
+
+| Tipus | Exemple | Linux | Windows |
 |---|---|---|---|
-| **Puntual** (una sola vegada) | Apagar el node avui a les 21:10 | `at`, `shutdown -h 21:10` | `shutdown /s /t <segons>`, tasca amb desencadenador *Una vegada* |
-| **Repetitiva** (segons un calendari) | Còpia de les VM cada dia lectiu | `cron`, **systemd timers** | Programador de tasques (`taskschd.msc`), `schtasks`, PowerShell |
-| **En un esdeveniment** | En arrencar el sistema | `@reboot` a cron, `OnBootSec=` al timer | Desencadenador *En iniciar el sistema* |
+| Una sola vegada | Reiniciar aquesta nit a les 23:00 | `at 23:00` | Programador de tasques |
+| Repetitiva | Fer una còpia cada dia a les 2:00 | `cron` o temporitzador de **systemd** | Programador de tasques |
 
-### `at`: una sola vegada
+### 3. El planificador cron
 
-```bash
-sudo apt-get install -y at
-echo "/usr/local/sbin/copia-programari.sh" | sudo at 02:30     # demà a les 02:30
-atq                      # tasques pendents (número, data, cua)
-sudo atrm 3              # esborra la tasca número 3
-```
-
-### `cron`: la taula clàssica
-
-El dimoni **cron** mira cada minut les taules de tasques. Cada línia té **cinc camps de temps** i l'ordre:
+Cada línia de cron té **5 camps de temps** i l'ordre que s'executa:
 
 ```text
-# minut  hora  dia_mes  mes  dia_setmana   ordre
-  0      21    *        *    1-5           /usr/local/sbin/apagada-jornada.sh
+# minut  hora  dia-del-mes  mes  dia-de-la-setmana   ordre
+  0      21    *            *    1-5                 /usr/sbin/shutdown -h now
 ```
 
-| Camp | Valors | Exemples |
-|---|---|---|
-| minut | 0–59 | `0`, `*/15` (cada 15 minuts) |
-| hora | 0–23 | `21`, `8-14` |
-| dia del mes | 1–31 | `1` |
-| mes | 1–12 | `*` (tots) |
-| dia de la setmana | 0–7 (0 i 7 = diumenge) | `1-5` (dilluns a divendres) |
+Aquesta línia vol dir: **apagar a les 21:00, de dilluns a divendres**. L'asterisc (`*`) vol dir «qualsevol valor». Les tasques s'editen amb `crontab -e` i es llisten amb `crontab -l`.
 
-On són les taules:
+### 4. Temporitzadors de systemd
 
-- `crontab -e` / `crontab -l`: la taula **de l'usuari** (a `/var/spool/cron/crontabs/`). No porta camp d'usuari.
-- `/etc/crontab` i `/etc/cron.d/*`: taules **del sistema**, amb un camp més: l'**usuari** que executa l'ordre (`0 21 * * 1-5 root /usr/local/sbin/...`).
-- `/etc/cron.daily/`, `/etc/cron.weekly/`…: guions que s'executen un cop al dia, a la setmana… (els fa servir, per exemple, `logrotate`).
-- Dreceres: `@reboot`, `@daily`, `@weekly`.
-
-Dues trampes: cron té un `PATH` molt curt (fes servir **rutes absolutes**) i la sortida de l'ordre es perd si no la rediriges (`>> /var/log/tasca.log 2>&1`).
-
-### systemd timers: l'opció moderna
-
-Un **timer** són **dos fitxers** a `/etc/systemd/system/`:
-
-- `tasca.service`: **què** s'executa (normalment `Type=oneshot`).
-- `tasca.timer`: **quan** s'executa (`OnCalendar=`).
+Una alternativa moderna a cron. Calen **dos fitxers**: el `.service` diu **què** s'executa i el `.timer` diu **quan**.
 
 ```ini
-# /etc/systemd/system/copia-programari.service
-[Unit]
-Description=Còpia del programari instal·lat
-[Service]
-Type=oneshot
-ExecStart=/usr/local/sbin/copia-programari.sh
+# copia.service                  # copia.timer
+[Service]                        [Timer]
+Type=oneshot                     OnCalendar=*-*-* 02:00:00
+ExecStart=/usr/local/bin/copia.sh Persistent=true
+                                 [Install]
+                                 WantedBy=timers.target
 ```
 
-```ini
-# /etc/systemd/system/copia-programari.timer
-[Unit]
-Description=Còpia diària del programari
-[Timer]
-OnCalendar=daily
-Persistent=true
-[Install]
-WantedBy=timers.target
-```
+S'activa amb `systemctl enable --now copia.timer` i es comprova amb `systemctl list-timers`.
 
-```bash
-sudo systemctl daemon-reload                       # systemd rellegeix els fitxers
-sudo systemctl enable --now copia-programari.timer # s'activa el TIMER, no el service
-systemctl list-timers                              # NEXT (propera execució) i LAST (última)
-journalctl -u copia-programari.service             # què ha passat a cada execució
-sudo systemctl start copia-programari.service      # executar-la ara, a mà, per provar-la
-```
+### 5. El Programador de tasques de Windows
 
-Avantatges respecte de cron: la sortida queda al **registre** (`journalctl`), pot dependre d'altres serveis (`After=network-online.target`), es pot provar a mà amb `systemctl start` i té **`Persistent=true`**: si l'equip estava apagat a l'hora prevista, la tasca s'executa en arrencar. És ideal per a un portàtil (d.2), però **perillós** per a una apagada (b.1): l'endemà al matí, en engegar, s'apagaria!
+Es fa amb el **Programador de tasques** (`taskschd.msc`). Cada tasca té un **desencadenador** (quan s'executa), una **acció** (què fa) i unes **condicions**. També es pot fer per ordres: `schtasks /create` o `Register-ScheduledTask`.
 
-**Expressions de calendari** (`OnCalendar=`). Comprova-les sempre amb `systemd-analyze calendar`:
+### 6. Seguretat de les tasques automàtiques
 
-| Expressió | Significat |
-|---|---|
-| `daily` | Cada dia a les 00:00 |
-| `Mon..Fri 21:00` | De dilluns a divendres a les 21:00 |
-| `*-*-* 08:30` | Cada dia a les 08:30 |
-| `Sat *-*-1..7 03:00` | El primer dissabte de cada mes a les 03:00 |
-| `*:0/15` | Cada 15 minuts |
+Una tasca automàtica s'executa **sense que ningú la vigili**:
 
-```bash
-systemd-analyze calendar "Mon..Fri 21:00" --iterations=3   # les tres properes execucions, en hora local
-```
+- S'ha d'executar amb un usuari que tingui **els permisos justos** (mínim privilegi).
+- Els scripts **no han de contenir contrasenyes** i només els ha de poder modificar l'administrador.
+- Ha de deixar un **registre** del que ha fet.
 
-### Windows: el Programador de tasques (eina gràfica)
+### 7. Les còpies de seguretat
 
-- **Obrir-lo:** Inici → escriu *Programador de tasques* (o `taskschd.msc`).
-- **Crear una tasca:** *Acció → Crea una tasca…*: pestanya **General** (nom, compte amb què s'executa, *Executa tant si l'usuari ha iniciat la sessió com si no*), **Desencadenadors** (quan), **Accions** (què: programa i arguments), **Condicions** i **Configuració**.
-- **Historial:** a la tasca, pestanya *Historial* (cal *Habilita l'historial de totes les tasques*).
+| Tipus | Què copia | Avantatge | Inconvenient |
+|---|---|---|---|
+| Completa | **Tot** | Restaurar és fàcil | Ocupa molt i és lenta |
+| Incremental | El que ha canviat **des de l'última còpia** | Ràpida i ocupa poc | Per restaurar calen totes les còpies |
+| Diferencial | El que ha canviat **des de l'última completa** | Per restaurar calen dues còpies | Cada dia ocupa més |
 
-El mateix amb ordres:
+Regla **3-2-1**: **3** còpies, en **2** suports diferents i **1** fora de l'edifici. I recorda: **una còpia que no s'ha provat de restaurar no és fiable**.
 
-```powershell
-schtasks /Create /TN "PR1\CopiaGPO" /SC WEEKLY /D FRI /ST 20:00 /RU SYSTEM /TR "powershell -File C:\Scripts\copia-gpo.ps1"
-schtasks /Query /TN "PR1\CopiaGPO" /V /FO LIST
-```
+### 8. Infraestructura com a codi
 
-```powershell
-$a = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-File C:\Scripts\copia-gpo.ps1"
-$t = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Friday -At 20:00
-Register-ScheduledTask -TaskName "CopiaGPO" -TaskPath "\PR1\" -Action $a -Trigger $t -User "SYSTEM"
-Get-ScheduledTask -TaskPath "\PR1\" | Get-ScheduledTaskInfo     # LastRunTime, LastTaskResult (0 = correcte)
-```
+També es poden automatitzar **les màquines senceres**, descrivint-les en fitxers de text:
 
-## Restriccions de seguretat
-
-Programar una tasca és poder executar codi en el futur, sovint com a administrador. Per això s'ha de limitar:
-
-| Mesura | Linux | Windows |
+| Eina | Per a què serveix | Fitxer |
 |---|---|---|
-| Qui pot programar | `/etc/cron.allow` (si existeix, **només** els usuaris de la llista) i `/etc/cron.deny`; igual amb `/etc/at.allow` i `/etc/at.deny` | Només administradors creen tasques que s'executen com a SYSTEM |
-| Fitxers de les tasques | Unitats i guions propietat de `root`, permisos `644` (unitats) i `750` o `700` (guions) | Guions en una carpeta on els usuaris no puguin escriure |
-| Compte d'execució | El mínim necessari (`User=` a la unitat si no cal root) | Compte de servei; en domini, comptes de servei administrats (gMSA) |
-| Secrets | Mai contrasenyes dins dels guions ni del Vagrantfile; les còpies contenen secrets (`/etc/shadow`, claus): protegeix-les | Igual |
+| **Vagrant** | **Crear** màquines virtuals: memòria, discos, xarxes | `Vagrantfile` |
+| **Ansible** | **Configurar** màquines: instal·lar paquets, copiar fitxers, engegar serveis | **playbook** (`.yml`) i **inventari** |
 
-Un atacant que pot escriure en un guió que root executa cada nit té el sistema: per això importa qui és el propietari dels guions.
+Una tasca és **idempotent** quan es pot executar moltes vegades i el resultat és sempre el mateix. La primera vegada Ansible instal·la Apache (*changed*); la segona veu que ja hi és i no fa res (*ok*). Per això, executar un playbook per segona vegada ha d'acabar amb `changed=0`.
 
-## Eines gràfiques per planificar
+La pàgina següent explica com es fa tot això a la **xarxa del PR1**.
 
-| Eina | On | Al PR1 |
-|---|---|---|
-| Interfície web de Proxmox → *Centre de dades → Còpia de seguretat* | Navegador | **g.1** (és l'eina gràfica que demana la rúbrica) |
-| Programador de tasques | Windows Server / Windows 11 | Alternativa a WS1 (opcional) |
-| Cockpit (`cockpit` i el seu mòdul de serveis) | Navegador, port 9090 | Veure i engegar timers d'Ubuntu (opcional) |
-
-## Informació del sistema (continguts 3.1–3.3)
-
-Per automatitzar has de saber on són les coses:
-
-| Directori | Què hi ha | Relació amb la RA3 |
-|---|---|---|
-| `/etc` | Configuració | Unitats locals a `/etc/systemd/system/`, `/etc/crontab`, `/etc/cron.d/`. És el que més es copia (d.2) |
-| `/var/log` i `journalctl` | Registres | On comproves que una tasca s'ha executat |
-| `/var/spool/cron` | Taules de cron dels usuaris | `crontab -e` |
-| `/usr/local/sbin` | Guions de l'administrador | Hi van `apagada-jornada.sh` i `copia-programari.sh` |
-| `/proc` i `/sys` | **Sistemes de fitxers virtuals**: el nucli hi mostra processos i maquinari com si fossin fitxers | `/proc/cpuinfo`, `/proc/meminfo`, `/sys/class/net/` |
-
-Ordres per obtenir informació del sistema (útils als guions i a la documentació): `hostnamectl`, `uname -a`, `lscpu`, `free -h`, `lsblk`, `df -h`, `ip -br address`, `timedatectl` (zona horària: imprescindible per programar a l'hora correcta).
-
-## Infraestructura com a codi
-
-**Vagrant** i **Ansible** també són automatització: en lloc de programar *quan* es fa una tasca, descriuen *com ha de quedar* una màquina, i l'eina la deixa així. La propietat clau és la **idempotència**: executar-ho dues vegades deixa el mateix resultat (la segona vegada no canvia res). Ho veuràs a les pàgines d.1 i I.
 
 
 ---
-[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · [Següent: b.1 →](02-b1-apagada-proxmox.md)
+← Anterior · [Inici](README.md) · [Següent: Context →](00-infraestructura.md)

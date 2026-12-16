@@ -8,11 +8,19 @@
 
 **Què demana la rúbrica:** *indica en quins casos utilitza mecanismes d'encriptació de la informació transferida en aquest projecte, quins són, i explica per què no transfereix la informació sense encriptar.*
 
-## Per què xifrar
+### Què és
+
+Has d'explicar **quines comunicacions del projecte van xifrades** i amb quin mecanisme (SSH, TLS de la web, RDP…), **quines no** i **per què no s'ha d'enviar informació sense xifrar**.
+
+Sense xifratge, qualsevol que capturi el trànsit de la xarxa pot llegir les **contrasenyes** i les dades.
+
+### Com es fa al PR1
+
+#### Per què xifrar
 
 Per una xarxa compartida (l'aula, la wifi, Internet) qualsevol pot **capturar el trànsit** (`tcpdump`, Wireshark). Sense xifratge es veuen les **contrasenyes**, el contingut i les ordres, i algú es pot fer passar pel servidor (*man-in-the-middle*). El xifratge dona **confidencialitat** (no es llegeix), **integritat** (no es modifica) i, amb l'empremta o el certificat, **autenticitat** (el servidor és qui diu). Per això Telnet, FTP o rlogin s'han substituït per SSH, SFTP i TLS.
 
-## Els fluxos del PR1
+#### Els fluxos del PR1
 
 | Flux | Mecanisme | Com ho comproves |
 |---|---|---|
@@ -24,7 +32,7 @@ Per una xarxa compartida (l'aula, la wifi, Internet) qualsevol pot **capturar el
 | Consultes LDAP des d'UD1 | **Kerberos (GSSAPI)**: signat i xifrat | `ldapsearch -Y GSSAPI ...` funciona; l'autenticació simple per 389 queda rebutjada |
 | RSAT (WC1 → WS1) | Kerberos (signatura i segellat de LDAP i RPC) | — |
 
-## Els que no van xifrats (i per què s'accepten o com es protegeixen)
+#### Els que no van xifrats (i per què s'accepten o com es protegeixen)
 
 | Flux | Per què va en clar | Mitigació al PR1 |
 |---|---|---|

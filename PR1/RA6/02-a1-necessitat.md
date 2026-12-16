@@ -1,6 +1,6 @@
 [M06](../../README.md) › **Projecte 1 (PR1)** › [RA6 · Integració de sistemes](README.md)
 
-[← Anterior: Teoria](01-teoria-integracio.md) · [Inici](README.md) · [Següent: b.1 →](03-b1-permisos.md)
+[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · [Següent: b.1 →](03-b1-permisos.md)
 
 # a.1 · Per què integrar sistemes lliures i propietaris
 
@@ -8,9 +8,15 @@
 
 **Què demana la rúbrica:** *explica i justifica, si és el cas, la necessitat o conveniència d'integrar en la infraestructura informàtica de l'empresa sistemes operatius lliures i propietaris. Si no és el cas i tinguessis la responsabilitat de decidir-ho, explica i justifica quin tipus de sistemes operatius integraries.*
 
-No es tracta de dir que «Linux és gratis» o que «Windows és més fàcil». Es tracta de mirar **la teva infraestructura** i explicar per què **cada servei és al sistema on és**, què guanyes amb aquesta barreja i què et costa (els requisits per fer-la funcionar).
+### Què és
 
-## Com raonar-ho
+A la teva infraestructura conviuen sistemes **lliures** (Ubuntu, Proxmox, TrueNAS) i **propietaris** (Windows Server, Windows 11). Has d'explicar **per què**.
+
+No es tracta de dir que «Linux és gratis» o que «Windows és més fàcil». Has de mirar **el teu projecte** i explicar per què **cada servei és al sistema on és**, què hi guanyes amb aquesta barreja i què cal perquè funcioni junta.
+
+### Com es fa al PR1
+
+#### Com raonar-ho
 
 Per a cada servei important del projecte, quatre preguntes:
 
@@ -19,7 +25,7 @@ Per a cada servei important del projecte, quatre preguntes:
 3. **Quina alternativa hi hauria?** (un Samba com a DC, un Windows Server de fitxers, un emmagatzematge comercial...)
 4. **Què necessita per conviure amb la resta?** DNS, hora, autenticació, protocols oberts.
 
-## Exemple de taula *[FICTÍCIA]*
+#### Exemple de taula *[FICTÍCIA]*
 
 | Servei | Sistema triat | Per què | Alternativa |
 |---|---|---|---|
@@ -29,7 +35,7 @@ Per a cada servei important del projecte, quatre preguntes:
 | Emmagatzematge de còpies | TrueNAS (lliure) | ZFS (integritat, instantànies), NFS/SMB/iSCSI des de la web | Un Windows Server de fitxers o una cabina comercial |
 | Escriptori d'oficina | WC1 (Windows 11, propietari) | Programari d'oficina i de gestió que només hi ha per a Windows | Escriptori Linux (UD1) per a perfils tècnics |
 
-## Els requisits d'interoperabilitat
+#### Els requisits d'interoperabilitat
 
 La segona meitat de la resposta és **què cal perquè tot això funcioni junt**. Al PR1:
 
@@ -38,7 +44,7 @@ La segona meitat de la resposta és **què cal perquè tot això funcioni junt**
 - **Autenticació centralitzada**: UD1 entra al domini amb `realmd` i SSSD i els usuaris de l'AD hi poden iniciar sessió (RA1).
 - **Protocols oberts** per compartir: NFS i SMB tenen clients a tots els sistemes; RDP, SSH i HTTPS també (RA4).
 
-## Errors habituals
+### Errors habituals
 
 - Text genèric (o copiat) sense cap referència als serveis del projecte.
 - Justificar només el preu: també compten les funcions, els estàndards, el suport i l'equip.
@@ -46,4 +52,4 @@ La segona meitat de la resposta és **què cal perquè tot això funcioni junt**
 
 
 ---
-[← Anterior: Teoria](01-teoria-integracio.md) · [Inici](README.md) · [Següent: b.1 →](03-b1-permisos.md)
+[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · [Següent: b.1 →](03-b1-permisos.md)

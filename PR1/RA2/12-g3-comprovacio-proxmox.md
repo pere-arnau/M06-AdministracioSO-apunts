@@ -6,15 +6,13 @@
 
 > **Què has de saber:** Després de reiniciar el node, tot arrenca sol, en ordre, i els serveis responen des d'un client.
 
-### La idea comuna de tots els apartats g)
+### Què és
 
-Els apartats g) demanen **comprovar el funcionament**. Una comprovació bona té tres parts:
+A g.3 comproves els serveis del **CPD**. La prova principal és **reiniciar el servidor Proxmox** i veure que totes les màquines tornen soles, en l'ordre previst, i que els seus serveis responen **des d'un client**.
 
-1. **Des d'un client**, no des del mateix servidor (provar `localhost` no demostra que la xarxa, el tallafoc i el DNS funcionin).
-2. **Després d'un reinici**, perquè la lletra G de la rúbrica parla de la **seqüència d'engegada**: el servei ha d'arrencar sol, en l'ordre correcte.
-3. **Amb la seqüència d'arrencada a la vista**: `systemd-analyze critical-chain <servei>.service` a Linux o l'ordre d'arrencada a Proxmox.
+### Com es fa al PR1
 
-### La prova principal: reiniciar el node
+#### La prova principal: reiniciar el node
 
 1. Anota l'estat: `qm list`, `pct list` i els serveis de cada convidat.
 2. Reinicia el node de manera ordenada (*Reboot* a la interfície web). Pacta-ho amb el grup.
@@ -25,7 +23,7 @@ journalctl -b -u pve-guests --no-pager      # l'ordre en què s'han engegat els 
 qm list ; pct list                          # tots els que tenen onboot=1 han de ser "running"
 ```
 
-### Proves des d'un client
+#### Proves des d'un client
 
 | Servei | Prova | Des d'on |
 |---|---|---|
@@ -41,7 +39,11 @@ qm list ; pct list                          # tots els que tenen onboot=1 han de
 
 Dins d'una VM, la seqüència d'arrencada: `systemd-analyze critical-chain apache2.service`.
 
-**Errors habituals.** Engegar les VM a mà després del reinici i presentar-ho com si haguessin arrencat soles. Proves només des de la consola del node. Muntatges NFS que no tornen perquè falta `_netdev` o perquè el client arrenca abans que el TrueNAS.
+### Errors habituals
+
+- Engegar les VM a mà després del reinici i presentar-ho com si haguessin arrencat soles.
+- Proves només des de la consola del node.
+- Muntatges NFS que no tornen perquè falta `_netdev` o perquè el client arrenca abans que el TrueNAS.
 
 
 ---

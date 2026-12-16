@@ -6,7 +6,13 @@
 
 > **Què has de saber:** Com documentar les cinc instal·lacions: Ubuntu Server, Windows Server, Proxmox, Ubuntu Server a Proxmox i Debian a Isard.
 
-Els apartats **Extra** demanen documentar la instal·lació de sistemes operatius lliures i propietaris. Una instal·lació ben documentada **no és una galeria de captures**: és la llista de **decisions** que has pres (disc, particions, xarxa, usuari, serveis) i **per què**.
+### Què és
+
+Els apartats **Extra** demanen documentar la **instal·lació** de diversos sistemes operatius.
+
+Una bona documentació **no és una col·lecció de captures**: és la llista de **decisions** que has pres (disc, particions, xarxa, usuari, serveis) i **per què** les has pres.
+
+### Com es fa al PR1
 
 | Apartat | Què | Entorn | Què no pot faltar |
 |---|---|---|---|
@@ -16,7 +22,7 @@ Els apartats **Extra** demanen documentar la instal·lació de sistemes operatiu
 | Extra.4 | Ubuntu Server | VM a Proxmox | Disc i xarxa **VirtIO**, `qemu-guest-agent` (enllaça amb l'e.1), `onboot` (d.3). És la base d'USP1 |
 | Extra.5 | Debian Desktop | Isard | Instal·lació **per xarxa** des d'US2 (enllaça amb el d.5 i el g.5) |
 
-### Com documentar una instal·lació
+#### Com documentar una instal·lació
 
 1. **Objectiu i requisits**: per a què serà la màquina i quins recursos li dones (i per què).
 2. **Origen**: d'on surt la ISO, quina versió és i com has comprovat que no està corrupta (suma SHA-256).
@@ -24,7 +30,7 @@ Els apartats **Extra** demanen documentar la instal·lació de sistemes operatiu
 4. **Post-instal·lació**: actualitzacions, eines del convidat, xarxa definitiva, SSH.
 5. **Comprovació**: la versió (`lsb_release -a`, `winver`, `pveversion`), la xarxa (`ip a`, `ipconfig`) i que arrenca sola.
 
-### Ordres útils de comprovació
+#### Ordres útils de comprovació
 
 ```bash
 lsb_release -a ; uname -r ; hostnamectl         # Ubuntu / Debian
@@ -36,7 +42,12 @@ sha256sum fitxer.iso                             # integritat de la ISO
 Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsHardwareAbstractionLayer
 ```
 
-**Errors habituals.** Captures sense explicació. No dir la versió instal·lada. A Proxmox, oblidar els usuaris i el grup d'administradors que demana l'esquema. Instal·lar Ubuntu a Proxmox amb controladors emulats lents en lloc de VirtIO.
+### Errors habituals
+
+- Captures sense explicació.
+- No dir la versió instal·lada.
+- A Proxmox, oblidar els usuaris i el grup d'administradors que demana l'esquema.
+- Instal·lar Ubuntu a Proxmox amb controladors emulats lents en lloc de VirtIO.
 
 
 ---

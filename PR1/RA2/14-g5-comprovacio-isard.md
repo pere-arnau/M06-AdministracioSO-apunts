@@ -6,15 +6,13 @@
 
 > **Què has de saber:** DD1 s'instal·la per xarxa des d'US2 i després surt a Internet amb US2 com a router.
 
-### La idea comuna de tots els apartats g)
+### Què és
 
-Els apartats g) demanen **comprovar el funcionament**. Una comprovació bona té tres parts:
+A g.5 la prova és fer el que s'ha preparat: **instal·lar DD1 per la xarxa** des d'US2 i, al final, comprovar que DD1 surt a Internet **a través d'US2**.
 
-1. **Des d'un client**, no des del mateix servidor (provar `localhost` no demostra que la xarxa, el tallafoc i el DNS funcionin).
-2. **Després d'un reinici**, perquè la lletra G de la rúbrica parla de la **seqüència d'engegada**: el servei ha d'arrencar sol, en l'ordre correcte.
-3. **Amb la seqüència d'arrencada a la vista**: `systemd-analyze critical-chain <servei>.service` a Linux o l'ordre d'arrencada a Proxmox.
+### Com es fa al PR1
 
-### La prova: instal·lar DD1 per xarxa
+#### La prova: instal·lar DD1 per xarxa
 
 1. A Isard, DD1 amb la xarxa **PersonalX** (i Default, al principi, si cal) i l'arrencada per xarxa la primera.
 2. A US2, segueix el registre mentre engegues DD1:
@@ -33,11 +31,15 @@ ping -c2 1.1.1.1 ; ping -c2 deb.debian.org
 tracepath -n 1.1.1.1        # el primer salt és US2
 ```
 
-### Seqüència d'arrencada d'US2
+#### Seqüència d'arrencada d'US2
 
 Després de reiniciar US2: `systemd-analyze critical-chain isc-dhcp-server.service`. Si el DHCP falla a l'arrencada, sol ser perquè ha arrencat abans que la interfície tingués IP: el registre ho dirà.
 
-**Errors habituals.** No guardar el registre del DHCP i del TFTP (només la captura de l'instal·lador). DD1 que encara té la Default i surt a Internet per allà, no per US2. Oblidar el MASQUERADE persistent.
+### Errors habituals
+
+- No guardar el registre del DHCP i del TFTP (només la captura de l'instal·lador).
+- DD1 que encara té la Default i surt a Internet per allà, no per US2.
+- Oblidar el MASQUERADE persistent.
 
 
 ---

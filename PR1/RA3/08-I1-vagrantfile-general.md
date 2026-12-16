@@ -6,9 +6,15 @@
 
 > **Què has de saber:** Escriure el Vagrantfile complet amb US1–US4, les xarxes NAT, Host-Only, Bridge RJ45 i Interna, i el pont br0 a US1.
 
-L'apartat I.1 demana la **configuració general** del Vagrantfile: **quatre màquines** (US1, US2, US3, US4), **quatre tipus de xarxa** (NAT, Host-Only, Bridge RJ45 i Interna) i el **pont br0 entre la Interna i el Bridge RJ45**.
+### Què és
 
-## Les xarxes de cada màquina
+El **Vagrantfile** ha de crear **quatre màquines** (US1, US2, US3 i US4) amb **quatre tipus de xarxa** (NAT, Host-Only, Bridge i Interna).
+
+A més, a US1 cal un **pont** anomenat **br0** que uneix la xarxa Interna amb la Bridge. Un pont fa que dues xarxes funcionin com si fossin una sola.
+
+### Com es fa al PR1
+
+#### Les xarxes de cada màquina
 
 | Xarxa | Per a què serveix | US1 | US2 | US3 | US4 |
 |---|---|---|---|---|---|
@@ -19,7 +25,7 @@ L'apartat I.1 demana la **configuració general** del Vagrantfile: **quatre màq
 
 Segons l'esquema, **només US1** té Bridge. US2–US4 arriben al CPD per la Interna, a través del pont d'US1.
 
-## Què és br0
+#### Què és br0
 
 Un **pont** (*bridge*) és un **switch dins de la màquina**: uneix dues targetes en un mateix segment de xarxa. A US1, br0 uneix:
 
@@ -51,7 +57,7 @@ Tres regles del pont:
 
 **El DHCP d'US1 no escolta mai a br0** (només a la Host-Only): si ho fes, donaria adreces a tot el grup i al CPD.
 
-## El Vagrantfile complet
+#### El Vagrantfile complet
 
 Continua el de la RA2. Els canvis per a la RA3 estan marcats amb `# RA3`.
 
@@ -132,7 +138,7 @@ Per què cada canvi:
 - `client-xarxa.sh` (US2–US4) és el de la RA2: posa la Host-Only (`enp0s8`) en DHCP amb mètrica 50, perquè rebin la IP de la reserva i facin servir US1 de passarel·la.
 - El provisionador **`desplegament`** té `run: "never"`: no s'executa amb `vagrant up`, sinó quan tu ho demanes, quan les quatre màquines ja existeixen (pàgina *Ansible*).
 
-## El pont amb netplan (dins d'US1)
+#### El pont amb netplan (dins d'US1)
 
 Primer, comprova com es diuen les targetes (amb l'ordre del Vagrantfile, normalment `enp0s3` NAT, `enp0s8` Host-Only, `enp0s9` Interna, `enp0s10` Bridge):
 
@@ -170,7 +176,7 @@ netplan generate && netplan apply
 
 La resta de `us1-xarxa.sh` és el que ja tenies a la RA2: `ip_forward` i MASQUERADE persistents (gateway) i el DHCP per reserva MAC a la Host-Only. Va a la capa 1 perquè **US2–US4 necessiten el DHCP d'US1 per tenir IP a la Host-Only**, i Ansible hi entra per aquesta IP.
 
-## Comprovar-ho
+#### Comprovar-ho
 
 ```bash
 vagrant ssh us1
@@ -183,7 +189,7 @@ exit
 vagrant ssh us3 -c "ping -c2 <IP_TRUENAS>"    # US3 arriba al TrueNAS a través de br0
 ```
 
-## Errors típics
+### Errors habituals
 
 | Símptoma | Causa | Solució |
 |---|---|---|

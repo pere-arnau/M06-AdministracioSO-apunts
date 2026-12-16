@@ -6,9 +6,15 @@
 
 > **Què has de saber:** Un mapa de dependències, una matriu i una prova de fallada controlada.
 
-Cap servei del PR1 funciona sol. L'i.2 et demana **explicar qui depèn de qui** perquè la infraestructura funcioni, i **demostrar-ho**.
+### Què és
 
-### Tipus de dependència
+Cap servei del PR1 funciona sol. Per exemple, si el DNS d'US1 cau, molts altres serveis deixen de funcionar encara que estiguin engegats.
+
+A i.2 has d'explicar **qui depèn de qui** (en un mapa o una taula) i **demostrar-ho**: atures un servei a propòsit i mires què deixa de funcionar.
+
+### Com es fa al PR1
+
+#### Tipus de dependència
 
 | Tipus | Exemple |
 |---|---|
@@ -19,7 +25,7 @@ Cap servei del PR1 funciona sol. L'i.2 et demana **explicar qui depèn de qui** 
 | **Autenticació** | WC1 i UD1 necessiten AD DS de WS1 (Kerberos, LDAP) |
 | **Arrencada** | UD2 necessita DHCP (US1) + TFTP i HTTP (US4); DD1 necessita US2 a Isard |
 
-### El mapa
+#### El mapa
 
 ```mermaid
 flowchart LR
@@ -49,7 +55,7 @@ flowchart LR
 
 Afegeix-hi també les dependències dels altres entorns (Proxmox: tothom → TrueNAS i USP1; Isard: DD1 → US2).
 
-### La matriu
+#### La matriu
 
 | Servei (qui el fa servir) | Necessita | Tipus | Si la dependència cau... |
 |---|---|---|---|
@@ -62,7 +68,7 @@ Afegeix-hi també les dependències dels altres entorns (Proxmox: tothom → Tru
 | UD2 | US1 DHCP + US4 TFTP/HTTP | Arrencada | No arrenca cap sistema |
 | US3 | TrueNAS NFS | Dades | Sense còpies al disc de xarxa |
 
-### Dependències dins d'una màquina
+#### Dependències dins d'una màquina
 
 systemd també té dependències entre unitats. Pots mostrar-ne alguna:
 
@@ -73,7 +79,7 @@ systemctl cat isc-dhcp-server.service | grep -E 'After|Wants|Requires'
 
 A Windows: `Get-Service DNS -RequiredServices` i `Get-Service NTDS -DependentServices`.
 
-### Fallada controlada
+#### Fallada controlada
 
 Tria una dependència, **atura-la** i observa l'efecte en una altra màquina. Després torna-la a engegar. Exemple:
 
@@ -90,7 +96,12 @@ sudo systemctl start named
 
 Documenta-ho com un experiment: hipòtesi (què esperes que passi), prova, resultat i conclusió.
 
-**Errors habituals.** Un diagrama de xarxa físic (cables i xarxes) en lloc d'un de dependències entre serveis. Oblidar la passarel·la. No detectar la dependència circular entre DNS i AD DS a WS1. Cap prova.
+### Errors habituals
+
+- Un diagrama de xarxa físic (cables i xarxes) en lloc d'un de dependències entre serveis.
+- Oblidar la passarel·la.
+- No detectar la dependència circular entre DNS i AD DS a WS1.
+- Cap prova.
 
 
 ---

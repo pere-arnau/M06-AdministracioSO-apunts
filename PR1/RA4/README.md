@@ -4,14 +4,14 @@
 
 Guia de consulta del CFGS ASIX (curs 2026-27). La RA4 avalua que sàpigues **administrar a distància** cada sistema del PR1 (US1–US4, WS1, WC1, UD1, el Proxmox del CPD, el TrueNAS, AWS) amb el mètode adequat (SSH amb claus, túnels, Escriptori remot, PowerShell Remoting, RSAT i consoles web), amb **comptes nominals** i per **canals xifrats**, i que ho documentis. **No substitueix la rúbrica oficial ni les indicacions del professorat.**
 
-Versió 1.1 · 11/12/2026 · També la tens en PDF: [`pdf/PR1_M06_RA4_Guia.pdf`](pdf/PR1_M06_RA4_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
+Versió 2.0 · 16/12/2026 · També la tens en PDF: [`pdf/PR1_M06_RA4_Guia.pdf`](pdf/PR1_M06_RA4_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
 
 ## Índex
 
 | Apartat | Què has de saber |
 |---|---|
+| [Teoria · L'administració remota explicada de manera senzilla](01-teoria-acces-remot.md) | Per què s'administra a distància, SSH i les claus, l'escriptori remot, les eines de Windows, els ports, el xifratge i els comptes |
 | [Context · La RA4 dins del PR1: administrar-ho tot sense ser-hi davant](00-infraestructura.md) | Quins sistemes s'administren a distància, amb quin mètode, des d'on i amb quin compte, i com es relaciona amb les altres RA |
-| [Teoria · Accés i administració remota: mètodes, protocols, ports i xifratge](01-teoria-acces-remot.md) | Tipus d'accés remot, SSH (claus, túnels, transferència), RDP i NLA, WinRM, VNC i consoles web, i què vol dir orientat a sessió |
 | [a.1 · Inventari dels mètodes d'accés i d'administració remota](02-a1-inventari.md) | Fer la llista de tots els mètodes d'accés remot del projecte amb la primera pàgina de la memòria on surten instal·lats, configurats i emprats |
 | [a.2 · Túnel SSH: la web de Proxmox com si fos 127.0.0.1:4444](03-a2-tunel-ssh.md) | Redirigir un port remot a un port local amb ssh -L, entendre els tres extrems del túnel i demostrar-ho al navegador |
 | [a.3 · SSH sense contrasenya a US1–US4: claus desplegades amb Ansible](04-a3-claus-ansible.md) | Generar el teu parell de claus, desplegar-ne la pública a les quatre màquines amb un playbook i entrar-hi sense contrasenya |
@@ -30,7 +30,7 @@ Versió 1.1 · 11/12/2026 · També la tens en PDF: [`pdf/PR1_M06_RA4_Guia.pdf`]
 
 ## Com fer servir aquesta guia
 
-Comença pel [context](00-infraestructura.md) i per la pàgina de [teoria](01-teoria-acces-remot.md): SSH, RDP, WinRM, consoles web, ports i xifratge surten a tots els apartats. Després segueix l'ordre de la rúbrica. Moltes evidències es fan una sola vegada i serveixen per a diversos apartats (per exemple, la prova de l'Escriptori remot serveix per a c.1, d.1, f.3, f.4 i g.1): la pàgina de cada apartat t'ho diu. Substitueix sempre `X` (número de grup), `xxx.yyy`, `grupX` i les adreces d'exemple pels valors del teu grup.
+Comença per la pàgina de [teoria](01-teoria-acces-remot.md), que explica els conceptes generals, i després pel [context](00-infraestructura.md): SSH, RDP, WinRM, consoles web, ports i xifratge surten a tots els apartats. Després segueix l'ordre de la rúbrica. Moltes evidències es fan una sola vegada i serveixen per a diversos apartats (per exemple, la prova de l'Escriptori remot serveix per a c.1, d.1, f.3, f.4 i g.1): la pàgina de cada apartat t'ho diu. Substitueix sempre `X` (número de grup), `xxx.yyy`, `grupX` i les adreces d'exemple pels valors del teu grup.
 
 ## Fonts
 

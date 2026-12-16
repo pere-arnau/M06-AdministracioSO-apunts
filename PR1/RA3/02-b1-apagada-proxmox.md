@@ -1,25 +1,29 @@
 [M06](../../README.md) › **Projecte 1 (PR1)** › [RA3 · Automatització de tasques](README.md)
 
-[← Anterior: Teoria](01-teoria-automatitzacio.md) · [Inici](README.md) · [Següent: b.2 →](03-b2-comprovacio-apagada.md)
+[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · [Següent: b.2 →](03-b2-comprovacio-apagada.md)
 
 # b.1 · Programar l'apagada automàtica del Proxmox
 
 > **Què has de saber:** Programar amb ordres que el node Proxmox s'apagui sol i de manera ordenada en acabar la jornada docent.
 
-L'apartat demana que el **node Proxmox del grup** s'apagui sol cada dia lectiu en acabar la jornada. S'ha de fer **amb ordres** (la lletra B de la rúbrica és *«Utilitza comandes del sistema per a la planificació de tasques»*), no amb la interfície web.
+### Què és
 
-**Hora:** de dilluns a divendres a les **21:00**, amb **10 minuts d'avís**.
+El servidor **Proxmox** del grup s'ha d'apagar **sol** cada dia lectiu en acabar la jornada: **de dilluns a divendres a les 21:00**, amb **10 minuts d'avís**. S'ha de programar **amb ordres** (cron o un temporitzador de systemd), no amb la interfície web.
+
+Com que el Proxmox és **compartit**, aquest curs l'apagada és **simulada**: la tasca fa tot el procés (s'executa a l'hora, avisa i ho escriu al registre), però només envia l'avís (`shutdown -k`) en lloc d'apagar. L'evidència és **el registre** de cada execució.
+
+### Com es fa al PR1
 
 > **Apagada simulada (curs 2026-27).** El Proxmox del grup és **compartit**: si s'apagués de veritat, deixaria sense servei la feina de tothom. Per això la tasca fa **tot el procés real** (s'executa sola a l'hora, comprova les condicions, avisa les sessions obertes i ho deixa escrit al registre), però en lloc d'apagar crida `shutdown -k`, que **només envia l'avís**. L'evidència de b.1 és **el registre** de cada execució. El mateix guió, amb el paràmetre `real`, apagaria el node: és el que faries en un servidor propi.
 
-## Què passa quan el node s'apaga
+#### Què passa quan el node s'apaga
 
 Quan executes `shutdown` al node, Proxmox **atura primer els convidats** (VM i contenidors) en ordre invers al d'arrencada, cadascun amb el seu temps d'espera (`down`), i després s'apaga el servidor. Ho vas configurar i comprovar a la **RA2 (d.3, e.1 i g.6)**. Per això, quan una apagada és real, ha de ser sempre **ordenada**:
 
 - **Sí:** `shutdown -h +10 "missatge"` (avisa, espera i apaga ordenadament).
 - **No:** `poweroff -f`, `halt -f` o `ipmitool chassis power off`: tallen de cop i les VM no s'aturen bé.
 
-## Abans de començar: l'hora del node
+#### Abans de començar: l'hora del node
 
 ```bash
 timedatectl                                       # "Time zone" ha de ser Europe/Madrid
@@ -28,7 +32,7 @@ sudo timedatectl set-timezone Europe/Madrid       # si no ho és
 
 Si la zona horària és UTC, la tasca s'executarà una o dues hores més tard del que vols.
 
-## 1. El guió
+#### 1. El guió
 
 Fes-ho tot com a **root** a la shell del node (*interfície web → node → >_ Shell*, o `ssh root@<IP_PROXMOX>`).
 
@@ -86,7 +90,7 @@ Què fa cada part:
 - `pgrep -f vzdump` busca una còpia de Proxmox en marxa. Si n'hi ha, espera (fins a una hora) i, si no acaba, no apaga.
 - Sense paràmetre, el guió fa l'**apagada simulada**: `shutdown -k` **només envia l'avís** (no apaga) i el registre diu `SIMULADA`. Amb `real`, apagaria el node ordenadament.
 
-## 2. Programar-la amb cron
+#### 2. Programar-la amb cron
 
 Comprova que cron funciona (`systemctl status cron`) i crea el fitxer `/etc/cron.d/apagada-jornada`:
 
@@ -105,7 +109,7 @@ cat /etc/cron.d/apagada-jornada
 - `1-5` vol dir de dilluns a divendres. Les rutes han de ser **absolutes**.
 - cron llegeix el fitxer sol, no cal reiniciar-lo. Si el nom del fitxer té un punt (`apagada.cron`), cron **l'ignora**.
 
-## 3. Alternativa: un systemd timer
+#### 3. Alternativa: un systemd timer
 
 Si prefereixes un timer (té registre per tasca i `systemctl list-timers`), en lloc de la línia de cron fes servir aquestes dues unitats.
 
@@ -143,7 +147,7 @@ systemctl list-timers apagada-jornada.timer       # columna NEXT: la propera exe
 
 No facis les dues coses alhora: o cron o timer.
 
-## 4. Demostrar que s'ha executat sola
+#### 4. Demostrar que s'ha executat sola
 
 L'endemà al matí (el node continua engegat, perquè l'apagada és simulada):
 
@@ -154,7 +158,7 @@ journalctl -u cron --since yesterday | grep apagada   # cron va llançar el gui�
 
 Aquestes dues línies, amb **data i hora**, són l'evidència de b.1: la tasca s'ha executat **sola** a l'hora prevista. (Si fas servir el timer: `systemctl list-timers apagada-jornada.timer`, columna LAST.)
 
-## Errors típics
+### Errors habituals
 
 | Símptoma | Causa | Solució |
 |---|---|---|
@@ -167,4 +171,4 @@ Aquestes dues línies, amb **data i hora**, són l'evidència de b.1: la tasca s
 
 
 ---
-[← Anterior: Teoria](01-teoria-automatitzacio.md) · [Inici](README.md) · [Següent: b.2 →](03-b2-comprovacio-apagada.md)
+[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · [Següent: b.2 →](03-b2-comprovacio-apagada.md)

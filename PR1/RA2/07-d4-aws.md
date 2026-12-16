@@ -6,9 +6,15 @@
 
 > **Què has de saber:** Instància EC2 amb IP fixa, ports mínims oberts i Apache2 habilitat.
 
-A AWS tens una còpia d'**US1** en una instància **EC2** Ubuntu Server amb **Apache2**. Segons l'esquema: adreça IP pública fixa (IPv4, i IPv6 si en teniu), obertura només dels ports **SSH, HTTP i HTTPS**, Apache amb `mod_info`/`mod_status`, autenticació bàsica, carpeta privada amb *digest*, Webalizer i GoAccess, i certificat Let's Encrypt. Aquest apartat és **per a tothom**: no hi ha distinció dual.
+### Què és
 
-### Les peces d'AWS
+A **AWS** (el núvol d'Amazon) tens una còpia d'**US1** en una màquina virtual anomenada **instància EC2**, amb el servidor web **Apache2**.
+
+Has de fer que tingui una **adreça IP pública fixa**, que només tingui oberts els ports necessaris (**SSH, HTTP i HTTPS**) i que Apache **s'engegui sol**.
+
+### Com es fa al PR1
+
+#### Les peces d'AWS
 
 | Peça | Què és |
 |---|---|
@@ -19,7 +25,7 @@ A AWS tens una còpia d'**US1** en una instància **EC2** Ubuntu Server amb **Ap
 | **Parell de claus** | Fitxer `.pem` per entrar per SSH |
 | **VPC, subxarxa, ACL** | La xarxa virtual on viu la instància |
 
-### Engegar el servei
+#### Engegar el servei
 
 1. **Consola d'AWS → EC2 → Instàncies**: la instància ha d'estar *Running*.
 2. **Elastic IP**: *EC2 → Elastic IPs → Allocate* i després *Associate* a la instància.
@@ -46,17 +52,22 @@ sudo ufw status                      # si està actiu, ha de permetre 22, 80 i 4
 
 **Hi ha dos tallafocs** entre Internet i el teu Apache: el **grup de seguretat** d'AWS i el de la mateixa VM (`ufw`). Si la web no respon, revisa'ls tots dos.
 
-### Terraform (opcional)
+#### Terraform (opcional)
 
 L'esquema esmenta **Terraform** per crear la instància amb codi, igual que Vagrant ho fa al portàtil. Si el feu servir, lliureu el fitxer `.tf` i la sortida de `terraform plan` i `terraform apply`, sense les claus d'accés.
 
-### Costos i seguretat
+#### Costos i seguretat
 
 - **Stop** atura la instància (es pot tornar a engegar). **Terminate** l'**esborra** per sempre: compte.
 - Atura la instància quan no la facis servir. Les adreces IPv4 públiques, incloses les Elastic IP, tenen cost.
 - El fitxer `.pem` no es puja mai a cap repositori ni surt a la memòria.
 
-**Errors habituals.** No tenir Elastic IP i que el DNS apunti a una IP vella. Falta la regla d'HTTP o només hi ha la d'IPv4. SSH obert a tot Internet. `ufw` actiu sense permetre el port 80.
+### Errors habituals
+
+- No tenir Elastic IP i que el DNS apunti a una IP vella.
+- Falta la regla d'HTTP o només hi ha la d'IPv4.
+- SSH obert a tot Internet.
+- `ufw` actiu sense permetre el port 80.
 
 
 ---

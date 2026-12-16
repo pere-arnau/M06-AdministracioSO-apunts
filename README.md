@@ -4,6 +4,8 @@ CFGS ASIX · Curs 2026-27
 
 Guies de consulta organitzades **per projecte**. Cada resultat d'aprenentatge (RA) té una mini wiki (una pàgina per apartat de la rúbrica), un resum i la versió en PDF. Fes clic al botó de la RA que vulguis consultar.
 
+**Per on començar:** cada wiki comença amb una pàgina de **teoria general**, explicada de manera senzilla (és el mateix que la presentació de classe). Després, cada apartat de la rúbrica té un «Què és» planer, com es fa al PR1, com es comprova i els errors habituals.
+
 **Què hi ha a cada botó:** *Wiki* és la guia completa, una pàgina per apartat de la rúbrica. *Resum web* i *Resum PDF* tenen el mateix contingut: el web es llegeix directament aquí i el PDF és per descarregar o imprimir. *Guia PDF* és la wiki sencera en un sol PDF.
 
 ## Projecte 1 (PR1)

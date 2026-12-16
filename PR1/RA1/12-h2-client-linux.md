@@ -2,34 +2,43 @@
 
 [← Anterior: h.1](11-h1-client-windows.md) · [Inici](README.md) · [Següent: i.1 →](13-i1-eines-comandes.md)
 
-# h.2 · Integrar el client Linux al domini
+# h.2 · Unir el client Linux al domini
 
-> **Què has de saber:** Unió d'UD1, keytab i comprovacions des dels dos costats.
+> **Què has de saber:** Comprovar des del DC i des d'UD1 que UD1 és membre del domini.
 
-Quan `realm join` uneix UD1 al domini, passa el mateix que amb un Windows: es crea un **compte d'equip** a l'AD i UD1 en guarda la clau en un fitxer anomenat **keytab** (`/etc/krb5.keytab`). Amb aquesta clau, UD1 es pot autenticar davant del DC sense que ningú escrigui cap contrasenya.
+### Què és
 
-L'estructura de h.2 és la mateixa que h.1, en tres parts:
+Quan `realm join` uneix UD1 al domini (apartat g.2), passa el mateix que amb un Windows: es crea un **compte d'equip** a l'Active Directory. UD1 en guarda la clau en un fitxer anomenat **keytab** (`/etc/krb5.keytab`).
 
-1. **Unir UD1** al domini (ja ho has fet a g.2; aquí ho documentes com a integració de l'equip).
-2. **Comprovar-ho des del DC**: l'objecte UD1 existeix i té registre DNS.
-3. **Comprovar-ho des d'UD1**: el domini apareix configurat i SSSD hi està connectat.
+Diferència entre g.2 i h.2: a **g.2** demostres que **un usuari** del domini pot entrar a UD1; a **h.2** demostres que **l'equip** UD1 és membre del domini.
+
+### Com es fa al PR1
+
+La unió ja la tens feta a g.2. Aquí ho documentes com a integració de l'equip i ho comproves des dels dos costats.
+
+### Com es comprova
 
 ```powershell
-# Des del DC
-Get-ADComputer UD1 -Properties OperatingSystem,DNSHostName
-Resolve-DnsName ud1.grupX.xxx.yyy -Server localhost
+# Des de WS1 (el DC)
+Get-ADComputer UD1
+Resolve-DnsName ud1.grupX.xxx.yyy
 ```
 
 ```bash
-# Des d'UD1
+# Des d'UD1 (el client)
 realm list
 sudo sssctl domain-status grupX.xxx.yyy
 sudo klist -k
 ```
 
-`realm list` mostra el domini, el programari client (sssd) i qui hi pot entrar. `sssctl domain-status` diu si SSSD està en línia amb el DC. `klist -k` llista les claus del keytab.
+- `realm list` mostra el domini al qual pertany UD1.
+- `sssctl domain-status` diu si SSSD està connectat al DC.
+- `klist -k` mostra les claus del keytab.
 
-**Errors habituals.** Presentar només les proves d'un costat; no tenir el registre DNS d'UD1 a WS1; confondre h.2 (l'equip és membre) amb g.2 (un usuari hi pot entrar).
+### Errors habituals
+
+- Presentar només les proves d'un costat.
+- No tenir el registre DNS d'UD1 a WS1.
 
 ---
 [← Anterior: h.1](11-h1-client-windows.md) · [Inici](README.md) · [Següent: i.1 →](13-i1-eines-comandes.md)

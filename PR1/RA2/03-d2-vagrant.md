@@ -6,11 +6,17 @@
 
 > **Què has de saber:** Què és Vagrant, com és un Vagrantfile, les xarxes, la provisió i les ordres bàsiques.
 
-**Vagrant** és una eina que crea i configura màquines virtuals a partir d'un fitxer de text, el **Vagrantfile**. En lloc d'instal·lar Ubuntu Server quatre vegades a mà, descrius les quatre màquines (US1, US2, US3, US4) en un fitxer i Vagrant les crea a VirtualBox i hi executa els scripts de configuració. L'avantatge és la **reproductibilitat**: si una màquina es trenca, fas `vagrant destroy` i `vagrant up` i torna a ser igual, amb els mateixos serveis.
+### Què és
 
-A l'apartat d.2 el que es demana és exactament això: que els serveis d'US1–US4 **s'aixequin des del Vagrantfile**, no instal·lats a mà dins de la VM.
+**Vagrant** crea màquines virtuals a partir d'un **fitxer de text**, el **Vagrantfile**. En lloc d'instal·lar Ubuntu Server quatre vegades a mà, descrius US1, US2, US3 i US4 en un fitxer i Vagrant les crea a VirtualBox i les configura amb uns scripts.
 
-### Les peces de Vagrant
+L'avantatge és que és **reproduïble**: si una màquina es trenca, l'esborres i la tornes a crear igual.
+
+A d.2 es demana que els serveis d'US1–US4 **s'aixequin des del Vagrantfile**, no instal·lats a mà dins de la màquina.
+
+### Com es fa al PR1
+
+#### Les peces de Vagrant
 
 | Peça | Què és | Al PR1 |
 |---|---|---|
@@ -22,7 +28,7 @@ A l'apartat d.2 el que es demana és exactament això: que els serveis d'US1–U
 
 > **Atenció a les boxes:** el registre públic de boxes de HashiCorp (Vagrant Cloud / HCP Vagrant) **tanca el 31 de desembre de 2026**. A partir de llavors, `vagrant up` no podrà baixar la box automàticament. Per això l'institut té la box del projecte (`pr1-ubuntu-server.box`) al seu **servidor en línia**: el professorat us en donarà l'adreça i la suma SHA-256. El pas per afegir-la és a la secció *Afegir la box de l'institut*.
 
-### Instal·lació
+#### Instal·lació
 
 1. Instal·la **VirtualBox** i el seu *Extension Pack* (si no els tens).
 2. Instal·la **Vagrant** des de la web oficial de HashiCorp (paquet per al teu sistema).
@@ -35,7 +41,7 @@ VBoxManage --version
 
 > **Portàtil amb Linux o macOS:** des de VirtualBox 6.1.28, les xarxes Host-Only només admeten per defecte el rang **192.168.56.0/21** (de 192.168.56.0 a 192.168.63.255). Si el teu grup fa servir 192.168.64.0 o més, crea el fitxer `/etc/vbox/networks.conf` amb la línia `* 192.168.0.0/16` (amb `sudo`). A Windows no cal.
 
-### Afegir la box de l'institut
+#### Afegir la box de l'institut
 
 Substitueix `<URL_BOX_INSTITUT>` i `<SHA256_BOX>` pels valors que us doni el professorat:
 
@@ -48,7 +54,7 @@ Vagrant baixa el fitxer, comprova que la suma coincideix i registra la box amb e
 
 Si ja tens el fitxer `.box` al disc (per exemple, copiat d'un llapis USB), també el pots afegir directament: `vagrant box add --name pr1/ubuntu-server ruta/al/pr1-ubuntu-server.box`.
 
-### Un Vagrantfile comentat
+#### Un Vagrantfile comentat
 
 Aquest és un **exemple** de l'estructura que proposem (no és una solució completa: hi falten els scripts de cada màquina). Fixa't en les variables del principi: canviant `GRUP` s'adapta tot.
 
@@ -120,7 +126,7 @@ pr1-vagrant/
 
 Dins de la VM, aquesta carpeta és `/vagrant`, de manera que un script pot fer `cp /vagrant/provision/fitxers/us1/dhcpd.conf /etc/dhcp/dhcpd.conf`.
 
-### Les ordres de Vagrant
+#### Les ordres de Vagrant
 
 | Ordre | Què fa |
 |---|---|
@@ -136,7 +142,7 @@ Dins de la VM, aquesta carpeta és `/vagrant`, de manera que un script pot fer `
 | `vagrant destroy us1` | ⚠ **Esborra** la màquina i el seu disc |
 | `vagrant global-status` | Totes les màquines Vagrant del portàtil |
 
-### La provisió és un procés
+#### La provisió és un procés
 
 Quan fas `vagrant up`, Vagrant arrenca la VM, s'hi connecta per SSH i executa els scripts com a root. Cada ordre de l'script és un procés fill: si una falla, l'script continua (llevat que facis servir `set -e`). Per això, comença sempre els scripts així:
 
@@ -152,7 +158,12 @@ I acaba'ls **habilitant** els serveis, no només engegant-los:
 systemctl enable --now named isc-dhcp-server apache2
 ```
 
-**Errors habituals.** Editar una provisió i fer `vagrant up`: no passa res perquè ja s'havia executat (cal `vagrant provision`). Fitxers que l'script copia de `/vagrant` però que no existeixen a la carpeta del projecte. Instal·lar serveis a mà dins de la VM (amb `vagrant destroy` es perden i no compten per al d.2). La box no es pot baixar perquè el registre ha tancat.
+### Errors habituals
+
+- Editar una provisió i fer `vagrant up`: no passa res perquè ja s'havia executat (cal `vagrant provision`).
+- Fitxers que l'script copia de `/vagrant` però que no existeixen a la carpeta del projecte.
+- Instal·lar serveis a mà dins de la VM (amb `vagrant destroy` es perden i no compten per al d.2).
+- La box no es pot baixar perquè el registre ha tancat.
 
 
 ---

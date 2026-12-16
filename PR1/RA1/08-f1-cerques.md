@@ -4,28 +4,32 @@
 
 # f.1 · Fer cerques al directori
 
-> **Què has de saber:** Filtres de cerca, SID ben coneguts, consultes LDAP.
+> **Què has de saber:** Tres cerques amb filtres i l'explicació de cada filtre.
 
-Un directori serveix sobretot per **buscar**. A f.1 has de fer tres cerques concretes i explicar el filtre que has fet servir:
+### Què és
 
-1. Els **usuaris del grup Administradors del domini** (*Domain Admins*).
-2. Els **grups d'usuaris que has creat per a l'empresa**.
-3. Els **equips membres del domini**.
+Un directori serveix sobretot per **buscar**. Les cerques fan servir **filtres** (teoria, apartat 2). A f.1 has de fer **tres cerques** i explicar el filtre de cadascuna:
 
-Pots fer-les amb la consola gràfica (`dsa.msc` → *Cerca* o *Consultes desades*) o amb PowerShell. El més important és que entenguis el filtre.
+1. Els usuaris del grup **Administradors del domini**.
+2. Els **grups** que has creat per a l'empresa.
+3. Els **equips** units al domini.
 
-El grup Administradors del domini té un nom diferent segons l'idioma del sistema, però el seu **SID** sempre acaba en **-512**. Si busques pel SID, la cerca funciona en qualsevol idioma.
+Un truc: el grup Administradors del domini té un nom diferent segons l'idioma, però el seu identificador (**SID**) sempre acaba en **-512**. Si el busques pel SID, la cerca funciona en qualsevol idioma.
+
+### Com es fa al PR1
+
+Pots fer-ho amb la consola `dsa.msc` (*Cerca*) o amb PowerShell:
 
 ```powershell
-# i) Administradors del domini (SID acabat en -512)
-Get-ADGroupMember -Identity ((Get-ADDomain).DomainSID.Value + "-512") | Select Name,SamAccountName
-# ii) Grups creats per a l'empresa (a la UO de grups)
-Get-ADGroup -Filter * -SearchBase "OU=Grups,DC=grupX,DC=xxx,DC=yyy" | Select Name,GroupScope
-# iii) Equips membres del domini
-Get-ADComputer -Filter * -Properties OperatingSystem | Select Name,DNSHostName,OperatingSystem
+# 1. Administradors del domini (SID acabat en -512)
+Get-ADGroupMember -Identity ((Get-ADDomain).DomainSID.Value + "-512") | Select Name
+# 2. Grups de l'empresa (a la UO Grups)
+Get-ADGroup -Filter * -SearchBase "OU=Grups,DC=grupX,DC=xxx,DC=yyy" | Select Name
+# 3. Equips del domini
+Get-ADComputer -Filter * | Select Name
 ```
 
-Des d'un Linux també pots consultar el directori amb LDAP. Fixa't que el filtre es diu `(objectClass=computer)`, la mateixa idea que a PowerShell. Un DC nou de Windows Server 2025 **exigeix LDAP signat** i rebutja les autenticacions simples (`-D ... -W`) pel port 389 sense xifrar. Per això, des d'UD1 (ja unit al domini), autentica't amb Kerberos:
+Des d'UD1 (ja unit al domini) també pots fer una cerca **LDAP**. Primer t'identifiques amb Kerberos:
 
 ```bash
 sudo apt install -y ldap-utils libsasl2-modules-gssapi-mit
@@ -34,7 +38,15 @@ ldapsearch -LLL -Y GSSAPI -H ldap://ws1.grupX.xxx.yyy \
   -b "DC=grupX,DC=xxx,DC=yyy" "(objectClass=computer)" cn
 ```
 
-**Errors habituals.** Buscar el grup per un nom en un idioma que no és el del servidor; limitar la cerca d'equips a una UO i deixar-ne fora; no explicar el filtre.
+### Com es comprova
+
+Cada cerca ha de tornar el que esperes: compara el resultat amb l'inventari de l'apartat a.1.
+
+### Errors habituals
+
+- Buscar el grup pel nom en un idioma que no és el del servidor.
+- Buscar equips només en una UO i deixar-ne fora.
+- No explicar el filtre.
 
 ---
 [← Anterior: e.3](07-e3-sessions-remotes.md) · [Inici](README.md) · [Següent: g.1 →](09-g1-sessio-windows.md)

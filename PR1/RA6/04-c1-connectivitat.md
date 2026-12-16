@@ -8,9 +8,15 @@
 
 **Què demana la rúbrica:** *comprova la interconnectivitat dels diferents nodes de la xarxa de la infraestructura de l'empresa. Resol els problemes de connectivitat apareguts en el desplegament i ús de la infraestructura.*
 
-Dues coses: una **matriu de connectivitat** (qui arriba a qui) i un **registre d'incidències** (què va fallar durant el projecte i com ho vas arreglar). La segona és la part que demostra que **resols** problemes, no només que fas pings.
+### Què és
 
-## Tres nivells de prova
+Has de demostrar que **tots els equips es veuen entre ells**: per adreça, pel nom i al port del servei, des de Linux i des de Windows. Ho recull una **taula de connectivitat** (qui arriba a qui).
+
+També has de portar un **registre d'incidències**: què ha fallat durant el projecte i com ho has arreglat. Aquesta part és la que demostra que saps **resoldre problemes**.
+
+### Com es fa al PR1
+
+#### Tres nivells de prova
 
 Un `ping` només diu que l'adreça respon. Per a cada parella origen → destí que importa, prova els tres nivells:
 
@@ -26,7 +32,7 @@ I des de **sistemes diferents**: la mateixa prova des d'UD1 (Linux) i des de WC1
 nmap -p 22,53,80,88,389,445,2049,3389 192.168.6X.10-14   # serveis de WS1 i US1–US4
 ```
 
-## Model de matriu *[FICTÍCIA]*
+#### Model de matriu *[FICTÍCIA]*
 
 | Origen → destí | Adreça | Nom | Port del servei | Resultat |
 |---|---|---|---|---|
@@ -39,7 +45,7 @@ nmap -p 22,53,80,88,389,445,2049,3389 192.168.6X.10-14   # serveis de WS1 i US1�
 | UD1 → WC1 | ✘ ping | ✔ | 3389 ✔ | OK: el tallafoc de Windows bloqueja l'ICMP |
 | US1 → Internet | ✔ `1.1.1.1` | ✔ | 443 ✔ | OK (sortida per NAT) |
 
-## El registre d'incidències
+#### El registre d'incidències
 
 Una fila per problema real que hagis tingut durant el projecte: és el que demostra que el saps resoldre.
 
@@ -50,14 +56,7 @@ Una fila per problema real que hagis tingut durant el projecte: és el que demos
 | *[FICTÍCIA]* 02/12 | US3 no arrenca (es queda esperant) | Consola: *A start job is running for /mnt/copies* | `fstab` sense `nofail` i TrueNAS aturat | `_netdev,nofail,x-systemd.automount` |
 | *[FICTÍCIA]* 03/12 | `kinit` falla: *Clock skew too great* | `timedatectl` vs `w32tm /query /status` | 8 minuts de diferència | `chrony` amb el WS1 com a font |
 
-## Errors habituals
-
-- Només pings, i concloure «no hi ha xarxa» quan el que hi ha és un tallafoc.
-- Provar només per IP: el projecte funciona per **noms**.
-- Provar només des d'un sistema (o només des del servidor cap a fora).
-- Cap incidència documentada: en un projecte d'aquesta mida sempre n'hi ha.
-
-## Ordres de diagnòstic que salven la tarda
+#### Ordres de diagnòstic que salven la tarda
 
 ```bash
 ip -br addr ; ip route                       # tinc l'adreça i la ruta que toca?
@@ -73,6 +72,13 @@ Get-NetFirewallProfile | Select-Object Name, Enabled
 Enable-NetFirewallRule -Name FPS-ICMP4-ERQ-In      # deixa respondre al ping (regla per nom intern)
 w32tm /query /status
 ```
+
+### Errors habituals
+
+- Només pings, i concloure «no hi ha xarxa» quan el que hi ha és un tallafoc.
+- Provar només per IP: el projecte funciona per **noms**.
+- Provar només des d'un sistema (o només des del servidor cap a fora).
+- Cap incidència documentada: en un projecte d'aquesta mida sempre n'hi ha.
 
 
 ---

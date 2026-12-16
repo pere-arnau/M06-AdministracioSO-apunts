@@ -6,11 +6,15 @@
 
 > **Què has de saber:** Descriure al Vagrantfile cada VM (box, nom, recursos, xarxes, provisió) de manera que es pugui refer des de zero.
 
-L'apartat d.1 avalua la **configuració de les màquines** al Vagrantfile: que cada VM estigui descrita sencera en el fitxer (i no retocada a mà a VirtualBox) i que el projecte es pugui **refer des de zero** en qualsevol portàtil. És la base dels apartats I.
+### Què és
 
-Vas començar el Vagrantfile a la **RA2** (pàgina *Vagrant: aixecar les màquines des d'un fitxer*). Aquí el revises amb ulls d'**automatització**: tot el que la VM necessita ha d'estar escrit.
+A d.1 es revisa el **Vagrantfile**: cada màquina ha d'estar **descrita sencera** al fitxer (memòria, CPU, discos, xarxes), sense retocs a mà a VirtualBox.
 
-## Què ha de definir el Vagrantfile per a cada màquina
+La prova és que el projecte es pugui **refer des de zero** en qualsevol portàtil. El Vagrantfile el vas començar a la RA2; aquí el mires amb ulls d'**automatització**.
+
+### Com es fa al PR1
+
+#### Què ha de definir el Vagrantfile per a cada màquina
 
 | Paràmetre | Línia del Vagrantfile | Per què |
 |---|---|---|
@@ -25,7 +29,7 @@ Vas començar el Vagrantfile a la **RA2** (pàgina *Vagrant: aixecar les màquin
 | Provisió | `m.vm.provision ...` | El que s'hi instal·la (pàgines I.2–I.5) |
 | Temps d'espera | `config.vm.boot_timeout = 600` | Portàtils lents: evita que `vagrant up` falli a la primera |
 
-## Recursos justificats
+#### Recursos justificats
 
 | Màquina | Memòria | CPU | Justificació |
 |---|---|---|---|
@@ -36,7 +40,7 @@ Vas començar el Vagrantfile a la **RA2** (pàgina *Vagrant: aixecar les màquin
 
 Suma: 6 GB de RAM per a les VM. Si el portàtil en té 8, no engeguis WS1 alhora; si en té 16, sí. Escriu-ho a la memòria: és una decisió justificada.
 
-## Variables al principi: un sol lloc per canviar
+#### Variables al principi: un sol lloc per canviar
 
 ```ruby
 # -*- mode: ruby -*-
@@ -56,7 +60,7 @@ MAQUINES = {
 
 Amb aquestes variables, un company pot aixecar el teu projecte canviant només dues o tres línies. El Vagrantfile complet és a la pàgina **I.1**.
 
-## Ordres per demostrar-ho
+#### Ordres per demostrar-ho
 
 ```bash
 vagrant validate                 # comprova la sintaxi del Vagrantfile (no aixeca res)
@@ -69,14 +73,14 @@ vagrant destroy -f && vagrant up # LA PROVA: tot torna igual, sense passos manua
 
 `vagrant validate` només comprova que el fitxer és correcte; no comprova que la box existeixi ni que la targeta del Bridge tingui aquest nom. La prova de veritat és **`destroy` + `up`**.
 
-## Bones pràctiques
+#### Bones pràctiques
 
 - **Res a mà:** si has canviat alguna cosa a VirtualBox (memòria, xarxa) o dins d'una VM sense posar-la a la provisió, desapareixerà amb `destroy`. Tot al Vagrantfile o a la provisió.
 - **Comentaris:** cada bloc del Vagrantfile amb un comentari que digui què és i per què.
 - **Sense secrets:** ni contrasenyes ni claus privades dins del Vagrantfile.
 - **Al repositori de grup:** el Vagrantfile, la carpeta `provision/` i la carpeta `ansible/`, però **no** la carpeta `.vagrant/` ni les claus (fitxer `.gitignore`).
 
-## Errors típics
+### Errors habituals
 
 | Símptoma | Causa | Solució |
 |---|---|---|

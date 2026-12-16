@@ -4,14 +4,14 @@
 
 Guia de consulta del CFGS ASIX (curs 2026-27). La RA2 és el **gruix del primer projecte**: has d'iniciar, comprovar i documentar els serveis de xarxa de tota la infraestructura en cinc entorns (portàtil, **Vagrant**, CPD Proxmox, AWS i Isard). **No substitueix la rúbrica oficial ni les indicacions del professorat.**
 
-Versió 1.2 · 11/12/2026 · També la tens en PDF: [`pdf/PR1_M06_RA2_Guia.pdf`](pdf/PR1_M06_RA2_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
+Versió 2.0 · 16/12/2026 · També la tens en PDF: [`pdf/PR1_M06_RA2_Guia.pdf`](pdf/PR1_M06_RA2_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
 
 ## Índex
 
 | Apartat | Què has de saber |
 |---|---|
+| [Teoria · Processos i serveis explicats de manera senzilla](01-processos-serveis.md) | Què és un procés, els seus estats i prioritats, com es gestionen, com arrenca el sistema i què és un servei |
 | [Context · La RA2 dins del PR1: cinc entorns i molts serveis](00-infraestructura.md) | Què avalua la RA2, en quins entorns treballes i com s'adrecen les màquines |
-| [Teoria · Processos, serveis i arrencada del sistema](01-processos-serveis.md) | Què és un procés, els seus estats, fils, prioritats, senyals, dimonis i la seqüència d'arrencada |
 | [d.1 · Iniciar els serveis de les VM del portàtil](02-d1-serveis-portatil.md) | Engegar i deixar automàtics els serveis de WS1, UD1 i UD2, identificant-ne el procés |
 | [d.2 · Vagrant: aixecar les màquines des d'un fitxer](03-d2-vagrant.md) | Què és Vagrant, com és un Vagrantfile, les xarxes, la provisió i les ordres bàsiques |
 | [d.2 · Serveis d'US1: DHCP, DNS primari, web i passarel·la](04-d2-us1.md) | Configurar per provisió el DHCP per reserva MAC, el DNS primari, Apache2 i el gateway d'US1 |
@@ -32,7 +32,7 @@ Versió 1.2 · 11/12/2026 · També la tens en PDF: [`pdf/PR1_M06_RA2_Guia.pdf`]
 
 ## Com fer servir aquesta guia
 
-Comença pel [context](00-infraestructura.md) i per la pàgina de [teoria](01-processos-serveis.md): tots els apartats fan servir el vocabulari de processos (PID, senyals, systemd, arrencada). Després segueix l'ordre de la rúbrica. Les pàgines de **Vagrant** (d.2, en tres parts) són les més llargues perquè és on hi ha més feina. Substitueix sempre `X` (número de grup), `xxx.yyy`, `grupX` i les adreces d'exemple pels valors del teu grup.
+Comença per la pàgina de [teoria](01-processos-serveis.md), que explica els conceptes generals, i després pel [context](00-infraestructura.md), que situa les màquines del PR1. Després segueix l'ordre de la rúbrica. Cada apartat té les mateixes parts: **què és**, **com es fa al PR1** i **errors habituals**. Les pàgines de **Vagrant** (d.2, en tres parts) són les més llargues perquè és on hi ha més feina. Substitueix sempre `X` (número de grup), `xxx.yyy`, `grupX` i les adreces d'exemple pels valors del teu grup.
 
 ## Fonts
 

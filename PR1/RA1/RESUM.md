@@ -4,66 +4,66 @@
 
 [Inici](README.md)
 
-Aquest resum recull en poques pàgines el que has de saber i fer a la RA1. Per a cada apartat tens el detall a la [wiki](README.md).
+Aquest resum recull en poques pàgines el que has de saber i fer a la RA1. Tens la teoria completa a la pàgina de [teoria](00-teoria.md) i el detall de cada apartat a la [wiki](README.md).
 
 ## La idea en un paràgraf
 
-Muntes un **domini d'Active Directory** (GrupX.xxx.yyy) a **WS1**, que n'és el controlador i el servidor DNS. Hi crees l'estructura de l'empresa (UO, usuaris, grups i GPO), hi uneixes un client Windows (**WC1**) i un client Linux (**UD1**) i demostres que els usuaris del domini poden entrar a tots dos. El DNS de WS1 col·labora amb el d'**US1**: US1 li delega el subdomini i WS1 li reenvia el que no sap resoldre. Tot ha de quedar **funcionant, provat des dels clients i documentat**.
+Un **servei de directori** guarda en un sol lloc tots els usuaris, equips i grups d'una xarxa. Així, cada usuari es crea **una sola vegada** i pot entrar a **qualsevol equip**. Al PR1 converteixes **WS1** en el **controlador de domini** de **GrupX.xxx.yyy**, hi crees l'estructura de l'empresa, hi uneixes un client Windows (**WC1**) i un de Linux (**UD1**) i demostres que els usuaris del domini poden entrar a tots dos.
 
 ## Conceptes clau
 
 | Concepte | En una frase |
 |---|---|
-| Servei de directori | Base de dades jeràrquica, optimitzada per a lectura, que centralitza usuaris, equips i autenticació. |
-| LDAP | Protocol d'accés al directori: port 389 (en clar o StartTLS) i 636 (LDAPS). |
-| DN / RDN | Nom únic d'un objecte, de la fulla a l'arrel: `CN=Joan,OU=Alumnes,DC=grupX,DC=xxx,DC=yyy`. |
-| Esquema | Regles de classes i atributs del directori. Únic per bosc. No l'amplies al PR1. |
-| Domini · arbre · bosc | Domini: base de dades i polítiques comunes. Bosc: límit de seguretat, comparteix esquema i catàleg global. |
-| Controlador de domini | Servidor amb AD DS que guarda `NTDS.dit` i `SYSVOL`. |
-| Nivell funcional | Quines funcions té el domini i quines versions de Windows poden ser DC (WS2025: 2016 o 2025). |
-| FSMO | Cinc rols de mestre únic (esquema, noms de domini, PDC, RID, infraestructura). |
-| UO / grup | UO per organitzar i vincular GPO; grup per donar permisos. |
-| AGDLP | Comptes → grups Globals → grups Domain Local → Permisos. |
-| GPO | Directiva vinculada a un lloc, domini o UO. Pot instal·lar programari MSI (assignar o publicar). |
-| Registres SRV | Com els clients troben el DC al DNS (`_ldap._tcp.dc._msdcs...`). |
-| Delegació / reenviador | US1 delega el subdomini a WS1 (NS); WS1 reenvia a US1 el que no és seu. |
-| Kerberos | Autenticació amb tiquets (TGT i TGS), port 88, màxim 5 minuts de desfasament horari. |
-| realmd · SSSD | Uneixen un Linux a l'AD i n'autentiquen els usuaris. |
-| RDP · NLA | Escriptori remot (3389); NLA autentica abans de crear la sessió. Sense RDS, màxim 2 sessions. |
+| Servei de directori | Base de dades centralitzada i en forma d'arbre amb els usuaris, equips i grups de la xarxa. |
+| LDAP | El protocol per consultar el directori (port 389; xifrat, 636). |
+| DC, OU, CN | Parts del nom d'un objecte: domini, unitat organitzativa i nom de l'objecte. |
+| DN | El nom complet i únic d'un objecte: `CN=Anna,OU=Vendes,DC=empresa,DC=cat`. |
+| Domini · arbre · bosc | Domini: usuaris i equips amb les mateixes normes. Arbre: dominis d'un mateix nom. Bosc: el nivell més alt. |
+| Controlador de domini | El servidor on s'instal·la l'Active Directory: guarda la base de dades i comprova les contrasenyes. |
+| Esquema | Les regles de quins objectes hi ha i quina informació guarden. No s'amplia al PR1. |
+| UO | Contenidor per ordenar objectes i aplicar-hi GPO. |
+| Grup | Conjunt d'usuaris que rep permisos. |
+| AGDLP | Usuaris → grup global → grup local de domini → permís. |
+| GPO | Normes que el domini aplica sols als equips i usuaris; també pot instal·lar programes MSI. |
+| DNS i registres SRV | Els equips troben el DC preguntant al DNS. Sense DNS no hi ha Active Directory. |
+| Delegació i reenviador | US1 passa el subdomini a WS1; WS1 passa a US1 el que no sap resoldre. |
+| Kerberos | Inici de sessió amb tiquets (port 88). L'hora no pot variar més de 5 minuts. |
+| realmd i SSSD | Les eines per unir un Linux al domini. |
+| RDP i NLA | Escriptori remot (port 3389); NLA demana identificar-se abans. Màxim dues sessions d'administració. |
 
 ## Ports que has de conèixer
 
-| 53 | 88 | 123 | 389 | 445 | 636 | 3268 | 3389 |
-|---|---|---|---|---|---|---|---|
-| DNS | Kerberos | Hora | LDAP | SMB (SYSVOL) | LDAPS | Catàleg global | RDP |
+| 53 | 88 | 389 | 445 | 636 | 3389 |
+|---|---|---|---|---|---|
+| DNS | Kerberos | LDAP | Carpetes compartides (SMB) | LDAPS | Escriptori remot |
 
 ## Apartats, què fer i com comprovar-ho
 
-| Apartat | Què has de fer | Comprovació principal |
+| Apartat | Què has de fer | Com es comprova |
 |---|---|---|
 | a.1 | Inventari dels objectes del domini | `Get-ADUser`, `Get-ADGroup`, `Get-ADComputer`, `Get-GPO` |
-| b.1 | UO, un usuari per membre, 2 grups AGDLP, 1 GPO vinculada | `Get-ADGroupMember`, `gpresult /r` |
-| c.1 | Instal·lar AD DS i promoure WS1 | `Get-ADDomainController`, `dcdiag` |
-| d.1 | Taula de configuració del DC justificada | `Get-ADDomain`, `Get-ADForest`, `netdom query fsmo` |
-| d.2 | Un programari MSI assignat o publicat per GPO (p. ex. 7-Zip) | `gpresult /h`, programa instal·lat |
-| e.1 | SRV, delegació a US1 i reenviador | `Resolve-DnsName -Type SRV`, `dig` des de 2 nodes |
-| e.3 | 2 sessions RDP simultànies de comptes diferents | `qwinsta` |
-| f.1 | 3 cerques: admins del domini, grups de l'empresa, equips | `Get-ADGroupMember` (SID -512), `Get-ADComputer` |
-| g.1 | Sessió de domini per RDP a WS1 i local a WC1 | `whoami`, `%LOGONSERVER%`, `klist` |
-| g.2 | Sessió de domini a UD1 | `id usuari@domini`, `/home` creat |
-| h.1 | Unir WC1 i comprovar-ho des del DC i des del client | `Get-ADComputer WC1`, `Test-ComputerSecureChannel` |
-| h.2 | Unir UD1 i comprovar-ho des del DC i des del client | `Get-ADComputer UD1`, `realm list`, `sssctl` |
-| i.1 | a.1 estat del DC comentat · a.2 canvi de nom del DC (o GUI documentat) · a.3 nom alternatiu · b taula de consoles amb ruta absoluta | `dcdiag /v`, `netdom computername` (`/add`, `/makeprimary`, `/remove`, `/enumerate`, `/verify`), `nslookup`, `where` |
-| j.1 | Visió de conjunt del servei | Topologia, UO, AGDLP, GPO, DNS, proves, bibliografia |
+| b.1 | UO, un usuari per membre, 2 grups (AGDLP) i 1 GPO vinculada | `Get-ADGroupMember`, `gpresult /r` |
+| c.1 | Instal·lar l'Active Directory i promoure WS1 | `Get-ADDomainController`, `dcdiag` |
+| d.1 | Taula amb la configuració del DC, explicada | `Get-ADDomain`, `Get-ADForest`, `netdom query fsmo` |
+| d.2 | Instal·lar un programa MSI amb una GPO | `gpresult /r` i el programa instal·lat |
+| e.1 | Delegació a US1 i reenviador a WS1 | `Resolve-DnsName -Type SRV` i `dig` des de 2 màquines |
+| e.3 | 2 sessions d'Escriptori remot alhora, amb comptes diferents | `qwinsta` |
+| f.1 | 3 cerques: administradors, grups de l'empresa i equips | `Get-ADGroupMember`, `Get-ADGroup`, `Get-ADComputer` |
+| g.1 | Entrar amb un usuari del domini a WS1 (remot) i a WC1 | `whoami`, `%LOGONSERVER%`, `klist` |
+| g.2 | Entrar amb un usuari del domini a UD1 | `id usuari@domini` i la carpeta a `/home` |
+| h.1 | Unir WC1 i comprovar-ho des de WS1 i des de WC1 | `Get-ADComputer WC1`, `Test-ComputerSecureChannel` |
+| h.2 | Unir UD1 i comprovar-ho des de WS1 i des d'UD1 | `Get-ADComputer UD1`, `realm list` |
+| i.1 | `dcdiag` comentat, canvi de nom del DC, nom alternatiu i taula de consoles | `dcdiag /v`, `netdom`, `nslookup`, `where` |
+| j.1 | Visió de conjunt del domini | Xarxa, UO, AGDLP, GPO, DNS, proves i bibliografia |
 
 ## Cinc errors habituals
 
-1. Clients amb un DNS que no és WS1: no troben el domini.
-2. Hora desfasada més de 5 minuts: Kerberos falla i UD1 no s'uneix.
-3. Captures sense dir de quin node són ni què demostren.
-4. Provar-ho tot només des de WS1.
-5. Contrasenyes visibles a la memòria.
+1. Els clients tenen un DNS que no és WS1 i no troben el domini.
+2. L'hora està desfasada més de 5 minuts i Kerberos falla.
+3. Les captures no diuen de quina màquina són ni què demostren.
+4. Tot es prova només des de WS1.
+5. Hi ha contrasenyes visibles a la memòria.
 
 ## Abans d'una acció de risc
 
-Fes una **instantània** de la màquina abans de promoure el DC, de canviar-li el nom o d'esborrar objectes. Tornar WC1 o WS1 a una instantània antiga pot trencar la relació de confiança: si passa, torna a unir l'equip.
+Fes una **instantània** de la màquina abans de promoure el DC, de canviar-li el nom o d'esborrar objectes. Si tornes un equip a una instantània antiga i perd la relació de confiança amb el domini, torna'l a unir.

@@ -2,32 +2,42 @@
 
 [← Anterior: e.1](06-e1-dns.md) · [Inici](README.md) · [Següent: f.1 →](08-f1-cerques.md)
 
-# e.3 · Dues sessions remotes simultànies al DC
+# e.3 · Dues sessions remotes alhora al controlador de domini
 
-> **Què has de saber:** Escriptori remot (RDP), NLA, drets d'inici de sessió i límit de connexions.
+> **Què has de saber:** Escriptori remot (RDP), NLA i el límit de dues connexions.
 
-L'**Escriptori remot** (RDP, port TCP/UDP **3389**) permet obrir una sessió gràfica a WS1 des d'un altre equip amb el client `mstsc` (a Windows) o Remmina (a Linux). Amb **NLA** (*Network Level Authentication*) l'usuari s'ha d'autenticar abans que el servidor creï la sessió, cosa que protegeix el servidor.
+### Què és
 
-Un Windows Server sense el rol de *Remote Desktop Session Host* permet **dues connexions simultànies d'administració**. Per tenir-ne més caldria el rol RDS amb llicències, i el PR1 només en demana dues. Has de **documentar com a mínim dues sessions remotes simultànies de comptes diferents**.
+L'**Escriptori remot** (protocol **RDP**, port **3389**) permet obrir una sessió gràfica a WS1 des d'un altre equip: amb `mstsc` des de Windows o amb **Remmina** des de Linux. Amb **NLA**, l'usuari s'ha d'identificar **abans** de rebre l'escriptori, cosa que protegeix el servidor.
 
-Per entrar per RDP a un controlador de domini, el compte ha de tenir el dret *Permetre l'inici de sessió a través de Serveis d'Escriptori remot*. Els administradors del domini ja el tenen; per a altres usuaris cal afegir-los al grup corresponent i comprovar la directiva.
+Un Windows Server permet **dues sessions d'administració alhora** sense llicències addicionals. El PR1 demana precisament això: **dues sessions simultànies amb dos comptes diferents**.
 
 ```mermaid
 flowchart LR
-    WC1["WC1 · mstsc<br/>GRUPX\usuari1"] -- "RDP 3389" --> WS1["WS1<br/>2 sessions actives"]
+    WC1["WC1 · mstsc<br/>GRUPX\usuari1"] -- "RDP 3389" --> WS1["WS1<br/>2 sessions"]
     UD1["UD1 · Remmina<br/>GRUPX\usuari2"] -- "RDP 3389" --> WS1
 ```
 
-```powershell
-Set-ItemProperty "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name fDenyTSConnections -Value 0
-Enable-NetFirewallRule -DisplayGroup "Remote Desktop"   # el nom del grup canvia segons l'idioma
-mstsc /v:ws1.grupX.xxx.yyy
-qwinsta          # a WS1: llista les sessions
+### Com es fa al PR1
+
+1. Activa l'Escriptori remot a WS1 (*Configuració → Sistema → Escriptori remot*).
+2. Comprova quins comptes hi poden entrar (els administradors del domini ja en tenen permís).
+3. Connecta't des de **WC1** amb un compte i, **alhora**, des d'**UD1** amb un **altre** compte.
+
+### Com es comprova
+
+A WS1, amb les dues sessions obertes:
+
+```bat
+qwinsta
 ```
 
-Aquest apartat coincideix amb part de la RA4: pots fer servir la mateixa evidència a totes dues RA.
+Ha de mostrar **dues sessions actives** de comptes diferents. Aquest apartat també serveix per a la RA4.
 
-**Errors habituals.** Fer les dues connexions amb el mateix compte (la segona expulsa la primera); fer-les en moments diferents; no mostrar `qwinsta` amb les dues sessions alhora.
+### Errors habituals
+
+- Fer les dues connexions amb el **mateix compte**: la segona expulsa la primera.
+- Fer-les en moments diferents en lloc de fer-les **alhora**.
 
 ---
 [← Anterior: e.1](06-e1-dns.md) · [Inici](README.md) · [Següent: f.1 →](08-f1-cerques.md)

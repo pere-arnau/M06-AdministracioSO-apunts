@@ -8,9 +8,17 @@
 
 **Què demana la rúbrica:** *certificat SSH: connexió SSH sense contrasenya a US1, US2, US3 i US4 (desplegament amb Ansible).*
 
-Als materials, «certificat SSH» vol dir **autenticació per parell de claus** (ed25519). Els certificats OpenSSH signats per una CA són una ampliació que no es demana.
+### Què és
 
-## Dues claus diferents: no les confonguis
+Has d'entrar per **SSH a US1, US2, US3 i US4 sense contrasenya**, amb un **parell de claus** (la privada al teu equip, la pública a les màquines).
+
+La clau pública no es copia a mà: la reparteix **Ansible** amb un playbook, a les quatre màquines d'un cop. Si tornes a executar el playbook, no ha de canviar res (`changed=0`).
+
+La rúbrica en diu «certificat SSH», però vol dir això: **entrar amb un parell de claus**.
+
+### Com es fa al PR1
+
+#### Dues claus diferents: no les confonguis
 
 | Clau | De qui és | Qui la posa | Per a què |
 |---|---|---|---|
@@ -19,7 +27,7 @@ Als materials, «certificat SSH» vol dir **autenticació per parell de claus** 
 
 L'a.3 avalua la segona: fer servir Ansible per **donar accés als administradors**. La gràcia és que, si demà hi ha una US5 o un company nou, n'hi ha prou d'afegir una línia i tornar a executar el playbook.
 
-## Pas 1 · El teu parell de claus
+#### Pas 1 · El teu parell de claus
 
 Al **teu** equip (el portàtil o WC1, a PowerShell o al terminal):
 
@@ -38,7 +46,7 @@ pr1-vagrant/ansible/claus-admins/apuig.pub
 
 Si hi ha més membres del grup, cadascú hi posa la seva (`bsoler.pub`...). Les claus públiques sí que poden anar al repositori.
 
-## Pas 2 · El playbook
+#### Pas 2 · El playbook
 
 `ansible/admins.yml`:
 
@@ -94,7 +102,7 @@ Si hi ha més membres del grup, cadascú hi posa la seva (`bsoler.pub`...). Les 
 
 Afegeix-lo a `site.yml` (RA3) amb `- import_playbook: admins.yml` perquè també es desplegui sol des de zero.
 
-## Pas 3 · Executar-lo
+#### Pas 3 · Executar-lo
 
 A US1, amb l'usuari `ansible`:
 
@@ -104,7 +112,7 @@ ansible-playbook /vagrant/ansible/admins.yml
 ansible-playbook /vagrant/ansible/admins.yml      # segona vegada: changed=0
 ```
 
-## Pas 4 · Provar l'accés sense contrasenya
+#### Pas 4 · Provar l'accés sense contrasenya
 
 Des del **teu** equip (on hi ha la clau privada):
 
@@ -126,7 +134,7 @@ ssh -o PubkeyAuthentication=no apuig@192.168.6X.12      # ha de dir: Permission 
 ssh -v apuig@192.168.6X.12 2>&1 | grep "Authenticated"   # ... using "publickey"
 ```
 
-## Errors habituals
+### Errors habituals
 
 | Símptoma | Causa | Solució |
 |---|---|---|

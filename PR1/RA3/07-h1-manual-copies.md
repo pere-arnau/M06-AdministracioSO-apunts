@@ -6,9 +6,15 @@
 
 > **Què has de saber:** Escriure un manual perquè un altre tècnic pugui crear, vigilar i restaurar les còpies de d.2 i g.1.
 
-L'apartat h.1 demana un **manual** de les còpies automàtiques: un document que permeti a **un altre tècnic** (o a tu d'aquí a sis mesos) crear-les, comprovar que funcionen i, sobretot, **restaurar-les**. *[PENDENT DE CONFIRMAR]* Un manual sense capítol de restauració, o sense cap restauració feta seguint-lo, val com a molt 1 punt.
+### Què és
 
-## Estructura mínima del manual
+El **manual de còpies** és un document perquè **una altra persona** (o tu mateix d'aquí a sis mesos) pugui crear les còpies, comprovar que funcionen i, sobretot, **restaurar-les**.
+
+Un manual sense la part de **restauració**, o sense cap restauració provada, no està complet.
+
+### Com es fa al PR1
+
+#### Estructura mínima del manual
 
 | Secció | Què hi va |
 |---|---|
@@ -21,7 +27,7 @@ L'apartat h.1 demana un **manual** de les còpies automàtiques: un document que
 | 7. Seguretat | Qui hi té accés, permisos, què passa si es perd el TrueNAS (regla 3-2-1) |
 | 8. Si alguna cosa falla | Taula símptoma → causa → solució |
 
-## 2. Inventari de còpies (model)
+#### 2. Inventari de còpies (model)
 
 | Què | Eina | Quan | On | Retenció | Restauració |
 |---|---|---|---|---|---|
@@ -29,7 +35,7 @@ L'apartat h.1 demana un **manual** de les còpies automàtiques: un document que
 | Programari i configuració d'US1–US4 | Guió + systemd timer | Diària (en engegar si estava apagat) | NFS `BackUps/<host>/<data>` o `/vagrant/copies` | 7 dies | `tar -x` d'un fitxer; `dpkg --set-selections` |
 | Base de dades de FOG (US3) | `mysqldump` dins del mateix guió | Diària | Igual | 7 dies | `mysql fog < fog.sql` |
 
-## 4. Com es vigilen
+#### 4. Com es vigilen
 
 ```bash
 # Proxmox (node)
@@ -40,9 +46,9 @@ ansible all -a "systemctl list-timers copia-programari.timer --no-pager"
 ansible all -a "journalctl -t copia-programari -n 1 --no-pager"
 ```
 
-## 5. Com es restaura
+#### 5. Com es restaura
 
-### Una VM del CPD (interfície web)
+##### Una VM del CPD (interfície web)
 
 1. *Emmagatzematge `truenas-copies` → Còpies de seguretat* → selecciona la còpia → **Restaura**.
 2. **VM ID: un número nou** (per exemple 9102 per a la 102). **Mai** sobre la VM original mentre funciona.
@@ -52,11 +58,11 @@ ansible all -a "journalctl -t copia-programari -n 1 --no-pager"
 
 Amb ordres: `qmrestore /mnt/pve/truenas-copies/dump/vzdump-qemu-102-<data>.vma.zst 9102 --unique 1` i, per a un contenidor, `pct restore 9200 /mnt/pve/truenas-copies/dump/vzdump-lxc-200-<data>.tar.zst --unique 1`.
 
-### Un fitxer o el programari d'US1–US4
+##### Un fitxer o el programari d'US1–US4
 
 Vegeu la pàgina d.2: `sha256sum -c`, `tar -xzf ... -C /tmp/rest <fitxer>`, `dpkg --set-selections` i `apt-get dselect-upgrade`, `mysql fog < fog.sql`.
 
-## 6. Proves de restauració (model)
+#### 6. Proves de restauració (model)
 
 | Data | Què s'ha restaurat | Com | Resultat | Temps |
 |---|---|---|---|---|
@@ -65,13 +71,13 @@ Vegeu la pàgina d.2: `sha256sum -c`, `tar -xzf ... -C /tmp/rest <fitxer>`, `dpk
 
 *Dades [FICTÍCIA] d'exemple.*
 
-## 7. Seguretat
+#### 7. Seguretat
 
 - Les còpies contenen **secrets** (`/etc/shadow`, claus privades, la base de dades de FOG): el recurs NFS només ha d'acceptar els equips autoritzats (llista d'equips permesos al TrueNAS, RA6).
 - Només root crea i modifica les tasques; els guions són de root amb permisos `750`.
 - **Regla 3-2-1:** tres còpies, en dos suports diferents, una fora del lloc. Al laboratori no la complim del tot (tot és al CPD): explica-ho i proposa com ho faries (per exemple, una exportació setmanal a un disc extern).
 
-## Consells de redacció
+#### Consells de redacció
 
 - Escriu per a algú que **no** ha fet la feina: ordres completes, rutes reals, captures amb l'hora visible.
 - Una restauració **feta** val més que deu pàgines de teoria.

@@ -6,9 +6,18 @@
 
 > **Què has de saber:** Planificar i fer còpies automàtiques de la llista de paquets, la configuració i les dades d'US1–US4, amb retenció i prova de restauració.
 
-L'apartat d.2 demana **planificar i fer** còpies de seguretat **periòdiques** del programari instal·lat. Aquest curs es concreta així: a **US1–US4**, cada dia, una còpia de **què hi ha instal·lat** (llista de paquets) i de **com està configurat** (`/etc` i les dades de cada servei), en un lloc **fora de la VM**, amb **retenció** i amb una **prova de restauració**.
+### Què és
 
-## Què es copia i per què
+A **US1–US4** has de fer, **cada dia** i de manera automàtica, una còpia de seguretat de:
+
+- **Què hi ha instal·lat** (la llista de paquets).
+- **Com està configurat** (`/etc` i les dades de cada servei).
+
+La còpia s'ha de desar **fora de la màquina**, s'han d'esborrar les còpies velles (**retenció**) i s'ha de fer una **prova de restauració**.
+
+### Com es fa al PR1
+
+#### Què es copia i per què
 
 Amb el Vagrantfile pots refer la màquina, però les còpies et permeten recuperar **l'estat real** (una zona DNS que has canviat a mà, una base de dades de FOG amb clients registrats) i saber exactament què hi havia.
 
@@ -21,7 +30,7 @@ Amb el Vagrantfile pots refer la màquina, però les còpies et permeten recuper
 | US3 | Bolcat de la base de dades `fog` (`mysqldump`) i `/opt/fog/.fogsettings` | Clients i imatges registrats a FOG (les imatges, no: són massa grans) |
 | US4 | `/srv/tftp`, `/var/www/html` (sense els fitxers grans de Puppy) | Fitxers d'arrencada per xarxa |
 
-## On es desen
+#### On es desen
 
 L'esquema diu que el TrueNAS té un disc **«NFS Drive» (backups)**: el destí bo és el recurs NFS de còpies del TrueNAS (RA6), muntat a `/mnt/copies`. Hi arribes per la xarxa interna, gràcies al pont br0 d'US1.
 
@@ -35,7 +44,7 @@ Muntatge de l'NFS (a `/etc/fstab`, el posa Ansible):
 
 `nofail` i `x-systemd.automount` fan que la VM arrenqui igualment si el TrueNAS no hi és.
 
-## El guió
+#### El guió
 
 `/usr/local/sbin/copia-programari.sh` (el mateix per a les quatre màquines; cada una copia els seus directoris):
 
@@ -91,7 +100,7 @@ Coses a fixar-s'hi:
 - `sha256sum` permet comprovar la integritat abans de restaurar.
 - US3: perquè `mysqldump` funcioni com a root sense contrasenya, el guió s'executa com a root (MariaDB d'Ubuntu autentica root pel *socket*).
 
-## El timer
+#### El timer
 
 ```ini
 # /etc/systemd/system/copia-programari.service
@@ -122,7 +131,7 @@ WantedBy=timers.target
 - `Persistent=true`: el portàtil no està engegat a mitjanit, així que la còpia es fa **en engegar-lo** l'endemà. Aquí sí que és el que volem (a diferència de l'apagada de b.1).
 - `RandomizedDelaySec=10min`: les quatre VM no copien exactament alhora.
 
-## Desplegar-ho a les quatre màquines amb Ansible
+#### Desplegar-ho a les quatre màquines amb Ansible
 
 En lloc de copiar els fitxers a mà quatre vegades, el **playbook comú** d'Ansible (pàgina *Ansible*) ho fa a totes alhora:
 
@@ -150,7 +159,7 @@ En lloc de copiar els fitxers a mà quatre vegades, el **playbook comú** d'Ansi
       ansible.builtin.systemd: { name: copia-programari.timer, enabled: true, state: started, daemon_reload: true }
 ```
 
-## Comprovar-ho
+#### Comprovar-ho
 
 ```bash
 systemctl list-timers copia-programari.timer      # NEXT i LAST
@@ -161,7 +170,7 @@ ls -l /mnt/copies/$(hostname -s)/                 # una carpeta per còpia
 
 Des d'US1, a les quatre alhora: `ansible all -a "systemctl list-timers copia-programari.timer --no-pager"`.
 
-## Restaurar (la prova que la còpia serveix)
+#### Restaurar (la prova que la còpia serveix)
 
 **Un fitxer de configuració** (per exemple, la zona DNS d'US1):
 
@@ -181,11 +190,11 @@ sudo apt-get update && sudo apt-get -y dselect-upgrade
 
 **La base de dades de FOG** (US3): `sudo mysql fog < /mnt/copies/us3/<data>/fog.sql`.
 
-## I el WS1?
+#### I el WS1?
 
 El WS1 **queda fora** de d.2: l'apartat només demana el programari i la configuració d'US1–US4. El Programador de tasques de Windows es treballa a la pàgina de teoria (i a la demo 2), però no forma part d'aquest apartat.
 
-## Errors típics
+### Errors habituals
 
 | Símptoma | Causa | Solució |
 |---|---|---|

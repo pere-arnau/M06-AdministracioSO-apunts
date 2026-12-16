@@ -8,14 +8,20 @@
 
 **Què demana la rúbrica:** *compartició de recursos en xarxa: crea un recurs NFS (disc «BackUps» 10 GB) en un sistema TrueNAS.* L'esquema diu, per al TrueNAS: *Disc dur de 10 GB «NFS Drive» (backups)*.
 
-El recorregut complet té cinc peces: **disc → pool → dataset → exportació NFS → servei**. Si en falta una, el recurs no existeix o desapareix en reiniciar.
+### Què és
+
+Has de crear al **TrueNAS** una carpeta compartida per **NFS** anomenada **BackUps**, en un **disc nou de 10 GB**. Serà on es guarden les **còpies de seguretat** del projecte (RA3).
+
+Es fa en cinc passos, en aquest ordre: **disc → pool → dataset → compartició NFS → servei engegat**. Si en falta un, el recurs no existeix o desapareix en reiniciar.
+
+### Com es fa al PR1
 
 ```mermaid
 flowchart LR
   D["Disc virtual 10 GB<br/>(Proxmox)"] --> PO["Pool backups<br/>(ZFS)"] --> DS["Dataset BackUps<br/>preset Generic"] --> SH["Exportació NFS<br/>Hosts + Maproot"] --> SV["Servei NFS<br/>Start Automatically"]
 ```
 
-## 1. El disc (Proxmox)
+#### 1. El disc (Proxmox)
 
 El TrueNAS és una VM del Proxmox. Afegeix-li un **segon disc de 10 GB** (no toquis el del sistema):
 
@@ -30,7 +36,7 @@ El `serial` ajuda el TrueNAS a identificar el disc (sense número de sèrie, alg
 
 Al TrueNAS, *Storage → Disks*: ha d'aparèixer el disc nou de 10 GiB, **sense assignar**.
 
-## 2. El pool
+#### 2. El pool
 
 *Storage → Create Pool*:
 
@@ -40,13 +46,13 @@ Al TrueNAS, *Storage → Disks*: ha d'aparèixer el disc nou de 10 GiB, **sense 
 | Data → Layout | **Stripe**, 1 disc | Amb un sol disc no hi ha redundància: la web avisa. És acceptable al laboratori **si ho deixes escrit** |
 | Review | → **Create Pool** | Esborra el que hi hagi al disc triat: comprova que és el de 10 GB |
 
-## 3. El dataset
+#### 3. El dataset
 
 *Datasets* → selecciona `backups` → **Add Dataset**: *Name* `BackUps`, *Dataset Preset* **Generic** → *Save*. El camí complet queda **`/mnt/backups/BackUps`**.
 
 **Per què un dataset i no el pool?** Perquè el dataset té permisos, quota i instantànies propis, i al mateix pool hi pots tenir altres recursos amb altres permisos. Compartir l'arrel del pool és mala pràctica (la mateixa web ho desaconsella).
 
-## 4. L'exportació NFS
+#### 4. L'exportació NFS
 
 *Shares → Unix (NFS) Shares → Add* (valors *[FICTÍCIA]*):
 
@@ -61,11 +67,11 @@ Al TrueNAS, *Storage → Disks*: ha d'aparèixer el disc nou de 10 GiB, **sense 
 
 En desar la primera exportació, la web pregunta si vols engegar el servei: **Enable Service**.
 
-## 5. El servei
+#### 5. El servei
 
 *System → Services* → **NFS**: **en marxa** i amb **Start Automatically** activat. A la configuració del servei (icona del llapis) pots veure els protocols habilitats (NFSv3 i NFSv4); deixa els valors per defecte si no tens cap motiu per canviar-los.
 
-## Comprovar-ho des d'un client
+#### Comprovar-ho des d'un client
 
 Des d'US3 (o un altre client autoritzat):
 
@@ -81,7 +87,7 @@ sudo umount /mnt/prova
 
 I la prova definitiva: **reinicia el TrueNAS** i torna a muntar. Si no funciona, el servei no estava en *Start Automatically*.
 
-## Errors habituals
+### Errors habituals
 
 | Símptoma | Causa probable | Solució |
 |---|---|---|

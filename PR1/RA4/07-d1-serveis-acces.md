@@ -8,9 +8,18 @@
 
 **Què demana la rúbrica:** *instal·la (i configura, si cal) en cada sistema operatiu instal·lat els serveis d'accés i administració remota necessaris per al projecte.*
 
-Aquí es mira el **costat servidor**: el servei que espera connexions. Per a cada sistema, quatre coses: **instal·lat**, **engegat i habilitat** (arrenca sol), **port obert** al tallafoc i **configuració justificada**.
+### Què és
 
-## Ubuntu (US1–US4): OpenSSH
+Aquí es mira el **servidor**: el servei que espera les connexions remotes. Per a cada sistema, has de demostrar quatre coses:
+
+1. El servei està **instal·lat**.
+2. Està **engegat** i s'**engega sol** en arrencar.
+3. El seu **port està obert** al tallafoc.
+4. Està **configurat amb criteri** (per exemple, root no pot entrar per SSH).
+
+### Com es fa al PR1
+
+#### Ubuntu (US1–US4): OpenSSH
 
 Les boxes de Vagrant ja porten `openssh-server`. Comprova-ho i configura'l:
 
@@ -28,7 +37,7 @@ La configuració va en un fitxer propi a `/etc/ssh/sshd_config.d/` (el desplega 
 
 **Tallafoc.** Si fas servir `ufw`, obre el 22 **abans** d'activar-lo: `sudo ufw allow OpenSSH && sudo ufw enable`.
 
-## Windows Server 2025 (WS1)
+#### Windows Server 2025 (WS1)
 
 Tres serveis possibles. L'**Escriptori remot** és el que demana la rúbrica (f.3, f.4); PowerShell Remoting i OpenSSH són els d'ordres.
 
@@ -55,15 +64,15 @@ Enable-PSRemoting -Force
 
 Les regles de tallafoc es criden pel **nom intern** (`RemoteDesktop-UserMode-In-TCP`), que no canvia amb l'idioma de Windows; el nom visible sí que canvia (*Escriptori remot*, *Escritorio remoto*...).
 
-## Proxmox, TrueNAS i BMC
+#### Proxmox, TrueNAS i BMC
 
 Les consoles web ja venen instal·lades i engegades. La «configuració» és decidir **per quina xarxa** s'hi arriba (la interna/vmbr0, mai l'aula oberta), canviar les contrasenyes per defecte (BMC!) i, a Proxmox, crear els usuaris i el grup (f.2).
 
-## AWS EC2
+#### AWS EC2
 
 El servidor SSH ve configurat amb el parell de claus que tries en crear la instància; el **grup de seguretat** ha de permetre el 22 **només** des de les IP que facin falta (RA2).
 
-## Taula resum *[FICTÍCIA]*
+#### Taula resum *[FICTÍCIA]*
 
 | Sistema | Servei | Instal·lat / habilitat | Port i tallafoc | Configuració i justificació |
 |---|---|---|---|---|

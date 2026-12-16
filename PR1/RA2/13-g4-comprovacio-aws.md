@@ -6,15 +6,13 @@
 
 > **Què has de saber:** La web respon des de fora d'AWS per IPv4 i IPv6, amb certificat vàlid, i torna després d'un reinici.
 
-### La idea comuna de tots els apartats g)
+### Què és
 
-Els apartats g) demanen **comprovar el funcionament**. Una comprovació bona té tres parts:
+A g.4 comproves la màquina d'**AWS** **des de fora**, com ho faria qualsevol usuari d'Internet: que la web respon, que només hi ha els ports necessaris oberts i que, després de **reiniciar** la instància, Apache torna a funcionar sol.
 
-1. **Des d'un client**, no des del mateix servidor (provar `localhost` no demostra que la xarxa, el tallafoc i el DNS funcionin).
-2. **Després d'un reinici**, perquè la lletra G de la rúbrica parla de la **seqüència d'engegada**: el servei ha d'arrencar sol, en l'ordre correcte.
-3. **Amb la seqüència d'arrencada a la vista**: `systemd-analyze critical-chain <servei>.service` a Linux o l'ordre d'arrencada a Proxmox.
+### Com es fa al PR1
 
-### Proves des de fora d'AWS
+#### Proves des de fora d'AWS
 
 Fes-les des del portàtil o des del mòbil, **no** des de la mateixa instància:
 
@@ -28,7 +26,7 @@ nc -vz <ELASTIC_IP> 22                              # el port SSH respon (des de
 
 La prova amb IPv6 l'esquema demana fer-la **amb un mòbil amb IPv6** (per exemple, amb les dades mòbils i una web de prova d'IPv6).
 
-### Després d'un reinici
+#### Després d'un reinici
 
 ```bash
 sudo reboot
@@ -38,7 +36,7 @@ systemctl is-active apache2 ; systemd-analyze critical-chain apache2.service
 
 I repeteix el `curl` des de fora. Si la IP no ha canviat (Elastic IP) i la web respon, el g.4 està complet.
 
-### Mòduls i autenticació
+#### Mòduls i autenticació
 
 ```bash
 curl -s http://<ELASTIC_IP>/server-status?auto | head      # si l'has obert a la teva IP
@@ -46,7 +44,11 @@ curl -I https://<domini>/privat/                            # 401 Unauthorized s
 curl -I -u usuari:contrasenya https://<domini>/privat/      # 200 amb credencials (no les posis a la memòria)
 ```
 
-**Errors habituals.** Provar amb `curl localhost` dins de la instància. Certificat autosignat presentat com a vàlid. Proves fetes abans de configurar l'Elastic IP.
+### Errors habituals
+
+- Provar amb `curl localhost` dins de la instància.
+- Certificat autosignat presentat com a vàlid.
+- Proves fetes abans de configurar l'Elastic IP.
 
 
 ---

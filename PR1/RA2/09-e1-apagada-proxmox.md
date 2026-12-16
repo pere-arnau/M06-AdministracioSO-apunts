@@ -6,9 +6,15 @@
 
 > **Què has de saber:** Demostrar amb els registres que apagar Proxmox apaga ordenadament les VM i els seus serveis.
 
-L'apartat e.1 et demana **comprovar** (no suposar) què passa amb les màquines virtuals i els seus serveis quan **apagues el node Proxmox**. La lletra E de la rúbrica diu *«utilitza el sistema de fitxers com a mitjà lògic per al registre dels processos»*: l'evidència surt dels **registres**.
+### Què és
 
-### Què fa Proxmox quan l'apagues
+Quan s'apaga el servidor Proxmox, les màquines virtuals s'han d'**aturar ordenadament**, una darrere l'altra i en l'**ordre invers** al d'arrencada.
+
+A e.1 no n'hi ha prou de suposar-ho: has de **fer la prova** i demostrar-ho amb els **registres** del sistema (els fitxers on queda escrit què ha passat i a quina hora).
+
+### Com es fa al PR1
+
+#### Què fa Proxmox quan l'apagues
 
 ```mermaid
 sequenceDiagram
@@ -30,7 +36,7 @@ sequenceDiagram
 3. La VM fa la seva apagada normal: systemd atura els serveis (SIGTERM als processos) i s'apaga.
 4. Si una VM no s'ha aturat quan passa el seu temps `down` (per defecte, 180 s), Proxmox la **força**. Això és una **apagada no ordenada** per a aquella VM.
 
-### Preparar la prova
+#### Preparar la prova
 
 - Totes les VM Linux amb `qemu-guest-agent` (o, com a mínim, `acpid`), i l'agent activat a Proxmox.
 - A WS1P, comprova que s'apaga per ACPI sense sessió oberta.
@@ -38,11 +44,11 @@ sequenceDiagram
 - **Pacta l'hora amb el grup i el professorat**: apagar el node atura tota la feina del CPD.
 - Fes una còpia o instantània (`vzdump`) abans.
 
-### Fer la prova
+#### Fer la prova
 
 Apaga el node **de manera ordenada**: interfície web → node → **Shutdown**, o al shell `shutdown -h now`. ⚠ **No** facis servir *Stop* de les VM ni el botó d'alimentació: seria un tall dur.
 
-### Llegir els registres quan torna a engegar
+#### Llegir els registres quan torna a engegar
 
 Al **node** (l'arrencada anterior és `-b -1`):
 
@@ -73,11 +79,16 @@ Get-WinEvent -FilterHashtable @{LogName='System'; Id=1074,6006,6008} -MaxEvents 
 | **6006** | El registre d'esdeveniments s'ha aturat netament: **apagada ordenada** |
 | **6008** | L'apagada anterior **no** va ser esperada: **apagada forçada** |
 
-### Què has de concloure
+#### Què has de concloure
 
 Una taula: convidat · com s'ha aturat (ACPI o agent) · hora d'inici i fi de l'aturada · ha caldut forçar-lo? · prova (línia del registre). Si algun s'ha forçat, explica per què (sense agent, Windows amb sessió bloquejada, temps `down` curt) i com ho has corregit.
 
-**Errors habituals.** Dir *«s'ha apagat bé»* sense cap registre. Fer la prova amb *Stop*. VM sense agent ni ACPI que Proxmox acaba forçant. VM amb HA, que segueixen les seves pròpies regles.
+### Errors habituals
+
+- Dir *«s'ha apagat bé»* sense cap registre.
+- Fer la prova amb *Stop*.
+- VM sense agent ni ACPI que Proxmox acaba forçant.
+- VM amb HA, que segueixen les seves pròpies regles.
 
 
 ---

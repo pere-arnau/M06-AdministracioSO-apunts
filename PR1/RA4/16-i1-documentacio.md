@@ -8,9 +8,20 @@
 
 **Què demana la rúbrica:** *documenta els processos i serveis del sistema administrats de forma remota.*
 
-L'a.1 és l'**índex** dels mètodes d'accés. L'i.1 és el **manual d'operació**: per a cada sistema, **què** hi administres a distància (quins serveis i processos), **com** (mètode i eina), **amb quin compte** i **com es fa** (procediment). La pregunta que ha de respondre: *si demà no pots anar al CPD ni tocar el portàtil, podries administrar-ho tot amb aquesta documentació?*
+### Què és
 
-## La taula *[FICTÍCIA]*
+És el **manual d'operació** de l'administració remota. Per a cada sistema, explica:
+
+- **Què** hi administres a distància (quins serveis i processos).
+- **Com** (mètode i eina).
+- **Amb quin compte**.
+- **Com es fa** (procediment pas a pas) i on és la **prova**.
+
+La pregunta que ha de respondre: *si demà no pots anar al CPD, podries administrar-ho tot amb aquesta documentació?*
+
+### Com es fa al PR1
+
+#### La taula *[FICTÍCIA]*
 
 | Sistema | Servei o procés administrat | Mètode i eina | Compte | Procediment | Prova (pàg.) |
 |---|---|---|---|---|---|
@@ -24,7 +35,7 @@ L'a.1 és l'**índex** dels mètodes d'accés. L'i.1 és el **manual d'operació
 | Supermicro | Energia, consola, BIOS | Web del BMC (fora de banda) | usuari del BMC | P5 | 48 |
 | AWS | Apache, certificats | SSH amb `.pem` | `ubuntu` | P1 | 56 |
 
-## Els procediments
+#### Els procediments
 
 Per als **tres o quatre accessos més importants**, un procediment curt que un company pugui seguir sense tu. Model:
 
@@ -35,7 +46,7 @@ Per als **tres o quatre accessos més importants**, un procediment curt que un c
 > 4. Comprovació des d'una altra màquina: `dig @192.168.6X.11 us2.xxx.yyy`.
 > 5. Si no hi pots entrar per SSH: `vagrant ssh us1` o la consola de VirtualBox.
 
-## Errors habituals
+### Errors habituals
 
 - Repetir la taula de l'a.1 sense dir **què** s'administra.
 - Procediments que no s'han provat mai.

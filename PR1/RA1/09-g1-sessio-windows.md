@@ -2,43 +2,50 @@
 
 [← Anterior: f.1](08-f1-cerques.md) · [Inici](README.md) · [Següent: g.2 →](10-g2-sessio-linux.md)
 
-# g.1 · Iniciar sessió amb un compte del domini (Windows)
+# g.1 · Iniciar sessió amb un usuari del domini (Windows)
 
-> **Què has de saber:** Autenticació centralitzada, Kerberos, sessió remota al DC i local a WC1.
+> **Què has de saber:** Autenticació centralitzada i Kerberos, al DC i a WC1.
 
-L'avantatge principal d'un domini és l'**autenticació centralitzada**: un usuari té un sol compte, guardat a WS1, i el pot fer servir a qualsevol equip del domini. Qui comprova la contrasenya és el controlador de domini, amb el protocol **Kerberos** (port 88).
+### Què és
 
-Kerberos funciona amb **tiquets**. En iniciar sessió, el client demana al DC (que fa de KDC) un tiquet inicial anomenat **TGT**. Després, amb aquest TGT, demana tiquets de servei (**TGS**) per a cada recurs que fa servir, sense tornar a enviar la contrasenya. Com que els tiquets porten l'hora, **els rellotges no poden diferir més de 5 minuts**.
+L'avantatge principal d'un domini és l'**autenticació centralitzada**: cada usuari té **un sol compte**, guardat a WS1, i el pot fer servir a **qualsevol equip** del domini. Qui comprova la contrasenya és el controlador de domini, amb **Kerberos** (teoria, apartat 3).
 
 ```mermaid
 sequenceDiagram
     participant U as WC1 (usuari)
-    participant KDC as WS1 (KDC)
-    participant S as Servei (p. ex. SYSVOL)
-    U->>KDC: AS-REQ (usuari, prova de contrasenya)
-    KDC-->>U: TGT
-    U->>KDC: TGS-REQ (TGT + servei)
-    KDC-->>U: tiquet de servei
-    U->>S: accés amb el tiquet
+    participant DC as WS1 (controlador)
+    U->>DC: Soc l'usuari ncognom (i ho demostro)
+    DC-->>U: Tiquet
+    U->>DC: Amb aquest tiquet, vull entrar a un servei
+    DC-->>U: Tiquet del servei
 ```
 
-A g.1 has de demostrar dues coses:
+### Com es fa al PR1
 
-1. **Sessió remota al DC** amb un compte del domini (RDP a WS1).
-2. **Sessió local a WC1** amb un compte del domini: a la pantalla d'inici, tria *Un altre usuari* i escriu `GRUPX\usuari` o `usuari@grupX.xxx.yyy`.
+Has de demostrar **dues coses**:
 
-Un cop dins, demostra que és un compte del domini i qui t'ha autenticat:
+1. Una **sessió remota a WS1** (Escriptori remot) amb un usuari del domini.
+2. Una **sessió local a WC1** amb un usuari del domini: a la pantalla d'inici, tria *Un altre usuari* i escriu `GRUPX\usuari`.
+
+### Com es comprova
+
+Un cop dins de WC1:
 
 ```bat
 whoami
-echo %USERDOMAIN% %LOGONSERVER%
+echo %LOGONSERVER%
 klist
-nltest /sc_query:grupX.xxx.yyy
 ```
 
-Compte: si WS1 està apagat, WC1 et pot deixar entrar amb les **credencials en memòria cau**. Per això cal mostrar `LOGONSERVER` i els tiquets de `klist`.
+`whoami` ha de mostrar `grupx\usuari`, `%LOGONSERVER%` ha de ser `\\WS1` i `klist` ha de mostrar els tiquets de Kerberos.
 
-**Errors habituals.** Entrar amb un compte local amb el mateix nom; desfasament horari; contrasenya caducada o que s'ha de canviar en el primer inici.
+Compte: si WS1 està apagat, WC1 et pot deixar entrar amb la contrasenya que recorda de l'última vegada. Per això cal mostrar `LOGONSERVER` i `klist`.
+
+### Errors habituals
+
+- Entrar amb un **usuari local** que té el mateix nom.
+- **Hora** desfasada entre WC1 i WS1.
+- Contrasenya caducada o que s'ha de canviar en el primer inici.
 
 ---
 [← Anterior: f.1](08-f1-cerques.md) · [Inici](README.md) · [Següent: g.2 →](10-g2-sessio-linux.md)
