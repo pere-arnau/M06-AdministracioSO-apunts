@@ -1,0 +1,3 @@
+# Dependències directes del lloc. Les versions exactes i els hashos són a requirements.txt
+# Per regenerar-lo: pip-compile --generate-hashes --strip-extras requirements.in
+zensical==0.1.6

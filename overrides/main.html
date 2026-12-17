@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {#- Política de seguretat del contingut: només recursos del mateix lloc. -#}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+{% endblock %}
+
+{% block announce %}
+  <strong>Contingut en revisió:</strong> aquests materials encara s'estan revisant i poden canviar.
+  No substitueixen la rúbrica oficial ni les indicacions del professorat.
+{% endblock %}

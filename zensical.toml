@@ -1,0 +1,246 @@
+# Configuració del lloc · Zensical (https://zensical.org)
+[project]
+site_name = "M06 · Administració de sistemes operatius"
+site_description = "Web docent del mòdul M06 del CFGS ASIX: guies de consulta, resums i demos del Projecte 1 (PR1)."
+site_author = "Professorat del M06 · CFGS ASIX"
+# Adreça pública: https://<usuari>.github.io/<nom-del-repositori>/ (canvia-la si tries un altre nom).
+site_url = "https://pere-arnau.github.io/M06-AdministracioSO-apunts/"
+copyright = "Material docent del M06 · CFGS ASIX · Contingut en revisió"
+docs_dir = "docs"
+site_dir = "site"
+use_directory_urls = true
+
+extra_javascript = ["assets/javascripts/vendor/mermaid-12.4.1.min.js"]
+extra_css = ["assets/stylesheets/extra.css"]
+
+# --- NAV (la genera scripts/importa_materials.py; no l'editis a mà) ---
+nav = [
+  { "Inici" = "index.md" },
+  { "Com fer servir aquesta web" = "com-fer-servir.md" },
+  { "Glossari" = "glossari.md" },
+  { "PR1 · Projecte 1" = [
+    "PR1/index.md",
+    { "RA1 · Servei de directori" = [
+      "PR1/RA1/index.md",
+      { "Resum" = "PR1/RA1/resum.md" },
+      "PR1/RA1/00-teoria.md",
+      "PR1/RA1/00-infraestructura.md",
+      "PR1/RA1/01-a1-objectes.md",
+      "PR1/RA1/02-b1-usuaris-grups-gpo.md",
+      "PR1/RA1/03-c1-instal-lacio.md",
+      "PR1/RA1/04-d1-configuracio-dc.md",
+      "PR1/RA1/05-d2-programari-gpo.md",
+      "PR1/RA1/06-e1-dns.md",
+      "PR1/RA1/07-e3-sessions-remotes.md",
+      "PR1/RA1/08-f1-cerques.md",
+      "PR1/RA1/09-g1-sessio-windows.md",
+      "PR1/RA1/10-g2-sessio-linux.md",
+      "PR1/RA1/11-h1-client-windows.md",
+      "PR1/RA1/12-h2-client-linux.md",
+      "PR1/RA1/13-i1-eines-comandes.md",
+      "PR1/RA1/14-j1-documentacio.md",
+      { "Demos" = [
+        "PR1/RA1/demos/index.md",
+        "PR1/RA1/demos/01-promocio-dc.md",
+        "PR1/RA1/demos/02-dns-integrat.md",
+        "PR1/RA1/demos/03-estructura-domini.md",
+        "PR1/RA1/demos/04-programari-gpo.md",
+        "PR1/RA1/demos/05-clients-domini.md",
+        "PR1/RA1/demos/06-administracio-dc.md",
+        "PR1/RA1/demos/07-ad-vist-atacant.md",
+      ] },
+    ] },
+    { "RA2 · Processos i serveis de xarxa" = [
+      "PR1/RA2/index.md",
+      { "Resum" = "PR1/RA2/resum.md" },
+      "PR1/RA2/00-infraestructura.md",
+      "PR1/RA2/01-processos-serveis.md",
+      "PR1/RA2/02-d1-serveis-portatil.md",
+      "PR1/RA2/03-d2-vagrant.md",
+      "PR1/RA2/04-d2-us1.md",
+      "PR1/RA2/05-d2-us2-us3-us4.md",
+      "PR1/RA2/06-d3-proxmox.md",
+      "PR1/RA2/07-d4-aws.md",
+      "PR1/RA2/08-d5-isard.md",
+      "PR1/RA2/09-e1-apagada-proxmox.md",
+      "PR1/RA2/10-g1-comprovacio-portatil.md",
+      "PR1/RA2/11-g2-comprovacio-vagrant.md",
+      "PR1/RA2/12-g3-comprovacio-proxmox.md",
+      "PR1/RA2/13-g4-comprovacio-aws.md",
+      "PR1/RA2/14-g5-comprovacio-isard.md",
+      "PR1/RA2/15-g6-apagada-supermicro.md",
+      "PR1/RA2/16-i1-documentar-vagrant.md",
+      "PR1/RA2/17-i2-dependencies.md",
+      "PR1/RA2/18-extra-instal-lacions.md",
+      { "Demos" = [
+        "PR1/RA2/demos/index.md",
+        "PR1/RA2/demos/01-processos-linux.md",
+        "PR1/RA2/demos/02-serveis-windows.md",
+        "PR1/RA2/demos/03-vagrant-de-zero.md",
+        "PR1/RA2/demos/04-vagrantfile-pr1.md",
+        "PR1/RA2/demos/05-us1-dhcp-passarella.md",
+        "PR1/RA2/demos/06-dns-web-proxy.md",
+        "PR1/RA2/demos/07-us4-arrencada-xarxa.md",
+        "PR1/RA2/demos/08-comprovar-documentar.md",
+        "PR1/RA2/demos/09-proxmox-arrencada-apagada.md",
+        "PR1/RA2/demos/10-aws-ec2.md",
+        "PR1/RA2/demos/11-isard-instal-lacio-xarxa.md",
+      ] },
+    ] },
+    { "RA3 · Automatització de tasques" = [
+      "PR1/RA3/index.md",
+      { "Resum" = "PR1/RA3/resum.md" },
+      "PR1/RA3/00-infraestructura.md",
+      "PR1/RA3/01-teoria-automatitzacio.md",
+      "PR1/RA3/02-b1-apagada-proxmox.md",
+      "PR1/RA3/03-b2-comprovacio-apagada.md",
+      "PR1/RA3/04-d1-vagrant-maquines.md",
+      "PR1/RA3/05-d2-copies-programari.md",
+      "PR1/RA3/06-g1-copies-proxmox.md",
+      "PR1/RA3/07-h1-manual-copies.md",
+      "PR1/RA3/08-I1-vagrantfile-general.md",
+      "PR1/RA3/09-I-ansible.md",
+      "PR1/RA3/10-I2-us1.md",
+      "PR1/RA3/11-I3-us2.md",
+      "PR1/RA3/12-I4-us3.md",
+      "PR1/RA3/13-I5-us4.md",
+      { "Demos" = [
+        "PR1/RA3/demos/index.md",
+        "PR1/RA3/demos/01-planificar-linux.md",
+        "PR1/RA3/demos/02-programador-windows.md",
+        "PR1/RA3/demos/03-apagada-proxmox.md",
+        "PR1/RA3/demos/04-copies-proxmox.md",
+        "PR1/RA3/demos/05-copies-programari.md",
+        "PR1/RA3/demos/06-vagrantfile-br0.md",
+        "PR1/RA3/demos/07-ansible-controlador.md",
+        "PR1/RA3/demos/08-desplegar-us1-us2.md",
+        "PR1/RA3/demos/09-desplegar-us3-us4.md",
+      ] },
+    ] },
+    { "RA4 · Administració remota" = [
+      "PR1/RA4/index.md",
+      { "Resum" = "PR1/RA4/resum.md" },
+      "PR1/RA4/00-infraestructura.md",
+      "PR1/RA4/01-teoria-acces-remot.md",
+      "PR1/RA4/02-a1-inventari.md",
+      "PR1/RA4/03-a2-tunel-ssh.md",
+      "PR1/RA4/04-a3-claus-ansible.md",
+      "PR1/RA4/05-b1-serveis-sessio.md",
+      "PR1/RA4/06-c1-eines-del-so.md",
+      "PR1/RA4/07-d1-serveis-acces.md",
+      "PR1/RA4/08-d2-rsat.md",
+      "PR1/RA4/09-e1-gestio-serveis.md",
+      "PR1/RA4/10-f1-comptes-acces.md",
+      "PR1/RA4/11-f2-proxmox-usuaris.md",
+      "PR1/RA4/12-f3-sessions-simultanies.md",
+      "PR1/RA4/13-f4-administradors-domini.md",
+      "PR1/RA4/14-g1-proves-heterogenies.md",
+      "PR1/RA4/15-h1-xifratge.md",
+      "PR1/RA4/16-i1-documentacio.md",
+      { "Demos" = [
+        "PR1/RA4/demos/index.md",
+        "PR1/RA4/demos/01-ssh-linux.md",
+        "PR1/RA4/demos/02-claus-ansible.md",
+        "PR1/RA4/demos/03-tunels-ssh.md",
+        "PR1/RA4/demos/04-serveis-remots-windows.md",
+        "PR1/RA4/demos/05-rsat-wc1.md",
+        "PR1/RA4/demos/06-sessions-simultanies.md",
+        "PR1/RA4/demos/07-proxmox-usuaris.md",
+        "PR1/RA4/demos/08-heterogeni-xifratge.md",
+      ] },
+    ] },
+    { "RA6 · Integració de sistemes" = [
+      "PR1/RA6/index.md",
+      { "Resum" = "PR1/RA6/resum.md" },
+      "PR1/RA6/00-infraestructura.md",
+      "PR1/RA6/01-teoria-integracio.md",
+      "PR1/RA6/02-a1-necessitat.md",
+      "PR1/RA6/03-b1-permisos.md",
+      "PR1/RA6/04-c1-connectivitat.md",
+      "PR1/RA6/05-d1-serveis.md",
+      "PR1/RA6/06-e2-nfs-truenas.md",
+      "PR1/RA6/07-f1-comprovar.md",
+      "PR1/RA6/08-g1-virtualbox.md",
+      "PR1/RA6/09-g2-nfs-copies.md",
+      "PR1/RA6/10-h1-documentacio.md",
+      { "Demos" = [
+        "PR1/RA6/demos/index.md",
+        "PR1/RA6/demos/01-escenari-connectivitat.md",
+        "PR1/RA6/demos/02-truenas-nfs.md",
+        "PR1/RA6/demos/03-clients-nfs-copies.md",
+        "PR1/RA6/demos/04-smb-windows-linux.md",
+        "PR1/RA6/demos/05-virtualbox-compartir.md",
+        "PR1/RA6/demos/06-inventari-proves-documentacio.md",
+      ] },
+    ] },
+  ] },
+]
+# --- FI NAV ---
+
+[project.theme]
+language = "ca"
+# Sense tipografies de Google Fonts: es fan servir les fonts del sistema.
+font = false
+custom_dir = "overrides"
+features = [
+  "announce.dismiss",
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.progress",
+  "navigation.prune",
+  "content.tooltips",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "indigo"
+accent = "deep orange"
+toggle.icon = "lucide/moon"
+toggle.name = "Canvia al mode fosc"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "indigo"
+accent = "deep orange"
+toggle.icon = "lucide/sun"
+toggle.name = "Canvia al mode clar"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.snippets.auto_append = ["includes/abreviatures.md"]
+pymdownx.snippets.check_paths = true
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}

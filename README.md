@@ -2,6 +2,8 @@
 
 CFGS ASIX · Curs 2026-27
 
+**Versió web (més còmoda de llegir, amb cercador):** https://pere-arnau.github.io/M06-AdministracioSO-apunts/
+
 Guies de consulta organitzades **per projecte**. Cada resultat d'aprenentatge (RA) té una mini wiki (una pàgina per apartat de la rúbrica), un resum i la versió en PDF. Fes clic al botó de la RA que vulguis consultar.
 
 **Per on començar:** cada wiki comença amb una pàgina de **teoria general**, explicada de manera senzilla (és el mateix que la presentació de classe). Després, cada apartat de la rúbrica té un «Què és» planer, com es fa al PR1, com es comprova i els errors habituals.
@@ -27,3 +29,19 @@ Els apunts del segon projecte aniran a la carpeta `PR2/`. Cada guia indica a dal
 ---
 
 Aquests apunts **no substitueixen la rúbrica oficial ni les indicacions del professorat**. Les comandes s'han contrastat amb la documentació oficial: comprova-les al teu entorn i fes instantànies abans de les accions de risc.
+
+## Versió web
+
+La web es genera sola amb [Zensical](https://zensical.org) i GitHub Actions a cada canvi de `main`, a partir dels mateixos fitxers `.md` de `PR1/`. Per provar-la en local:
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install --require-hashes --no-deps -r requirements.txt
+python3 scripts/prepara_web.py   # genera docs/ a partir de PR1/ i web/
+zensical serve                   # http://localhost:8000
+```
+
+- `web/`: portada, pàgines pròpies del web, estils i demos de classe.
+- `scripts/prepara_web.py`: copia la wiki a `docs/` i li dona format web (caixes de color, etiquetes, targetes, navegació).
+- `scripts/glossari.py`: llista de sigles del glossari.
+- Seguretat: accions fixades per SHA, permisos mínims, dependències amb hashos auditades amb pip-audit, Dependabot i cap recurs extern (sense rastrejadors ni fonts de tercers).

@@ -1,0 +1,56 @@
+/* ---------- Portada ---------- */
+.md-typeset .portada {
+  padding: 1.6rem 1.8rem 1.2rem;
+  margin: 0 0 1.5rem;
+  border-radius: .6rem;
+  background: linear-gradient(135deg, var(--md-primary-fg-color) 0%, #3949ab 60%, #5c6bc0 100%);
+  color: #fff;
+}
+.md-typeset .portada h1 { color: #fff; margin: 0 0 .6rem; font-weight: 700; }
+.md-typeset .portada p { color: rgba(255,255,255,.92); }
+.md-typeset .portada .md-button { color: #fff; border-color: rgba(255,255,255,.8); margin: .2rem .4rem .2rem 0; }
+.md-typeset .portada .md-button--primary { background: #fff; color: var(--md-primary-fg-color); border-color: #fff; }
+.md-typeset .portada .md-button:hover { background: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); color: #fff; }
+
+/* ---------- Targetes ---------- */
+.md-typeset .grid.cards > ul > li { border-radius: .5rem; transition: box-shadow .15s, transform .15s; }
+.md-typeset .grid.cards > ul > li:hover { transform: translateY(-2px); }
+.md-typeset .lg { font-size: 1.6em; vertical-align: middle; color: var(--md-primary-fg-color); }
+[data-md-color-scheme="slate"] .md-typeset .lg { color: var(--md-accent-fg-color); }
+
+/* ---------- Etiquetes de les demos ---------- */
+.md-typeset .etq {
+  display: inline-block;
+  padding: .05rem .5rem;
+  margin-right: .35rem;
+  border-radius: 1rem;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  vertical-align: .08em;
+  color: #fff;
+  white-space: nowrap;
+}
+.md-typeset .etq-maquina   { background: #3949ab; }
+.md-typeset .etq-fa        { background: #607d8b; }
+.md-typeset .etq-veure     { background: #2e7d32; }
+.md-typeset .etq-falla     { background: #c62828; }
+.md-typeset .etq-rubrica   { background: #6a1b9a; }
+.md-typeset .etq-grafic    { background: #00838f; }
+.md-typeset .etq-seguretat { background: #e65100; }
+
+/* ---------- Passos de les demos ---------- */
+.md-typeset h3[id^="pas-"] {
+  border-left: .25rem solid var(--md-accent-fg-color);
+  padding-left: .6rem;
+  margin-top: 2rem;
+}
+
+/* ---------- Taules i diagrames ---------- */
+.md-typeset table:not([class]) { font-size: .72rem; }
+.md-typeset table:not([class]) th { background: var(--md-default-fg-color--lightest); }
+.md-typeset .mermaid { text-align: center; }
+.md-typeset abbr { cursor: help; }
+.md-typeset :is(h1, h2, h3, h4) abbr { text-decoration: none; border: 0; }
+.md-typeset .portada .md-button:not(.md-button--primary) { background: rgba(255,255,255,.12); }
