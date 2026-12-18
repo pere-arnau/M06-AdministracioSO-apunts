@@ -25,7 +25,7 @@ Un **servidor d'impressió** rep els treballs dels clients, els guarda en una **
 | h.1 | Al WS1, afegir la `PDF` de US1 per IPP (`US1-PDF`) | El PDF apareix a US1 |
 | h.2 | A US1, afegir la `PDF-Compartida` del WS1 per SMB (`WS1-PDF`) | `lpstat -v` amb `smb://` · el PDF apareix al WS1 |
 | i.1 | Fitxa d'una impressora de CUPS | Un company la podria refer amb la fitxa |
-| i.2 | Tres configuracions de Windows per a la impressora de l'aula | Directa · compartida pel WS1 · desplegada per GPO |
+| i.2 | Tres configuracions de Windows per a la impressora de l'aula | A l'AD (WS1) · a CUPS (US1) · directa des del client |
 
 ## Conceptes clau
 

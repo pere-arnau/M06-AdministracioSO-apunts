@@ -23,7 +23,7 @@ Versió 1.0 · 18/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA5_Guia.pdf`]
 | [h.1 · Afegir una impressora compartida de Linux al Windows Server](10-h1-linux-compartida-windows.md) | Fer que el WS1 faci servir la impressora PDF compartida per CUPS a US1, com a impressora de xarxa, i demostrar que el treball arriba a Linux. |
 | [h.2 · Afegir una impressora compartida de Windows al servidor Linux](11-h2-windows-compartida-linux.md) | Afegir al servidor CUPS de US1 la impressora PDF-Compartida del WS1 com a impressora de xarxa (SMB), de manera que els clients Linux la puguin fer servir. |
 | [i.1 · Documentar la configuració d'una impressora de CUPS](12-i1-doc-cups.md) | Fer la fitxa d'una impressora gestionada per CUPS a US1 amb totes les dades necessàries perquè un altre tècnic la pugui tornar a crear. |
-| [i.2 · Tres configuracions de Windows per a la impressora física de l'aula](13-i2-tres-config-windows.md) | Documentar tres maneres diferents de fer servir des de Windows la impressora física de l'aula i quan convé cadascuna. |
+| [i.2 · Tres configuracions de Windows per a la impressora física de l'aula: AD, CUPS i directa](13-i2-tres-config-windows.md) | Documentar tres maneres de fer servir des de Windows la impressora de l'aula: a través de l'AD (Windows Server), a través de CUPS (Ubuntu) i directament des del client. |
 
 ## Com fer servir aquesta guia
 
