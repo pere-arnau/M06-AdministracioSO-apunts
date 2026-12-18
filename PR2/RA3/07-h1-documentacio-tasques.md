@@ -20,7 +20,7 @@ Les tasques programades són **invisibles**: s'executen soles i, si fallen, ning
 # Linux: a cada servidor
 for u in $(cut -d: -f1 /etc/passwd); do sudo crontab -l -u "$u" 2>/dev/null | grep -v '^#' | sed "s/^/$u: /"; done
 ls /etc/cron.d/ ; systemctl list-timers --all --no-pager
-cat /etc/cron.allow /etc/at.deny 2>/dev/null
+ls -l /etc/cron.allow /etc/at.allow 2>/dev/null; cat /etc/cron.allow
 ```
 
 ```powershell

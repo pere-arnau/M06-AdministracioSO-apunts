@@ -12,7 +12,7 @@ Al PR1 la RA3 es va centrar en l'**apagada automàtica del Proxmox**, les **màq
 
 | Apartat | Tasca | Màquina [FICTÍCIA] | Eina |
 |---|---|---|---|
-| c.1 | Restringir qui programa; compte de servei | Servidor de la base de dades (`ha1`) | `cron.allow`, `at.deny`, `useradd -r` |
+| c.1 | Restringir qui programa; compte de servei | Servidor de la base de dades (`ha1`) | `cron.allow`, `at.allow`, `useradd -r` |
 | d.1 | Còpia diària de la base de dades al TrueNAS | `ha1` → NFS `192.168.1.16:/mnt/NFS/GX` | `mysqldump`, cron |
 | e.1 | Alta i baixa de comptes a partir d'un fitxer | Un Linux del PR2 (UDG) | `newusers`, `chpasswd`, guió |
 | f.1 | Eina gràfica de planificació | Un servidor Linux | Webmin (o Zeit) |
