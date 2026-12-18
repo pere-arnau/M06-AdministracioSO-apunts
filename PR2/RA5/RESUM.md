@@ -22,6 +22,7 @@ Un **servidor d'impressió** rep els treballs dels clients, els guarda en una **
 | e.1 | Rol al WS1, `Aula-BN` i `Aula-Color` diferenciades, compartides, publicades i protegides | `Get-Printer` · objecte `printQueue` a l'AD · pestanya *Seguretat* |
 | e.2 | `PDF-Compartida` amb port de fitxer, compartida | PDF a `C:\Impressions` enviat des de WC1 |
 | g.1 | Imprimir des de Linux a la impressora del WS1 i **gestionar la cua** | `lp -H hold`, `cancel`, `lpmove`, `cupsdisable` + eina gràfica |
+| g.2 | Assignar `Aula-BN` per GPO als equips d'una UO | El client la té sense haver-la afegit · `gpresult /r` |
 | h.1 | Al WS1, afegir la `PDF` de US1 per IPP (`US1-PDF`) | El PDF apareix a US1 |
 | h.2 | A US1, afegir la `PDF-Compartida` del WS1 per SMB (`WS1-PDF`) | `lpstat -v` amb `smb://` · el PDF apareix al WS1 |
 | i.1 | Fitxa d'una impressora de CUPS | Un company la podria refer amb la fitxa |

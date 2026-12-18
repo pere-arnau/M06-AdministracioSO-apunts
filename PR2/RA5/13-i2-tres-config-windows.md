@@ -1,6 +1,6 @@
 [M06](../../README.md) › **Projecte 2 (PR2)** › [RA5 · Servidors d'impressió](README.md)
 
-[← Anterior: i.1](12-i1-doc-cups.md) · [Inici](README.md) · Següent →
+[← Anterior: i.1](12-i1-doc-cups.md) · [Inici](README.md) · [Següent: g.2 →](14-g2-impressora-gpo.md)
 
 # i.2 · Tres configuracions de Windows per a la impressora física de l'aula: AD, CUPS i directa
 
@@ -58,4 +58,4 @@ Per a cada configuració, documenta: la pestanya **Ports** (on va el treball), e
 
 
 ---
-[← Anterior: i.1](12-i1-doc-cups.md) · [Inici](README.md) · Següent →
+[← Anterior: i.1](12-i1-doc-cups.md) · [Inici](README.md) · [Següent: g.2 →](14-g2-impressora-gpo.md)

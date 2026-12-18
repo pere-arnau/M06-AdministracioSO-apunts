@@ -4,7 +4,7 @@
 
 # Teoria · El directori al PR2: què hi ha de nou
 
-> **Què has de saber:** Què és una directiva de grup (GPO) i com s'aplica, com un directori pot repartir impressores als usuaris i als equips, i com es comprova quines directives ha rebut un equip.
+> **Què has de saber:** Com s'aplica una directiva de grup (GPO), com es comprova quines directives ha rebut un equip i un usuari, i per què el PR2 no repeteix el que ja vas fer al PR1.
 
 La teoria general del servei de directori (què és l'AD, dominis, controladors, objectes, UO, grups i GPO) ja la vas treballar al **PR1**: la tens a la [teoria de la RA1 del PR1](../../PR1/RA1/00-teoria.md). Aquesta pàgina només explica el que és **nou** al PR2.
 
@@ -19,20 +19,7 @@ Una **GPO** és un paquet de configuracions que s'enllaça a un **lloc**, un **d
 
 Si hi ha diverses GPO, s'apliquen en aquest ordre: **local → lloc → domini → UO** (de la UO més gran a la més petita). Si dues GPO toquen el mateix paràmetre, guanya **l'última que s'aplica**, la que és més a prop de l'objecte.
 
-### 2. Repartir impressores amb el directori
-
-Hi ha dues maneres de fer arribar una impressora del servidor als usuaris sense anar equip per equip:
-
-| Manera | Com funciona | Quan convé |
-|---|---|---|
-| **Publicar-la a l'AD** | L'usuari la **busca** al directori i s'hi connecta ell mateix | Quan cada usuari tria la que vol |
-| **Assignar-la per GPO** | La impressora **arriba sola** a l'usuari o a l'equip quan s'aplica la GPO | Quan tots els d'una UO han de tenir la mateixa |
-
-Per assignar-la per GPO es fan servir les **Preferències de directiva de grup** (*Preferències → Configuració del Tauler de control → Impressores*). Hi pots triar l'acció (*Crea*, *Actualitza*, *Substitueix*, *Suprimeix*) i marcar-la com a **predeterminada**.
-
-**Atenció amb els controladors.** Des del 2021 (*PrintNightmare*), un usuari que no és administrador **no pot instal·lar** el controlador d'una impressora del servidor. Per això, la manera més segura és assignar la impressora a la **configuració de l'equip**, que s'aplica amb el compte del sistema i sí que pot instal·lar el controlador. L'altra opció és instal·lar el controlador abans.
-
-### 3. Comprovar les GPO: `gpupdate` i `gpresult`
+### 2. Comprovar les GPO: `gpupdate` i `gpresult`
 
 | Ordre o eina | Què fa |
 |---|---|
@@ -45,4 +32,4 @@ Per assignar-la per GPO es fan servir les **Preferències de directiva de grup**
 
 ### Per saber-ne més
 
-- Microsoft Learn: *gpupdate*, *gpresult*, *Group Policy Preferences: Printers*, *Point and Print restrictions*.
+- Microsoft Learn: *gpupdate*, *gpresult*, *Group Policy Results*.

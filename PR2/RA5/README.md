@@ -24,10 +24,11 @@ Versió 1.0 · 18/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA5_Guia.pdf`]
 | [h.2 · Afegir una impressora compartida de Windows al servidor Linux](11-h2-windows-compartida-linux.md) | Afegir al servidor CUPS de US1 la impressora PDF-Compartida del WS1 com a impressora de xarxa (SMB), de manera que els clients Linux la puguin fer servir. |
 | [i.1 · Documentar la configuració d'una impressora de CUPS](12-i1-doc-cups.md) | Fer la fitxa d'una impressora gestionada per CUPS a US1 amb totes les dades necessàries perquè un altre tècnic la pugui tornar a crear. |
 | [i.2 · Tres configuracions de Windows per a la impressora física de l'aula: AD, CUPS i directa](13-i2-tres-config-windows.md) | Documentar tres maneres de fer servir des de Windows la impressora de l'aula: a través de l'AD (Windows Server), a través de CUPS (Ubuntu) i directament des del client. |
+| [g.2 · Assignar una impressora de xarxa per GPO](14-g2-impressora-gpo.md) | Fer que la impressora `Aula-BN` del WS1 arribi sola als equips (o als usuaris) d'una UO mitjançant una GPO, i demostrar-ho en un client que no la tenia. |
 
 ## Com fer servir aquesta guia
 
-Comença per la [teoria](01-teoria-impressio.md) i el [context](00-infraestructura.md). Després segueix l'**ordre de treball** del context, que no és el de la rúbrica: primer el WS1 (e.1, e.2), després el client Windows (a.1), després CUPS (d.1, a.2) i al final la compartició creuada (h.1, h.2, g.1). Moltes proves serveixen per a més d'un apartat i la pàgina de cada apartat t'ho diu. Substitueix sempre `X` (número de grup), `grupX.xxx.yyy` i `10.20.0.Z` pels valors del teu grup.
+Comença per la [teoria](01-teoria-impressio.md) i el [context](00-infraestructura.md). Després segueix l'**ordre de treball** del context, que no és el de la rúbrica: primer el WS1 (e.1, e.2), després el client Windows (a.1), després CUPS (d.1, a.2), després la compartició creuada (h.1, h.2, g.1) i al final el desplegament per GPO (g.2). Moltes proves serveixen per a més d'un apartat i la pàgina de cada apartat t'ho diu. Substitueix sempre `X` (número de grup), `grupX.xxx.yyy` i `10.20.0.Z` pels valors del teu grup.
 
 ## Fonts
 

@@ -26,7 +26,7 @@ La idea de tota la RA és muntar **dos servidors d'impressió**, un de Windows i
 
 | Impressora lògica | Servidor | Va a… | Compartida amb… | Apartats |
 |---|---|---|---|---|
-| `Aula-BN` | WS1 | Impressora de l'aula (port TCP/IP, 9100) en blanc i negre | Domini, publicada a l'AD, només el grup de seguretat `G_Impressio` | a.1, e.1, i.2 |
+| `Aula-BN` | WS1 | Impressora de l'aula (port TCP/IP, 9100) en blanc i negre | Domini, publicada a l'AD, només el grup de seguretat `G_Impressio` | a.1, e.1, g.2, i.2 |
 | `Aula-Color` | WS1 | La mateixa impressora, en color | Domini, publicada a l'AD | e.1, i.2 |
 | `PDF-Compartida` | WS1 | Fitxer PDF al servidor (Microsoft Print to PDF) | Xarxa (SMB) | e.2, g.1, h.2 |
 | `PDF` | US1 | Fitxer PDF a US1 (CUPS-PDF) | Xarxa (IPP) | a.2, d.1, h.1, i.1 |
@@ -62,7 +62,7 @@ flowchart LR
 
 ## Relació amb les altres RA
 
-- **RA1 (directori):** la RA1 del PR2 també parla d'impressores. La **d.2** assigna una impressora per GPO i l'**e.1** integra les impressores compartides a l'AD. A la RA5 crees la impressora i la publiques; a la RA1 la despleges als usuaris. Les evidències es poden reaprofitar, però a cada RA les has d'explicar des del seu punt de vista.
+- **RA1 (directori):** al PR2, tot el que és impressió s'avalua a la RA5: publicar les impressores a l'AD (e.1) i repartir-les per GPO (g.2). A la RA1 hi queda la gestió del directori (delegació, cerques i comprovació de les GPO).
 - **RA6 (integració):** les impressores compartides entre Windows i Linux són recursos compartits en xarxa. Afegeix-les a l'inventari de serveis de la RA6 (d.1) i a les proves de funcionament (f.1).
 - **RA4 (accés remot):** la interfície web de CUPS és administració remota. Fes-la servir amb HTTPS i amb un usuari del grup `lpadmin`.
 
@@ -72,4 +72,5 @@ flowchart LR
 2. **WC1:** trobar les impressores a l'AD i imprimir-hi (a.1).
 3. **US1:** instal·lar CUPS i CUPS-PDF, obrir la web i crear `PDF` i `Aula-CUPS` (d.1, a.2).
 4. **Creuar:** `US1-PDF` al WS1 (h.1) i `WS1-PDF` a US1 (h.2); imprimir-hi des de Linux i gestionar-ne la cua (g.1).
-5. **Documentar:** els ports (b.1), les eines gràfiques (c.1), una impressora de CUPS (i.1) i les tres configuracions de Windows (i.2).
+5. **Desplegar:** `Aula-BN` per GPO als equips d'una UO (g.2).
+6. **Documentar:** els ports (b.1), les eines gràfiques (c.1), una impressora de CUPS (i.1) i les tres configuracions de Windows (i.2).

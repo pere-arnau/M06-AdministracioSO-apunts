@@ -1,24 +1,26 @@
-[M06](../../README.md) › **Projecte 2 (PR2)** › [RA1 · Servei de directori](README.md)
+[M06](../../README.md) › **Projecte 2 (PR2)** › [RA5 · Servidors d'impressió](README.md)
 
-[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · [Següent: i.1 →](03-i1-gpupdate-gpresult.md)
+[← Anterior: i.2](13-i2-tres-config-windows.md) · [Inici](README.md) · Següent →
 
-# d.2 · Assignar una impressora de xarxa per GPO
+# g.2 · Assignar una impressora de xarxa per GPO
 
 > **Què has de saber:** Fer que la impressora `Aula-BN` del WS1 arribi sola als equips (o als usuaris) d'una UO mitjançant una GPO, i demostrar-ho en un client que no la tenia.
 
-**Què demana la rúbrica:** *assignació d'impressora de xarxa a usuari o a sistema client de domini mitjançant GPO.*
+**Què demana la rúbrica:** *assignació d'impressora de xarxa a usuari o a sistema client de domini mitjançant GPO.* Aquesta fila era a la RA1 i el professorat l'ha passada a la RA5: tota la impressió del PR2 s'avalua aquí.
 
 ### Què és
 
+Una **GPO** (directiva de grup) és un paquet de configuracions que el controlador de domini aplica als equips o als usuaris d'una **UO**. Ja les vas fer servir al PR1 (RA1). Aquí en fas servir una per repartir impressores.
+
 En lloc que cada usuari busqui i afegeixi la impressora, l'administrador crea una **GPO** que la reparteix. Quan la GPO s'aplica, la impressora **apareix sola**. Si després es treu la GPO (amb l'acció *Suprimeix*), la impressora també desapareix de tots els equips.
 
-Es pot assignar a l'**equip** (tothom qui hi entri la tindrà) o a l'**usuari** (la tindrà a qualsevol equip on iniciï sessió). Per evitar el problema dels controladors (vegeu la [teoria](01-teoria-directori-pr2.md), apartat 2), aquí es fa a l'**equip**.
+Es pot assignar a l'**equip** (tothom qui hi entri la tindrà) o a l'**usuari** (la tindrà a qualsevol equip on iniciï sessió). Per evitar el problema dels controladors (vegeu la [teoria](01-teoria-impressio.md), apartat 6), aquí es fa a l'**equip**.
 
 ### Com es fa al PR2
 
 #### 1. Preparar
 
-- La impressora `Aula-BN` ha d'estar **compartida** al WS1 (RA5, [e.1](../RA5/07-e1-cua-publicada-ad.md)).
+- La impressora `Aula-BN` ha d'estar **compartida** al WS1 (apartat [e.1](07-e1-cua-publicada-ad.md)).
 - WC1 ha de ser en una **UO** pròpia, per exemple `Equips-Aula`. Si és al contenidor `Computers`, mou-lo: les GPO no s'enllacen a contenidors.
 
 #### 2. Crear la GPO
@@ -30,7 +32,7 @@ Es pot assignar a l'**equip** (tothom qui hi entri la tindrà) o a l'**usuari** 
    - **Camí compartit:** `\\ws1.grupX.xxx.yyy\Aula-BN`.
    - Marca **Defineix aquesta impressora com a predeterminada** si vols.
 
-Si prefereixes fer servir l'eina de la RA5: a *Administració d'impressió*, clic dret a `Aula-BN` → **Desplega amb la directiva de grup**, tria la GPO i marca *Equips als quals s'aplica aquest GPO*.
+També ho pots fer des de l'eina del servidor d'impressió: a *Administració d'impressió*, clic dret a `Aula-BN` → **Desplega amb la directiva de grup**, tria la GPO i marca *Equips als quals s'aplica aquest GPO*.
 
 #### 3. Aplicar-la al client
 
@@ -51,7 +53,7 @@ gpresult /scope computer /r                              # GPO-Impressora-Aula a
 ```
 
 - Una captura **abans** (WC1 sense la impressora) i una **després** (amb la impressora), amb un usuari que no l'ha afegit mai.
-- La GPO a `gpresult` (és el lligam amb l'[i.1](03-i1-gpupdate-gpresult.md)).
+- La GPO a `gpresult /r` (a *Objectes de directiva de grup aplicats*).
 - Una impressió de prova que arriba a la cua del WS1.
 
 ### Errors habituals
@@ -62,4 +64,4 @@ gpresult /scope computer /r                              # GPO-Impressora-Aula a
 - No reiniciar: la configuració de l'equip s'aplica en arrencar.
 
 ---
-[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · [Següent: i.1 →](03-i1-gpupdate-gpresult.md)
+[← Anterior: i.2](13-i2-tres-config-windows.md) · [Inici](README.md) · Següent →
