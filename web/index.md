@@ -10,7 +10,7 @@ hide:
 
 **CFGS Administració de Sistemes Informàtics en Xarxa (ASIX)** · Curs 2026-27
 
-Guies de consulta, resums i demos de classe del mòdul, organitzats per projectes i resultats d'aprenentatge (RA).
+Guies de consulta i resums del mòdul, organitzats per projectes i resultats d'aprenentatge (RA).
 
 [:lucide-rocket: Comença pel PR1](PR1/index.md){ .md-button .md-button--primary }
 [:lucide-compass: Com fer servir la web](com-fer-servir.md){ .md-button }
@@ -31,7 +31,7 @@ Guies de consulta, resums i demos de classe del mòdul, organitzats per projecte
 
     Domini d'Active Directory a WS1, clients Windows i Linux al domini i DNS integrat amb US1.
 
-    [Guia](PR1/RA1/index.md) · [Resum](PR1/RA1/resum.md) · [Demos](PR1/RA1/demos/index.md)
+    [Guia](PR1/RA1/index.md) · [Resum](PR1/RA1/resum.md)
 
 -   :lucide-server:{ .lg .middle } **RA2 · Processos i serveis de xarxa**
 
@@ -39,7 +39,7 @@ Guies de consulta, resums i demos de classe del mòdul, organitzats per projecte
 
     Serveis que s'engeguen sols i funcionen després d'un reinici: Vagrant (US1–US4), Proxmox, AWS i Isard.
 
-    [Guia](PR1/RA2/index.md) · [Resum](PR1/RA2/resum.md) · [Demos](PR1/RA2/demos/index.md)
+    [Guia](PR1/RA2/index.md) · [Resum](PR1/RA2/resum.md)
 
 -   :lucide-workflow:{ .lg .middle } **RA3 · Automatització de tasques**
 
@@ -47,7 +47,7 @@ Guies de consulta, resums i demos de classe del mòdul, organitzats per projecte
 
     Tasques programades, còpies de seguretat, Vagrantfile general i desplegament amb Ansible.
 
-    [Guia](PR1/RA3/index.md) · [Resum](PR1/RA3/resum.md) · [Demos](PR1/RA3/demos/index.md)
+    [Guia](PR1/RA3/index.md) · [Resum](PR1/RA3/resum.md)
 
 -   :lucide-key-round:{ .lg .middle } **RA4 · Administració remota**
 
@@ -55,7 +55,7 @@ Guies de consulta, resums i demos de classe del mòdul, organitzats per projecte
 
     SSH amb claus, túnels, Escriptori remot, PowerShell Remoting, RSAT i usuaris de Proxmox.
 
-    [Guia](PR1/RA4/index.md) · [Resum](PR1/RA4/resum.md) · [Demos](PR1/RA4/demos/index.md)
+    [Guia](PR1/RA4/index.md) · [Resum](PR1/RA4/resum.md)
 
 -   :lucide-share-2:{ .lg .middle } **RA6 · Integració de sistemes**
 
@@ -63,7 +63,7 @@ Guies de consulta, resums i demos de classe del mòdul, organitzats per projecte
 
     Recurs NFS al TrueNAS, compartició SMB entre Windows i Linux i carpetes de VirtualBox.
 
-    [Guia](PR1/RA6/index.md) · [Resum](PR1/RA6/resum.md) · [Demos](PR1/RA6/demos/index.md)
+    [Guia](PR1/RA6/index.md) · [Resum](PR1/RA6/resum.md)
 
 -   :lucide-hourglass:{ .lg .middle } **Properament · PR2**
 
@@ -85,9 +85,9 @@ Guies de consulta, resums i demos de classe del mòdul, organitzats per projecte
 
     Una pàgina per a cada apartat de la rúbrica, amb diagrames i ordres de comprovació.
 
--   :lucide-presentation:{ .lg .middle } **3. Repassa les demos**
+-   :lucide-file-down:{ .lg .middle } **3. Descarrega el PDF**
 
-    El pas a pas del que s'ha fet a classe, amb el que has de veure a cada pas.
+    Cada RA té la guia i el resum en PDF per imprimir o llegir sense connexió.
 
 -   :lucide-book-a:{ .lg .middle } **Dubtes amb una sigla?**
 

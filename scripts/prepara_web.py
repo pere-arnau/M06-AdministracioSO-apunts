@@ -7,7 +7,7 @@
 - Les pàgines estàtiques del web (portada, com fer servir, estils…) són a web/.
 - La wiki de cada RA és la de PR1/RAn/ (la mateixa que es llegeix a GitHub): es copia
   a docs/PR1/RAn/ i se li dona format web (caixes, etiquetes, targetes).
-- Les demos de classe són a web/demos/PR1/RAn/ (ja amb format web).
+- Les demos de classe són material del professorat: NO es publiquen.
 - També genera el glossari i la navegació de zensical.toml.
 docs/ és generada: no l'editis a mà (és al .gitignore).
 """
@@ -36,12 +36,6 @@ def neteja(md):
     md = re.sub(r"\]\((\.\./RA\d/)?RESUM\.md", r"](\1resum.md", md)
     md = md.replace("[`RESUM.md`](resum.md)", "[resum en una pàgina](resum.md)")
     return re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
-
-AVIS_DEMO = """!!! warning "Material de suport per a les classes"
-    Aquestes demos són el guió pas a pas que segueix el professorat a l'aula. Les ordres s'han contrastat
-    amb la documentació oficial, però **no totes s'han provat encara al laboratori**. Fes servir sempre
-    els valors del teu grup i fes una instantània de les màquines abans de les accions de risc.
-"""
 
 # ---------------------------------------------------------------- presentació amable
 # Cites amb títol en negreta («> **Títol:** text») -> caixes de color (admonitions).
@@ -73,7 +67,7 @@ def a_caixes(md):
         out += ["    " + c if c.strip() else "" for c in cos]
     return "\n".join(out)
 
-# Etiquetes a l'inici de paràgraf de les demos i de la guia -> «pastilles» de color.
+# Etiquetes a l'inici de paràgraf de la guia -> «pastilles» de color.
 ETIQ = [(r"\*\*On:\*\*", "maquina", "Màquina"),
         (r"\*\*(Què has de veure[^*]*?):\*\*", "veure", None),
         (r"\*\*(Si no surt[^*]*?):\*\*", "falla", None),
@@ -112,9 +106,7 @@ def targetes_ra(md, ra, pdf):
          "-   :lucide-map:{ .lg .middle } **Comença pel context**", "", "    ---", "",
          "    Quines màquines intervenen i com es connecten.", "",
          "    [:lucide-arrow-right: Context](00-infraestructura.md)", "",
-         "-   :lucide-presentation:{ .lg .middle } **Demos de classe**", "", "    ---", "",
-         "    El guió pas a pas de les demostracions de l'aula.", "",
-         "    [:lucide-arrow-right: Veure les demos](demos/index.md)", ""]
+]
     if pdf:
         g += ["-   :lucide-file-down:{ .lg .middle } **En PDF**", "", "    ---", "",
               "    Per imprimir o llegir sense connexió.", "",
@@ -132,7 +124,7 @@ def q(t):
 
 if os.path.isdir(DOCS):
     shutil.rmtree(DOCS)
-shutil.copytree(os.path.join(ARREL, "web"), DOCS, ignore=shutil.ignore_patterns("demos"))
+shutil.copytree(os.path.join(ARREL, "web"), DOCS)
 subprocess.run([sys.executable, os.path.join(ARREL, "scripts", "glossari.py")], check=True)
 
 nav = ['nav = [', '  { "Inici" = "index.md" },', '  { "Com fer servir aquesta web" = "com-fer-servir.md" },',
@@ -151,14 +143,10 @@ for ra in RAS:
         open(os.path.join(dst, nom), "w", encoding="utf-8").write(md)
     if os.path.isdir(os.path.join(src, "pdf")):
         shutil.copytree(os.path.join(src, "pdf"), os.path.join(dst, "pdf"))
-    demos = os.path.join(ARREL, "web", "demos", "PR1", "RA%s" % ra)
-    shutil.copytree(demos, os.path.join(dst, "demos"))
 
     nav += ['    { %s = [' % q(NOMS[ra]), '      "PR1/RA%s/index.md",' % ra, '      { "Resum" = "PR1/RA%s/resum.md" },' % ra]
     nav += ['      "PR1/RA%s/%s",' % (ra, f) for f in sorted(os.listdir(dst), key=lambda x: (x[:2], "teoria" not in x, x)) if re.match(r"\d\d-.*\.md$", f)]
-    nav += ['      { "Demos" = [', '        "PR1/RA%s/demos/index.md",' % ra]
-    nav += ['        "PR1/RA%s/demos/%s",' % (ra, f) for f in sorted(os.listdir(os.path.join(dst, "demos"))) if re.match(r"\d\d-.*\.md$", f)]
-    nav += ['      ] },', '    ] },']
+    nav += ['    ] },']
 nav += ['  ] },', ']']
 CONF = os.path.join(ARREL, "zensical.toml")
 s = open(CONF, encoding="utf-8").read()
