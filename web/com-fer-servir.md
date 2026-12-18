@@ -12,10 +12,6 @@
 
     Una pàgina per a cada apartat de la rúbrica: què has de saber, conceptes, diagrames i ordres per comprovar-ho. També en PDF.
 
--   :lucide-presentation:{ .lg .middle } **Demos**
-
-    El guió pas a pas de les demostracions de classe.
-
 </div>
 
 ## Com llegir una pàgina

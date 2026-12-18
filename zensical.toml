@@ -1,7 +1,7 @@
 # Configuració del lloc · Zensical (https://zensical.org)
 [project]
 site_name = "M06 · Administració de sistemes operatius"
-site_description = "Web docent del mòdul M06 del CFGS ASIX: guies de consulta, resums i demos del Projecte 1 (PR1)."
+site_description = "Web docent del mòdul M06 del CFGS ASIX: guies de consulta i resums del Projecte 1 (PR1)."
 site_author = "Professorat del M06 · CFGS ASIX"
 # Adreça pública: https://<usuari>.github.io/<nom-del-repositori>/ (canvia-la si tries un altre nom).
 site_url = "https://pere-arnau.github.io/M06-AdministracioSO-apunts/"
@@ -39,16 +39,6 @@ nav = [
       "PR1/RA1/12-h2-client-linux.md",
       "PR1/RA1/13-i1-eines-comandes.md",
       "PR1/RA1/14-j1-documentacio.md",
-      { "Demos" = [
-        "PR1/RA1/demos/index.md",
-        "PR1/RA1/demos/01-promocio-dc.md",
-        "PR1/RA1/demos/02-dns-integrat.md",
-        "PR1/RA1/demos/03-estructura-domini.md",
-        "PR1/RA1/demos/04-programari-gpo.md",
-        "PR1/RA1/demos/05-clients-domini.md",
-        "PR1/RA1/demos/06-administracio-dc.md",
-        "PR1/RA1/demos/07-ad-vist-atacant.md",
-      ] },
     ] },
     { "RA2 · Processos i serveis de xarxa" = [
       "PR1/RA2/index.md",
@@ -72,20 +62,6 @@ nav = [
       "PR1/RA2/16-i1-documentar-vagrant.md",
       "PR1/RA2/17-i2-dependencies.md",
       "PR1/RA2/18-extra-instal-lacions.md",
-      { "Demos" = [
-        "PR1/RA2/demos/index.md",
-        "PR1/RA2/demos/01-processos-linux.md",
-        "PR1/RA2/demos/02-serveis-windows.md",
-        "PR1/RA2/demos/03-vagrant-de-zero.md",
-        "PR1/RA2/demos/04-vagrantfile-pr1.md",
-        "PR1/RA2/demos/05-us1-dhcp-passarella.md",
-        "PR1/RA2/demos/06-dns-web-proxy.md",
-        "PR1/RA2/demos/07-us4-arrencada-xarxa.md",
-        "PR1/RA2/demos/08-comprovar-documentar.md",
-        "PR1/RA2/demos/09-proxmox-arrencada-apagada.md",
-        "PR1/RA2/demos/10-aws-ec2.md",
-        "PR1/RA2/demos/11-isard-instal-lacio-xarxa.md",
-      ] },
     ] },
     { "RA3 · Automatització de tasques" = [
       "PR1/RA3/index.md",
@@ -104,18 +80,6 @@ nav = [
       "PR1/RA3/11-I3-us2.md",
       "PR1/RA3/12-I4-us3.md",
       "PR1/RA3/13-I5-us4.md",
-      { "Demos" = [
-        "PR1/RA3/demos/index.md",
-        "PR1/RA3/demos/01-planificar-linux.md",
-        "PR1/RA3/demos/02-programador-windows.md",
-        "PR1/RA3/demos/03-apagada-proxmox.md",
-        "PR1/RA3/demos/04-copies-proxmox.md",
-        "PR1/RA3/demos/05-copies-programari.md",
-        "PR1/RA3/demos/06-vagrantfile-br0.md",
-        "PR1/RA3/demos/07-ansible-controlador.md",
-        "PR1/RA3/demos/08-desplegar-us1-us2.md",
-        "PR1/RA3/demos/09-desplegar-us3-us4.md",
-      ] },
     ] },
     { "RA4 · Administració remota" = [
       "PR1/RA4/index.md",
@@ -137,17 +101,6 @@ nav = [
       "PR1/RA4/14-g1-proves-heterogenies.md",
       "PR1/RA4/15-h1-xifratge.md",
       "PR1/RA4/16-i1-documentacio.md",
-      { "Demos" = [
-        "PR1/RA4/demos/index.md",
-        "PR1/RA4/demos/01-ssh-linux.md",
-        "PR1/RA4/demos/02-claus-ansible.md",
-        "PR1/RA4/demos/03-tunels-ssh.md",
-        "PR1/RA4/demos/04-serveis-remots-windows.md",
-        "PR1/RA4/demos/05-rsat-wc1.md",
-        "PR1/RA4/demos/06-sessions-simultanies.md",
-        "PR1/RA4/demos/07-proxmox-usuaris.md",
-        "PR1/RA4/demos/08-heterogeni-xifratge.md",
-      ] },
     ] },
     { "RA6 · Integració de sistemes" = [
       "PR1/RA6/index.md",
@@ -163,15 +116,6 @@ nav = [
       "PR1/RA6/08-g1-virtualbox.md",
       "PR1/RA6/09-g2-nfs-copies.md",
       "PR1/RA6/10-h1-documentacio.md",
-      { "Demos" = [
-        "PR1/RA6/demos/index.md",
-        "PR1/RA6/demos/01-escenari-connectivitat.md",
-        "PR1/RA6/demos/02-truenas-nfs.md",
-        "PR1/RA6/demos/03-clients-nfs-copies.md",
-        "PR1/RA6/demos/04-smb-windows-linux.md",
-        "PR1/RA6/demos/05-virtualbox-compartir.md",
-        "PR1/RA6/demos/06-inventari-proves-documentacio.md",
-      ] },
     ] },
   ] },
 ]

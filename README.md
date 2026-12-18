@@ -46,7 +46,7 @@ python3 scripts/prepara_web.py   # genera docs/ a partir de PR1/ i web/
 zensical serve                   # http://localhost:8000
 ```
 
-- `web/`: portada, pàgines pròpies del web, estils i demos de classe.
+- `web/`: portada, pàgines pròpies del web i estils. Les demos de classe són material del professorat i no es publiquen.
 - `scripts/prepara_web.py`: copia la wiki a `docs/` i li dona format web (caixes de color, etiquetes, targetes, navegació).
 - `scripts/glossari.py`: llista de sigles del glossari.
 - Seguretat: accions fixades per SHA, permisos mínims, dependències amb hashos auditades amb pip-audit, Dependabot i cap recurs extern (sense rastrejadors ni fonts de tercers).
