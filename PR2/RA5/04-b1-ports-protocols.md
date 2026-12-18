@@ -35,13 +35,13 @@ La taula general és a la [teoria](01-teoria-impressio.md), apartat 5.
 # A US1
 sudo ss -tlnp | grep 631                # cupsd escoltant a 0.0.0.0:631
 nc -zv ws1.grupX.xxx.yyy 445            # des de US1, el WS1 respon al 445
-nc -zv 10.20.0.Z 9100                   # la impressora de l'aula respon al 9100
+nc -zv 10.20.0.100 9100                   # la impressora de l'aula respon al 9100
 ```
 
 ```powershell
 # A WS1 o WC1
 Test-NetConnection us1.grupX.xxx.yyy -Port 631
-Test-NetConnection 10.20.0.Z -Port 9100
+Test-NetConnection 10.20.0.100 -Port 9100
 Get-NetFirewallRule -DisplayGroup "*impressores*" | Format-Table DisplayName, Enabled, Direction
 ```
 

@@ -39,8 +39,8 @@ Cal que **WC1** tingui el client d'impressió per Internet. A Windows 11 ja hi �
 #### 3. Directa des del client
 
 ```powershell
-Add-PrinterPort -Name "IP_10.20.0.Z" -PrinterHostAddress "10.20.0.Z"
-Add-Printer -Name "Aula-Directa" -DriverName "Microsoft PS Class Driver" -PortName "IP_10.20.0.Z"
+Add-PrinterPort -Name "IP_10.20.0.100" -PrinterHostAddress "10.20.0.100"
+Add-Printer -Name "Aula-Directa" -DriverName "Microsoft PS Class Driver" -PortName "IP_10.20.0.100"
 ```
 
 Per a cada configuració, documenta: la pestanya **Ports** (on va el treball), el **controlador**, **qui gestiona la cua**, una **impressió de prova** (on es veu el treball: al WS1, a US1 o enlloc) i **un avantatge i un inconvenient**.

@@ -38,7 +38,7 @@ flowchart LR
 
 ## Ordre de treball recomanat
 
-1. **Camí de xarxa:** regles al pfSense i a l'IPFire per al port 22 i SSH amb contrasenya (a.2).
+1. **Camí de xarxa:** regles al pfSense i a l'IPFire per al port 22 (necessàries, però s'avaluen a MP11) i SSH amb contrasenya (a.2).
 2. **Claus:** la clau des del Windows de l'aula (a.3).
 3. **Comptes:** administradors nominals a UDG, al pfSense i a l'IPFire, i l'usuari `remot` per a xrdp (f.2).
 4. **Escriptori compartit:** activar-lo per VNC (c.1) i provar-lo des de Windows (g.1).

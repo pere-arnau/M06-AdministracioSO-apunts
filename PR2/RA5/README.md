@@ -28,7 +28,7 @@ Versió 1.0 · 18/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA5_Guia.pdf`]
 
 ## Com fer servir aquesta guia
 
-Comença per la [teoria](01-teoria-impressio.md) i el [context](00-infraestructura.md). Després segueix l'**ordre de treball** del context, que no és el de la rúbrica: primer el WS1 (e.1, e.2), després el client Windows (a.1), després CUPS (d.1, a.2), després la compartició creuada (h.1, h.2, g.1) i al final el desplegament per GPO (g.2). Moltes proves serveixen per a més d'un apartat i la pàgina de cada apartat t'ho diu. Substitueix sempre `X` (número de grup), `grupX.xxx.yyy` i `10.20.0.Z` pels valors del teu grup.
+Comença per la [teoria](01-teoria-impressio.md) i el [context](00-infraestructura.md). Després segueix l'**ordre de treball** del context, que no és el de la rúbrica: primer el WS1 (e.1, e.2), després el client Windows (a.1), després CUPS (d.1, a.2), després la compartició creuada (h.1, h.2, g.1) i al final el desplegament per GPO (g.2). Moltes proves serveixen per a més d'un apartat i la pàgina de cada apartat t'ho diu. Substitueix sempre `X` (número de grup), `grupX.xxx.yyy` i `10.20.0.100` pels valors del teu grup.
 
 ## Fonts
 

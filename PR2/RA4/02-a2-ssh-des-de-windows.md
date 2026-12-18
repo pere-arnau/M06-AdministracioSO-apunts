@@ -62,7 +62,7 @@ La primera vegada et demana confirmar la **clau de l'equip** (`yes`). També ho 
 
 - Captura del Windows de l'aula amb l'ordre `ssh`, el missatge de benvinguda d'Ubuntu i `hostname; ip -br a` que demostren que ets a UDG (10.50.X.10).
 - A UDG, `who` o `ss -tnp | grep :22`: la connexió arriba **des de l'IPFire** (10.50.X.1), perquè l'IPFire ha fet NAT.
-- Captura de la regla del pfSense i de la de l'IPFire.
+- Les regles dels tallafocs les has de fer perquè el camí funcioni, però **no són evidència d'aquesta RA**: el seu disseny s'avalua a MP11. Aquí la prova és que la connexió des de fora arriba a UDG.
 
 ### Errors habituals
 

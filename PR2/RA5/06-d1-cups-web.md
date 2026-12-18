@@ -46,7 +46,7 @@ sudo ufw allow from 10.20.0.0/16 to any port 631 proto tcp   # si fas servir ufw
 Des d'UD1 o des del portàtil, obre `https://us1.grupX.xxx.yyy:631`. El certificat és **autosignat**: accepta l'avís.
 
 1. *Administration → Add Printer*. Entra amb el teu usuari de US1.
-2. Tria *Internet Printing Protocol (ipp)* o *AppSocket/HP JetDirect*. Escriu l'URI: `ipp://10.20.0.Z/ipp/print` o `socket://10.20.0.Z:9100`.
+2. Tria *Internet Printing Protocol (ipp)* o *AppSocket/HP JetDirect*. Escriu l'URI: `ipp://10.20.0.100/ipp/print` o `socket://10.20.0.100:9100`.
 3. **Nom:** `Aula-CUPS`. **Ubicació:** `Aula 2.01`. Marca **Share This Printer**.
 4. **Model:** *IPP Everywhere* si la impressora l'accepta. Si no, el model del fabricant o *Generic PostScript*.
 5. A *Set Default Options*, tria la mida A4 i el blanc i negre.
