@@ -1,6 +1,6 @@
 [M06](../../README.md) › **Projecte 2 (PR2)** › [RA1 · Servei de directori](README.md)
 
-[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · Següent →
+[← Anterior: f.1](03-f1-filtres-ldap.md) · [Inici](README.md) · [Següent: j.1 →](05-j1-documentacio.md)
 
 # i.1 · Forçar i comprovar l'aplicació de les GPO
 
@@ -16,7 +16,7 @@ La rúbrica demana dues coses: les **ordres** (part a) i la **consola** (part b)
 
 ### Com es fa al PR2
 
-Fes servir una GPO del teu domini del PR2 que tingui part d'**equip** i part d'**usuari**. Per exemple, una GPO enllaçada a la UO dels usuaris del grup que posi un fons d'escriptori i que desactivi el Tauler de control, i una altra a la UO dels equips que canviï l'hora de bloqueig de pantalla. Així a `gpresult` veuràs l'efecte de totes dues parts.
+Fes servir les GPO del teu domini del PR2: la `GPO-Usuaris` enllaçada a la UO `Usuaris` (la que has delegat a la [d.3](02-d3-delegacio-uo.md)), que posa un fons d'escriptori i desactiva el Tauler de control, i una GPO a la UO `Equips-Aula` que canvia el temps de bloqueig de pantalla. Així a `gpresult` veuràs l'efecte de la part d'**usuari** i de la d'**equip**. Si el grup ja té la GPO de la impressora ([RA5 g.2](../RA5/14-g2-impressora-gpo.md)), també hi sortirà: comenta-la, però la i.1 no la puntua.
 
 #### a) Ordres al client (WC1) i al DC (WS1)
 
@@ -57,4 +57,4 @@ També pots fer servir `rsop.msc` al mateix client.
 - Una GPO que no s'aplica i no mirar el bloc de *filtrades*, que en diu el motiu.
 
 ---
-[← Anterior: Context](00-infraestructura.md) · [Inici](README.md) · Següent →
+[← Anterior: f.1](03-f1-filtres-ldap.md) · [Inici](README.md) · [Següent: j.1 →](05-j1-documentacio.md)
