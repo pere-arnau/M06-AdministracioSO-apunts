@@ -46,7 +46,7 @@ Després de reiniciar, inicia sessió amb un usuari **normal** del domini.
 ### Com es comprova
 
 ```powershell
-Get-Printer | Format-Table Name, Type, ComputerName     # hi ha d'aparèixer \ws1...\Aula-BN
+Get-Printer | Format-Table Name, Type, ComputerName     # hi ha d'aparèixer \\ws1...\Aula-BN
 gpresult /scope computer /r                              # GPO-Impressora-Aula a «Objectes de directiva aplicats»
 ```
 
