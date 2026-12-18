@@ -4,7 +4,7 @@
 
 Guia de consulta del CFGS ASIX (curs 2026-27). La RA5 tracta la **impressió en xarxa**: muntar un servidor d'impressió a Windows Server (WS1) i un altre a Linux amb CUPS (US1), crear-hi impressores lògiques, publicar-les a l'Active Directory, compartir-les entre Windows i Linux, saber per quins ports i protocols viatgen els treballs i gestionar les cues. És una RA **nova al PR2**: al PR1 no es va treballar. **No substitueix la rúbrica oficial ni les indicacions del professorat.**
 
-Versió 1.0 · 18/12/2026 · Resum: [`RESUM.md`](RESUM.md)
+Versió 1.0 · 18/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA5_Guia.pdf`](pdf/PR2_M06_RA5_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
 
 ## Índex
 
