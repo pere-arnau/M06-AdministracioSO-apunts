@@ -22,12 +22,16 @@ Guies de consulta organitzades **per projecte**. Cada resultat d'aprenentatge (R
 
 ## Projecte 2 (PR2)
 
+**Properament.** Els apunts del PR2 s'estan preparant i es publicaran aquí.
+
+<!-- PR2 amagat de moment. Per tornar-lo a mostrar, treu aquest comentari i el de tancament.
 | RA | Wiki | Resum | PDF |
 |---|---|---|---|
 | [![RA1](https://img.shields.io/badge/RA1-Servei%20de%20directori-1F3A5F?style=for-the-badge)](PR2/RA1/README.md)<br><sub>Comprovació de les GPO, delegació i cerques (en preparació)</sub> | [![Wiki](https://img.shields.io/badge/Wiki-RA1-1F6FB2?style=for-the-badge)](PR2/RA1/README.md) | — | — |
 | [![RA5](https://img.shields.io/badge/RA5-Servidors%20d'impressi%C3%B3-1F3A5F?style=for-the-badge)](PR2/RA5/README.md)<br><sub>CUPS, impressores a l'AD i compartició Windows ↔ Linux</sub> | [![Wiki](https://img.shields.io/badge/Wiki-RA5-1F6FB2?style=for-the-badge)](PR2/RA5/README.md) | [![Resum web](https://img.shields.io/badge/Resum-web-2E7D32?style=for-the-badge)](PR2/RA5/RESUM.md) | [![Guia PDF](https://img.shields.io/badge/Guia-PDF-B22222?style=for-the-badge)](PR2/RA5/pdf/PR2_M06_RA5_Guia.pdf) [![Resum PDF](https://img.shields.io/badge/Resum-PDF-B22222?style=for-the-badge)](PR2/RA5/pdf/PR2_M06_RA5_Resum.pdf) |
 
 La resta de RA del PR2 s'aniran afegint aquí.
+-->
 
 Els apunts del segon projecte aniran a la carpeta `PR2/`. Cada guia indica a dalt de tot a quin projecte pertany (per exemple, *M06 › Projecte 1 (PR1) › RA1*).
 

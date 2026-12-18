@@ -16,15 +16,6 @@ import os, re, shutil, subprocess, sys
 ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ARREL, "docs")
 RAS = ["1", "2", "3", "4", "6"]
-# RA amagades de la web de moment (els fitxers continuen al repositori). Per tornar-les a mostrar, treu-les d'aquí.
-OCULTES = {"2"}
-RAS = [r for r in RAS if r not in OCULTES]
-
-def sense_ocultes(md):
-    """Els enllaços cap a una RA amagada es queden només amb el text, perquè no apuntin enlloc."""
-    for r in OCULTES:
-        md = re.sub(r"\[([^\]]*)\]\((?:\.\./)*(?:PR1/)?RA%s/[^)]*\)" % r, r"\1", md)
-    return md
 NOMS = {"1": "RA1 · Servei de directori", "2": "RA2 · Processos i serveis de xarxa",
         "3": "RA3 · Automatització de tasques", "4": "RA4 · Administració remota",
         "6": "RA6 · Integració de sistemes"}
@@ -110,7 +101,7 @@ def etiquetes(md):
     return "\n".join(out)
 
 def amable(md):
-    return sense_ocultes(etiquetes(a_caixes(md)))
+    return etiquetes(a_caixes(md))
 
 def targetes_ra(md, ra, pdf):
     """Afegeix una graella de targetes a la portada de cada RA, just després de la línia de versió."""
@@ -143,14 +134,6 @@ if os.path.isdir(DOCS):
     shutil.rmtree(DOCS)
 shutil.copytree(os.path.join(ARREL, "web"), DOCS, ignore=shutil.ignore_patterns("demos"))
 subprocess.run([sys.executable, os.path.join(ARREL, "scripts", "glossari.py")], check=True)
-# Treu de les portades les targetes i les files de les RA amagades
-for portada in ("index.md", os.path.join("PR1", "index.md")):
-    f = os.path.join(DOCS, portada)
-    md = open(f, encoding="utf-8").read()
-    for r in OCULTES:
-        md = re.sub(r"-   :[^\n]*\*\*RA%s · .*?(?=\n-   :|\n</div>)" % r, "", md, flags=re.S)
-        md = re.sub(r"\n\| RA%s · [^\n]*" % r, "", md)
-    open(f, "w", encoding="utf-8").write(sense_ocultes(md))
 
 nav = ['nav = [', '  { "Inici" = "index.md" },', '  { "Com fer servir aquesta web" = "com-fer-servir.md" },',
        '  { "Glossari" = "glossari.md" },', '  { "PR1 · Projecte 1" = [', '    "PR1/index.md",']
