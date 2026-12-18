@@ -20,7 +20,7 @@ La idea de tota la RA és muntar **dos servidors d'impressió**, un de Windows i
 | **UD1** | Ubuntu Desktop | Client Linux: imprimeix a CUPS i a les impressores del WS1 i gestiona la cua amb eines gràfiques |
 | **Impressora de l'aula** | Impressora de xarxa (al carro d'un grup) | Impressora física compartida per tots els grups. L'adreça te la dona el professorat |
 
-> **Atenció:** substitueix sempre `X` (número de grup), `grupX.xxx.yyy` (domini) i `10.20.0.Z` (impressora de l'aula) pels valors reals del teu grup. Les adreces dels exemples són fictícies.
+> **Atenció:** substitueix sempre `X` (número de grup), i `grupX.xxx.yyy` (domini) pels valors reals del teu grup. La impressora de l'aula és real i comuna per a tothom: `10.20.0.100` (màscara /16), com diu el mapa del PR2.1.
 
 ## Les impressores lògiques que has de tenir
 
@@ -48,7 +48,7 @@ flowchart LR
     UD1[UD1 · Ubuntu Desktop]
     US1[US1 · CUPS<br/>PDF · Aula-CUPS · WS1-PDF]
   end
-  IMP[(Impressora de l'aula<br/>10.20.0.Z)]
+  IMP[(Impressora de l'aula<br/>10.20.0.100)]
   AD[(Active Directory)]
   WC1 -- SMB/RPC --> WS1
   UD1 -- IPP 631 --> US1

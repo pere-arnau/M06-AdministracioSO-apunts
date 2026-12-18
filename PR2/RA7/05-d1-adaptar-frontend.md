@@ -16,7 +16,14 @@ Separar-ho té dos avantatges: el guió original continua funcionant igual des d
 
 ### Com es fa al PR2
 
-Exemple *[FICTÍCIA]* amb el guió de la [c.1](04-c1-interpretar-guio.md) (`Get-WindowsAutopilotInfo`), que es fa servir així a la consola:
+Fes servir un guió **diferent** del de la [c.1](04-c1-interpretar-guio.md). Exemple *[FICTÍCIA]*: **Get-WindowsAutopilotInfo**, del PowerShell Gallery (de l'equip de Windows Autopilot de Microsoft). Llegeix el número de sèrie i l'identificador de maquinari de l'equip i els escriu en un CSV. Descarrega'l sense executar-lo, i llegeix-lo com a la c.1:
+
+```powershell
+Find-Script -Name Get-WindowsAutopilotInfo | Select-Object Name, Version, Author
+Save-Script -Name Get-WindowsAutopilotInfo -Path C:\Revisio
+```
+
+A la consola es fa servir així (com a administrador):
 
 ```powershell
 C:\Revisio\Get-WindowsAutopilotInfo.ps1 -OutputFile C:\Revisio\equip.csv
@@ -68,7 +75,7 @@ $form.Controls.AddRange(@($etFitxer, $txtFitxer, $boto, $sortida))
 
 ### Com es comprova
 
-- L'**enllaç** al guió original i la prova que funciona a la consola.
+- L'**enllaç** al guió original (diferent del de la c.1) i la prova que funciona a la consola.
 - El codi del frontend, explicat (com a la [a.1](02-a1-explicar-ordres.md)).
 - Captures de la finestra abans i després d'executar, i el fitxer de sortida.
 - Que el guió original **no s'ha modificat**.

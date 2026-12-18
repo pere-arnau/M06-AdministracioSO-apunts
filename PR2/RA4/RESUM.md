@@ -14,7 +14,7 @@ L'Ubuntu Desktop de la zona **Green** de l'IPFire (`UDG`) s'ha d'administrar des
 
 | Apartat | Què has de fer | Comprovació principal |
 |---|---|---|
-| a.2 | SSH amb contrasenya des del Windows de l'aula a UDG, a través del pfSense i l'IPFire | `ssh usuari@10.30.X.254` · `hostname` a UDG · regles dels dos tallafocs |
+| a.2 | SSH amb contrasenya des del Windows de l'aula a UDG, a través del pfSense i l'IPFire | `ssh usuari@10.30.X.254` · `hostname` a UDG · la connexió arriba des de l'IPFire (`ss -tnp`) |
 | a.3 | SSH amb clau: PuTTYgen (`.ppk`) o `ssh-keygen`, amb frase de pas | La connexió demana la frase de pas de la clau, no la contrasenya |
 | c.1 | Activar la compartició d'escriptori integrada (VNC 5900) | Configuració · `grdctl status` · `ss -tlnp` |
 | d.1 | Instal·lar xrdp (RDP 3389) | `systemctl status xrdp` · `ss -tlnp` |

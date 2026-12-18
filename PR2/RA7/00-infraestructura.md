@@ -19,7 +19,7 @@ L'enunciat del PR2.3 demana «programes amb PowerShell i Windows Forms per autom
 | e.5 | Guió propi (exemple: frontend d'nmap) | Windows 11 a la xarxa del grup | nmap, administrador |
 | f.1 | MAC de la porta d'enllaç (sense finestra) | Windows Server o Windows 11 | — |
 | g.1 | Un guió a Windows i a Linux | Windows 11 i Ubuntu del PR2 | PowerShell 7 |
-| c.1, d.1 | Guió de Microsoft llegit i amb finestra | Qualsevol Windows | Internet |
+| c.1, d.1 | Dos guions de Microsoft diferents: un de configuració llegit (c.1) i un de consola amb finestra (d.1) | Qualsevol Windows | Internet |
 
 > Substitueix `X` (número de grup), el domini i les adreces pels valors reals del teu grup.
 

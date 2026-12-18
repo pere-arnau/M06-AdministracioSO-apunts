@@ -30,11 +30,11 @@ O amb l'eina gràfica: *Administrador del servidor → Afegeix rols → Serveis 
 #### 2. Crear el port i les dues impressores lògiques
 
 ```powershell
-Add-PrinterPort -Name "IP_10.20.0.Z" -PrinterHostAddress "10.20.0.Z"      # port TCP/IP estàndard (9100)
+Add-PrinterPort -Name "IP_10.20.0.100" -PrinterHostAddress "10.20.0.100"      # port TCP/IP estàndard (9100)
 Get-PrinterDriver                                                         # controladors disponibles
 Add-PrinterDriver -Name "Microsoft PS Class Driver"                       # o el del fabricant
-Add-Printer -Name "Aula-BN"    -DriverName "Microsoft PS Class Driver" -PortName "IP_10.20.0.Z" -Location "Aula 2.01"
-Add-Printer -Name "Aula-Color" -DriverName "Microsoft PS Class Driver" -PortName "IP_10.20.0.Z" -Location "Aula 2.01"
+Add-Printer -Name "Aula-BN"    -DriverName "Microsoft PS Class Driver" -PortName "IP_10.20.0.100" -Location "Aula 2.01"
+Add-Printer -Name "Aula-Color" -DriverName "Microsoft PS Class Driver" -PortName "IP_10.20.0.100" -Location "Aula 2.01"
 Set-PrintConfiguration -PrinterName "Aula-BN" -Color $false
 ```
 

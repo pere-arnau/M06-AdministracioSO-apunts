@@ -16,8 +16,8 @@ Un guió fa una tasca **sempre igual** i deixa constància de com es fa. PowerSh
 |---|---|---|
 | a.1 | Explicar les ordres i els controls dels teus guions | Taula amb el perquè i l'enllaç oficial |
 | b.1 | Depurar un guió teu | `Set-PSDebug`, `Set-StrictMode`, punt d'interrupció, `try`/`catch` |
-| c.1 | Llegir un guió de Microsoft | Enllaç, origen, explicació per parts |
-| d.1 | Posar-li una finestra a un guió de consola | Guió original intacte i finestra que el crida |
+| c.1 | Llegir un guió de Microsoft que configura el sistema | Enllaç, origen, explicació per parts |
+| d.1 | Posar una finestra a un altre guió de consola | Guió original intacte i finestra que el crida |
 | e.1 | Perfil de xarxa públic/privat | Canvi en les dues direccions |
 | e.2 | MAC de la porta d'enllaç | Registre amb interfície, MAC, data i hora; avís de canvi |
 | e.3 | Alta d'usuaris a l'AD | Creat per `tecnic1` a la UO delegada; fora no pot |

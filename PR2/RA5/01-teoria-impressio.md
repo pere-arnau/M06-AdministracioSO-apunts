@@ -26,7 +26,7 @@ Són dues coses diferents, i convé no barrejar-les:
 |---|---|---|
 | Què és | L'aparell que posa tinta al paper | El nom que veuen els usuaris i la cua de treballs |
 | On és | A l'aula, amb una IP | Al servidor (WS1, US1) |
-| Exemple | La làser de l'aula, `10.20.0.Z` | `Aula-BN`, `Aula-Color`, `PDF-Compartida` |
+| Exemple | La làser de l'aula, `10.20.0.100` | `Aula-BN`, `Aula-Color`, `PDF-Compartida` |
 
 Una sola impressora física pot tenir **diverses impressores lògiques**, cadascuna amb una configuració diferent (blanc i negre i color, a doble cara, amb prioritat més alta per als professors…). També hi ha impressores lògiques que **no tenen cap aparell al darrere**: la impressora PDF genera un fitxer en lloc d'un paper. Això és el que vol dir el criteri *«crea i classifica impressores lògiques»*.
 
