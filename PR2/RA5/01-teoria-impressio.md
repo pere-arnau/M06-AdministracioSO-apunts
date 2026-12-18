@@ -30,6 +30,8 @@ Són dues coses diferents, i convé no barrejar-les:
 
 Una sola impressora física pot tenir **diverses impressores lògiques**, cadascuna amb una configuració diferent (blanc i negre i color, a doble cara, amb prioritat més alta per als professors…). També hi ha impressores lògiques que **no tenen cap aparell al darrere**: la impressora PDF genera un fitxer en lloc d'un paper. Això és el que vol dir el criteri *«crea i classifica impressores lògiques»*.
 
+Hi ha un cas especial: el **grup d'impressió**. És una sola impressora lògica que té **diverses impressores físiques** al darrere. El treball va a la primera impressora que estigui lliure. A CUPS s'anomena **classe** (`lpadmin -p Aula-1 -c Aula-Grup`) i a Windows, **grup d'impressores** (*Ports → Habilita l'agrupació d'impressores*). Al PR2 només hi ha una impressora a l'aula, així que no se n'avalua cap, però és bo que el reconeguis.
+
 ### 3. Les peces d'un sistema d'impressió
 
 | Peça | Què fa | A Windows | A Linux (CUPS) |
