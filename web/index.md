@@ -6,14 +6,9 @@ hide:
 
 <div class="portada" markdown>
 
-# M06 · Administració de sistemes operatius
+# ASIX
 
-**CFGS Administració de Sistemes Informàtics en Xarxa (ASIX)** · Curs 2026-27
-
-Guies de consulta i resums del mòdul, organitzats per projectes i resultats d'aprenentatge (RA).
-
-[:lucide-rocket: Comença pel PR1](PR1/index.md){ .md-button .md-button--primary }
-[:lucide-compass: Com fer servir la web](com-fer-servir.md){ .md-button }
+Aquesta web és el material d'ajuda per a les assignatures del **CFGS Administració de Sistemes Informàtics en Xarxa (ASIX)**: guies de consulta i resums, organitzats per assignatura i per projecte.
 
 </div>
 
@@ -21,76 +16,43 @@ Guies de consulta i resums del mòdul, organitzats per projectes i resultats d'a
     Aquests materials encara s'estan revisant. Poden canviar durant el curs i hi pot haver errades.
     **No substitueixen la rúbrica oficial ni les indicacions del professorat.** Si en trobes alguna, comenta-ho a classe.
 
-## Projecte 1 (PR1)
+<div class="assignatura" markdown>
 
-<div class="grid cards" markdown>
+## M06 <small>Administració de sistemes operatius</small> { #m06 }
 
--   :lucide-network:{ .lg .middle } **RA1 · Servei de directori**
+Com s'administra un sistema operatiu en xarxa: servei de directori, processos i serveis, automatització de tasques, administració remota i integració de sistemes lliures i propietaris.
 
-    ---
-
-    Domini d'Active Directory a WS1, clients Windows i Linux al domini i DNS integrat amb US1.
-
-    [Guia](PR1/RA1/index.md) · [Resum](PR1/RA1/resum.md)
-
--   :lucide-server:{ .lg .middle } **RA2 · Processos i serveis de xarxa**
-
-    ---
-
-    Serveis que s'engeguen sols i funcionen després d'un reinici: Vagrant (US1–US4), Proxmox, AWS i Isard.
-
-    [Guia](PR1/RA2/index.md) · [Resum](PR1/RA2/resum.md)
-
--   :lucide-workflow:{ .lg .middle } **RA3 · Automatització de tasques**
-
-    ---
-
-    Tasques programades, còpies de seguretat, Vagrantfile general i desplegament amb Ansible.
-
-    [Guia](PR1/RA3/index.md) · [Resum](PR1/RA3/resum.md)
-
--   :lucide-key-round:{ .lg .middle } **RA4 · Administració remota**
-
-    ---
-
-    SSH amb claus, túnels, Escriptori remot, PowerShell Remoting, RSAT i usuaris de Proxmox.
-
-    [Guia](PR1/RA4/index.md) · [Resum](PR1/RA4/resum.md)
-
--   :lucide-share-2:{ .lg .middle } **RA6 · Integració de sistemes**
-
-    ---
-
-    Recurs NFS al TrueNAS, compartició SMB entre Windows i Linux i carpetes de VirtualBox.
-
-    [Guia](PR1/RA6/index.md) · [Resum](PR1/RA6/resum.md)
-
--   :lucide-hourglass:{ .lg .middle } **Properament · PR2**
-
-    ---
-
-    Els RA del segon projecte (RA5 i RA7) s'hi afegiran el proper trimestre.
+<div class="botons-projecte">
+  <a class="boto-projecte" href="PR1/">
+    <strong>PR1</strong>
+    <span>Projecte 1 · RA1, RA2, RA3, RA4 i RA6</span>
+  </a>
+  <span class="boto-projecte deshabilitat" aria-disabled="true" title="Encara no disponible">
+    <strong>PR2</strong>
+    <span>Properament</span>
+  </span>
+</div>
 
 </div>
 
-## Com estudiar un RA
+<div class="assignatura" markdown>
 
-<div class="grid cards" markdown>
+## C038 <small>Hacking ètic i ciberseguretat</small> { #c038 }
 
--   :lucide-file-text:{ .lg .middle } **1. Llegeix el resum**
+Com es protegeixen els sistemes i les xarxes, i com es comprova la seva seguretat amb tècniques de hacking ètic, sempre en un laboratori controlat.
 
-    En poques pàgines tens la idea general i els conceptes clau.
-
--   :lucide-book-open:{ .lg .middle } **2. Segueix la guia**
-
-    Una pàgina per a cada apartat de la rúbrica, amb diagrames i ordres de comprovació.
-
--   :lucide-file-down:{ .lg .middle } **3. Descarrega el PDF**
-
-    Cada RA té la guia i el resum en PDF per imprimir o llegir sense connexió.
-
--   :lucide-book-a:{ .lg .middle } **Dubtes amb una sigla?**
-
-    Passa el ratolí per sobre o consulta el [glossari](glossari.md).
+<div class="botons-projecte">
+  <a class="boto-projecte" href="C038/PR1/">
+    <strong>PR1</strong>
+    <span>Projecte 1</span>
+  </a>
+  <span class="boto-projecte deshabilitat" aria-disabled="true" title="Encara no disponible">
+    <strong>PR2</strong>
+    <span>Properament</span>
+  </span>
+</div>
 
 </div>
+
+[:lucide-compass: Com fer servir la web](com-fer-servir.md){ .md-button }
+[:lucide-book-a: Glossari](glossari.md){ .md-button }

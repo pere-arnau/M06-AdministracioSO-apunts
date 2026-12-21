@@ -54,3 +54,31 @@
 .md-typeset abbr { cursor: help; }
 .md-typeset :is(h1, h2, h3, h4) abbr { text-decoration: none; border: 0; }
 .md-typeset .portada .md-button:not(.md-button--primary) { background: rgba(255,255,255,.12); }
+
+/* ---------- Portada ASIX: assignatures i botons de projecte ---------- */
+.md-typeset .assignatura { margin: 2rem 0 2.5rem; }
+.md-typeset .assignatura h2 { margin: 0 0 .4rem; font-weight: 700; }
+.md-typeset .assignatura h2 small { display: block; font-size: .7em; font-weight: 400; color: var(--md-default-fg-color--light); }
+.md-typeset .botons-projecte { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+.md-typeset .boto-projecte {
+  display: flex; flex-direction: column; justify-content: center; gap: .2rem;
+  min-height: 5.5rem; padding: 1rem 1.4rem;
+  border: .1rem solid var(--md-primary-fg-color); border-radius: 1rem;
+  color: var(--md-primary-fg-color);
+  transition: background .15s, color .15s, transform .15s, box-shadow .15s;
+}
+.md-typeset .boto-projecte strong { font-size: 1.4rem; line-height: 1.2; }
+.md-typeset .boto-projecte span { font-size: .75rem; opacity: .85; }
+.md-typeset a.boto-projecte:hover, .md-typeset a.boto-projecte:focus {
+  background: var(--md-primary-fg-color); color: var(--md-primary-bg-color);
+  transform: translateY(-2px); box-shadow: var(--md-shadow-z2);
+}
+[data-md-color-scheme="slate"] .md-typeset .boto-projecte { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
+[data-md-color-scheme="slate"] .md-typeset a.boto-projecte:hover { background: var(--md-accent-fg-color); color: #fff; }
+.md-typeset .boto-projecte.deshabilitat,
+[data-md-color-scheme="slate"] .md-typeset .boto-projecte.deshabilitat {
+  border-style: dashed; border-color: var(--md-default-fg-color--lighter);
+  color: var(--md-default-fg-color--light); cursor: not-allowed; opacity: .7;
+}
+.md-typeset a.boto-projecte, .md-typeset a.boto-projecte * { text-decoration: none; }
+.md-typeset .assignatura h2 + p { margin-top: .6rem; }

@@ -1,11 +1,11 @@
 # Configuració del lloc · Zensical (https://zensical.org)
 [project]
-site_name = "M06 · Administració de sistemes operatius"
-site_description = "Web docent del mòdul M06 del CFGS ASIX: guies de consulta i resums del Projecte 1 (PR1)."
+site_name = "ASIX"
+site_description = "Material d'ajuda per a les assignatures del CFGS ASIX (M06, C038): guies de consulta i resums per projecte."
 site_author = "Professorat del M06 · CFGS ASIX"
 # Adreça pública: https://<usuari>.github.io/<nom-del-repositori>/ (canvia-la si tries un altre nom).
 site_url = "https://pere-arnau.github.io/M06-AdministracioSO-apunts/"
-copyright = "Material docent del M06 · CFGS ASIX · Contingut en revisió"
+copyright = "Material docent · CFGS ASIX · Contingut en revisió"
 docs_dir = "docs"
 site_dir = "site"
 use_directory_urls = true
@@ -18,6 +18,7 @@ nav = [
   { "Inici" = "index.md" },
   { "Com fer servir aquesta web" = "com-fer-servir.md" },
   { "Glossari" = "glossari.md" },
+  { "M06 · Sistemes operatius" = [
   { "PR1 · Projecte 1" = [
     "PR1/index.md",
     { "RA1 · Servei de directori" = [
@@ -117,6 +118,10 @@ nav = [
       "PR1/RA6/09-g2-nfs-copies.md",
       "PR1/RA6/10-h1-documentacio.md",
     ] },
+  ] },
+  ] },
+  { "C038 · Hacking ètic i ciberseguretat" = [
+    { "PR1 · Projecte 1" = "C038/PR1/index.md" },
   ] },
 ]
 # --- FI NAV ---
