@@ -11,7 +11,7 @@ site_dir = "site"
 use_directory_urls = true
 
 extra_javascript = ["assets/javascripts/vendor/mermaid-12.4.1.min.js"]
-extra_css = ["assets/stylesheets/extra.css"]
+extra_css = ["assets/stylesheets/tipografia.css", "assets/stylesheets/extra.css"]
 
 # --- NAV (la genera scripts/importa_materials.py; no l'editis a mà) ---
 nav = [
@@ -132,7 +132,7 @@ nav = [
 
 [project.theme]
 language = "ca"
-# Sense tipografies de Google Fonts: es fan servir les fonts del sistema.
+# Merriweather i Montserrat se serveixen des del mateix lloc (tipografia.css), no des de Google Fonts.
 font = false
 custom_dir = "overrides"
 features = [
