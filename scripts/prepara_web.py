@@ -4,6 +4,7 @@
 
 Ús (des de l'arrel del repositori):  python3 scripts/prepara_web.py
 
+- La portada (web/index.md) és la d'ASIX: una branca per assignatura (M06, C038) i un botó per projecte.
 - Les pàgines estàtiques del web (portada, com fer servir, estils…) són a web/.
 - La wiki de cada RA és la de PR1/RAn/ (la mateixa que es llegeix a GitHub): es copia
   a docs/PR1/RAn/ i se li dona format web (caixes, etiquetes, targetes).
@@ -128,7 +129,8 @@ shutil.copytree(os.path.join(ARREL, "web"), DOCS)
 subprocess.run([sys.executable, os.path.join(ARREL, "scripts", "glossari.py")], check=True)
 
 nav = ['nav = [', '  { "Inici" = "index.md" },', '  { "Com fer servir aquesta web" = "com-fer-servir.md" },',
-       '  { "Glossari" = "glossari.md" },', '  { "PR1 · Projecte 1" = [', '    "PR1/index.md",']
+       '  { "Glossari" = "glossari.md" },',
+       '  { "M06 · Sistemes operatius" = [', '  { "PR1 · Projecte 1" = [', '    "PR1/index.md",']
 for ra in RAS:
     src = os.path.join(ARREL, "PR1", "RA%s" % ra)
     dst = os.path.join(DOCS, "PR1", "RA%s" % ra)
@@ -147,7 +149,8 @@ for ra in RAS:
     nav += ['    { %s = [' % q(NOMS[ra]), '      "PR1/RA%s/index.md",' % ra, '      { "Resum" = "PR1/RA%s/resum.md" },' % ra]
     nav += ['      "PR1/RA%s/%s",' % (ra, f) for f in sorted(os.listdir(dst), key=lambda x: (x[:2], "teoria" not in x, x)) if re.match(r"\d\d-.*\.md$", f)]
     nav += ['    ] },']
-nav += ['  ] },', ']']
+nav += ['  ] },', '  ] },',
+        '  { "C038 · Hacking ètic i ciberseguretat" = [', '    { "PR1 · Projecte 1" = "C038/PR1/index.md" },', '  ] },', ']']
 CONF = os.path.join(ARREL, "zensical.toml")
 s = open(CONF, encoding="utf-8").read()
 s = re.sub(r"(# --- NAV[^\n]*\n).*?(# --- FI NAV ---)", lambda m: m.group(1) + "\n".join(nav) + "\n" + m.group(2), s, flags=re.S)
