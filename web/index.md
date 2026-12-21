@@ -39,7 +39,7 @@ Com s'administra un sistema operatiu en xarxa: servei de directori, processos i 
 
 ## C038 <small>Hacking ètic i ciberseguretat</small> { #c038 }
 
-Com es protegeixen els sistemes i les xarxes, i com es comprova la seva seguretat amb tècniques de hacking ètic, sempre en un laboratori controlat.
+Eines de monitorització i tècniques de hacking ètic per detectar vulnerabilitats i atacar, en entorns de prova, xarxes sense fil, xarxes, sistemes i aplicacions web: aconseguir-hi accés, mantenir-lo i defensar-se'n.
 
 <div class="botons-projecte">
   <a class="boto-projecte" href="C038/PR1/">
