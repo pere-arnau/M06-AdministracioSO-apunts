@@ -1,0 +1,38 @@
+﻿SCRIPTS JA FETS DE POWERSHELL · PR1 · M06 · CFGS ASIX · Curs 2026-27 · v1.0 · 18/12/2026
+=====================================================================================
+
+Per a les ordres llargues de les demos (promoure el DC, crear usuaris i grups, unir clients,
+activar l'administració remota...). No substitueixen entendre les ordres: llegeix-los amb
+la demo al costat.
+
+COM ES FAN SERVIR
+  1. Obre el .ps1 amb el Bloc de notes i llegeix la capçalera (.SYNOPSIS i .EXAMPLE).
+  2. Mira el bloc param( ... ) del principi: són els únics valors que has de canviar
+     (número de grup, domini, usuaris...). No toquis res més.
+  3. Obre PowerShell com a administrador (botó dret a Inici -> Terminal (administrador)),
+     ves a la carpeta dels scripts i executa'l:
+         powershell -ExecutionPolicy Bypass -File .\PR1-RA1-Comprova-Domini.ps1
+         powershell -ExecutionPolicy Bypass -File .\PR1-RA1-01-Prepara-Servidor.ps1 -Grup 3 -WhatIf
+  4. Si el script admet -WhatIf, prova'l primer així: diu què faria sense fer-ho.
+  5. Llegeix la COMPROVACIÓ del final: és el que has de veure (i el que va a la documentació).
+
+QUIN SCRIPT, ON I QUAN
+  RA1  PR1-RA1-01-Prepara-Servidor.ps1    WS1   Demo 1, pas 2   IP fixa, DNS i nom
+  RA1  PR1-RA1-01-Promou-DC.ps1           WS1   Demo 1, passos 3-5   rols AD DS i DNS, assaig i promoció
+  RA1  PR1-RA1-03-Crea-Estructura.ps1     WS1   Demo 3, passos 2-6   UO, usuaris, grups AGDLP, carpeta i GPO
+  RA1  PR1-RA1-Comprova-Domini.ps1        WS1   Demos 1, 3 i 5   revisió del domini i cerques de f.1 (no canvia res)
+  RA1  PR1-RA1-04-Comparteix-Software.ps1 WS1   Demo 4, passos 1 i 3   C:\Software, Software$ i WC1 a Equips
+  RA1  PR1-RA1-05-Uneix-Client.ps1        WC1   Demo 5, passos 1-3   xarxa de WC1 i unió al domini
+  RA1  PR1-RA1-06-Activa-RDP.ps1          WS1   Demo 6, pas 6   Escriptori remot amb NLA
+  RA2  PR1-RA2-02-Inventari-Serveis.ps1   WS1   Demo 2   serveis, PID, dependències i arrencada (no canvia res)
+  RA3  PR1-RA3-02-Crea-Tasca-Copia.ps1    WS1   Demo 2   guió de còpia i tasca programada (-Esborra ho treu)
+  RA4  PR1-RA4-04-Serveis-Remots-WS1.ps1  WS1   Demo 4   RDP amb NLA, WinRM i OpenSSH
+  RA4  PR1-RA4-05-Instal-la-RSAT.ps1      WC1   Demo 5   RSAT d'AD, DNS, GPO i Server Manager
+  RA4  PR1-RA4-06-Sessions-Remotes.ps1    WS1   Demo 6   qui està connectat i des d'on (no canvia res)
+  RA6  PR1-RA6-04-Ajusta-Software.ps1     WS1   Demo 4, pas 3   Software$ amb mínim privilegi
+  RA6  PR1-RA6-06-Prova-Serveis.ps1       WC1   Demos 1 i 6   prova de tots els serveis (no canvia res)
+
+AVÍS
+  Ordres contrastades amb la documentació oficial, però NO provades al laboratori.
+  Fes una instantània de la VM abans d'executar un script que canvia coses.
+  Només per a màquines de laboratori en xarxes aïllades.
