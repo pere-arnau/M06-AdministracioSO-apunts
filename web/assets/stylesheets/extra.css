@@ -82,3 +82,13 @@
 }
 .md-typeset a.boto-projecte, .md-typeset a.boto-projecte * { text-decoration: none; }
 .md-typeset .assignatura h2 + p { margin-top: .6rem; }
+
+/* Portada: títols més grans i capçalera de cada assignatura centrada */
+.md-typeset .portada h1 { font-size: 2.6rem; }
+.md-typeset .assignatura > h2, .md-typeset .assignatura > p { text-align: center; }
+.md-typeset .assignatura > h2 { font-size: 1.9rem; }
+.md-typeset .assignatura > h2 small { font-size: .6em; margin-top: .2rem; }
+.md-typeset .assignatura > p { max-width: 42rem; margin-left: auto; margin-right: auto; }
+.md-typeset .assignatura > h2 { margin-bottom: 0; }
+.md-typeset .assignatura > h2 + p { margin-top: .4rem; }
+.md-typeset .assignatura > h2 .headerlink { display: none; }
