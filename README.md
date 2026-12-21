@@ -20,6 +20,8 @@ Guies de consulta organitzades **per projecte**. Cada resultat d'aprenentatge (R
 | [![RA4](https://img.shields.io/badge/RA4-Administraci%C3%B3%20remota-1F3A5F?style=for-the-badge)](PR1/RA4/README.md)<br><sub>SSH, túnels, Escriptori remot, RSAT i Proxmox</sub> | [![Wiki](https://img.shields.io/badge/Wiki-RA4-1F6FB2?style=for-the-badge)](PR1/RA4/README.md) | [![Resum web](https://img.shields.io/badge/Resum-web-2E7D32?style=for-the-badge)](PR1/RA4/RESUM.md) | [![Guia PDF](https://img.shields.io/badge/Guia-PDF-B22222?style=for-the-badge)](PR1/RA4/pdf/PR1_M06_RA4_Guia.pdf) [![Resum PDF](https://img.shields.io/badge/Resum-PDF-B22222?style=for-the-badge)](PR1/RA4/pdf/PR1_M06_RA4_Resum.pdf) |
 | [![RA6](https://img.shields.io/badge/RA6-Integraci%C3%B3%20de%20sistemes-1F3A5F?style=for-the-badge)](PR1/RA6/README.md)<br><sub>NFS al TrueNAS, SMB, VirtualBox i connectivitat</sub> | [![Wiki](https://img.shields.io/badge/Wiki-RA6-1F6FB2?style=for-the-badge)](PR1/RA6/README.md) | [![Resum web](https://img.shields.io/badge/Resum-web-2E7D32?style=for-the-badge)](PR1/RA6/RESUM.md) | [![Guia PDF](https://img.shields.io/badge/Guia-PDF-B22222?style=for-the-badge)](PR1/RA6/pdf/PR1_M06_RA6_Guia.pdf) [![Resum PDF](https://img.shields.io/badge/Resum-PDF-B22222?style=for-the-badge)](PR1/RA6/pdf/PR1_M06_RA6_Resum.pdf) |
 
+**PowerShell per seguir les demos:** [![PowerShell](https://img.shields.io/badge/PowerShell-Sessi%C3%B3%20zero%2C%20xuletes%20i%20scripts-012456?style=for-the-badge)](PR1/PowerShell/README.md)<br><sub>Sessió zero per aprendre a llegir les ordres, xuleta d'una pàgina per RA i scripts ja fets per a les ordres llargues</sub>
+
 ## Projecte 2 (PR2)
 
 **Properament.** Els apunts del PR2 s'estan preparant i es publicaran aquí.

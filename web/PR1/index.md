@@ -10,5 +10,8 @@ El primer projecte construeix la infraestructura de l'empresa del grup: un domin
 | RA4 · Administració remota del sistema operatiu en xarxa | [Guia](RA4/index.md) | [Resum](RA4/resum.md) |
 | RA6 · Integració de sistemes operatius lliures i propietaris | [Guia](RA6/index.md) | [Resum](RA6/resum.md) |
 
+!!! tip "PowerShell per seguir les demos"
+    Si gairebé no has fet servir PowerShell, comença per la [sessió zero](powershell/sessio-zero.md). Tens també una xuleta d'una pàgina per RA i scripts ja fets per a les ordres llargues: [PowerShell · sessió zero, xuletes i scripts](powershell/index.md).
+
 !!! note "Com encaixen els RA"
     Moltes peces es construeixen en un RA i es reutilitzen en un altre: per exemple, el DNS d'US1 (RA2) col·labora amb el de WS1 (RA1), i el recurs NFS del TrueNAS (RA6) és el destí de les còpies de la RA3. Cada guia ho indica quan passa.

@@ -149,6 +149,23 @@ for ra in RAS:
     nav += ['    { %s = [' % q(NOMS[ra]), '      "PR1/RA%s/index.md",' % ra, '      { "Resum" = "PR1/RA%s/resum.md" },' % ra]
     nav += ['      "PR1/RA%s/%s",' % (ra, f) for f in sorted(os.listdir(dst), key=lambda x: (x[:2], "teoria" not in x, x)) if re.match(r"\d\d-.*\.md$", f)]
     nav += ['    ] },']
+# Ajuda de PowerShell (sessió zero, xuletes i scripts ja fets)
+src = os.path.join(ARREL, "PR1", "PowerShell")
+if os.path.isdir(src):
+    dst = os.path.join(DOCS, "PR1", "powershell")
+    os.makedirs(dst)
+    for f in sorted(os.listdir(src)):
+        if f.endswith(".md"):
+            nom = {"README.md": "index.md"}.get(f, f)
+            md = amable(neteja(open(os.path.join(src, f), encoding="utf-8").read()))
+            if nom == "index.md":
+                md = re.sub(r"^(Versió [^·]+·[^·]+)·.*$", r"<small>\1</small>", md, count=1, flags=re.M)
+            open(os.path.join(dst, nom), "w", encoding="utf-8").write(md)
+    for d in ("pdf", "scripts"):
+        if os.path.isdir(os.path.join(src, d)):
+            shutil.copytree(os.path.join(src, d), os.path.join(dst, d))
+    nav += ['    { "PowerShell · Sessió zero, xuletes i scripts" = [', '      "PR1/powershell/index.md",',
+            '      { "Sessió zero" = "PR1/powershell/sessio-zero.md" },', '    ] },']
 nav += ['  ] },', '  ] },',
         '  { "C038 · Hacking ètic i ciberseguretat" = [', '    { "PR1 · Projecte 1" = "C038/PR1/index.md" },', '  ] },', ']']
 CONF = os.path.join(ARREL, "zensical.toml")

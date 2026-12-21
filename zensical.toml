@@ -118,6 +118,10 @@ nav = [
       "PR1/RA6/09-g2-nfs-copies.md",
       "PR1/RA6/10-h1-documentacio.md",
     ] },
+    { "PowerShell · Sessió zero, xuletes i scripts" = [
+      "PR1/powershell/index.md",
+      { "Sessió zero" = "PR1/powershell/sessio-zero.md" },
+    ] },
   ] },
   ] },
   { "C038 · Hacking ètic i ciberseguretat" = [
