@@ -4,7 +4,7 @@
 
 Guia de consulta del CFGS ASIX (curs 2026-27). La RA2 del PR2 tracta els **processos per dins** (estats, fils, `/proc`, prioritats, eines de control a Linux i a Windows), el **clúster d'alta disponibilitat** del PR2.1 (Corosync, Pacemaker i MariaDB Galera: arrencada, proves de caiguda i documentació) i la detecció d'un **procés no identificat** amb persistència. El que ja es va fer al PR1 (engegar i comprovar serveis a cada plataforma) no es repeteix. **No substitueix la rúbrica oficial ni les indicacions del professorat.**
 
-Versió 1.0 · 18/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA2_Guia.pdf`](pdf/PR2_M06_RA2_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
+Versió 1.1 · 25/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA2_Guia.pdf`](pdf/PR2_M06_RA2_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
 
 > **Rúbrica en revisió.** Aquesta guia segueix la proposta de rúbrica del PR2 que el professorat està validant (7 files, 21 punts). Si alguna fila canvia, la guia s'actualitzarà.
 

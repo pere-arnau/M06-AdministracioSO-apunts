@@ -33,7 +33,6 @@ Abans de fer cap `ping`, escriu quines connexions **necessita** el projecte. Per
 |---|---|---|---|---|
 | PC de l'aula (Windows · fora) | Zentyal (Ubuntu · Orange) | 443 a través de l'nginx | Sí | Webmail des de fora (redirecció de port) |
 | UDG (Ubuntu Desktop · Green) | Zentyal (Orange) | 993, 587, 5222 | Sí | Thunderbird i Jabber des de la LAN |
-| Node N1 (Windows Server · Orange) | TrueNAS del grup (Green) | 3260 | Sí | Disc iSCSI del clúster: cal un **forat de la DMZ** |
 | Zentyal (Orange) | UDG (Green) | qualsevol | **No** | La DMZ no ha d'entrar a la LAN |
 | Mòbil (Blue) | WS (Green) | 445 | **No** | La Wi-Fi no entra a la LAN |
 | PC del grup 2 (fora) | Zentyal del grup X (Orange) | 25 | Sí | Correu entre grups |
@@ -43,7 +42,7 @@ Abans de fer cap `ping`, escriu quines connexions **necessita** el projecte. Per
 La idea dels tres nivells (adreça, nom, port) ja la vas fer al PR1. Ara la fas **creuant zones** i **amb sistemes diferents** a cada costat:
 
 ```powershell
-# Windows (PC de l'aula, nodes, WS)
+# Windows (PC de l'aula, WS)
 Test-NetConnection 10.60.X.20 -Port 993          # port obert?
 Resolve-DnsName mail.grupX.lan                   # el nom es resol?
 tracert -d 10.50.X.30                            # per on passa?
