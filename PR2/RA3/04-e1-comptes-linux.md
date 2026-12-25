@@ -29,9 +29,11 @@ En un Linux del PR2 (per exemple, UDG) *[FICTÍCIA]*:
 Fitxer `alta.txt` (deixant buits UID i GID, el sistema els tria):
 
 ```text
-anna.puig:Canvia-1234::::Anna Puig:/home/anna.puig:/bin/bash
-bernat.soler:Canvia-5678::::Bernat Soler:/home/bernat.soler:/bin/bash
+anna.puig:Canvia-1234:::Anna Puig:/home/anna.puig:/bin/bash
+bernat.soler:Canvia-5678:::Bernat Soler:/home/bernat.soler:/bin/bash
 ```
+
+Entre la contrasenya i el nom hi ha **tres** dos punts seguits (UID i GID buits). Amb un de més, `newusers` respon `invalid line` i no crea cap usuari.
 
 ```bash
 sudo chmod 600 alta.txt
