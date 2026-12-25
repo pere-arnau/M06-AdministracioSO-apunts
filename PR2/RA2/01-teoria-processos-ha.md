@@ -50,7 +50,7 @@ Un servei d'**alta disponibilitat** continua funcionant encara que caigui una m�
 | **Gestor de recursos** | On s'executa cada servei i què fem si un node cau? | **Pacemaker** (IP flotant, Apache) |
 | **Dades replicades** | Tots els nodes tenen les mateixes dades? | **MariaDB Galera** |
 
-**El quòrum.** Si la xarxa es parteix, cada grup de nodes pot pensar que l'altre ha caigut i continuar pel seu compte: tindríem **dos** serveis escrivint dades diferents (*split brain*). Per evitar-ho, només continua el grup que té la **majoria** dels vots. Amb tres nodes, la majoria és dos. Per això un clúster de dos nodes necessita un **testimoni** (com el disc iSCSI de la RA6), i un de tres no.
+**El quòrum.** Si la xarxa es parteix, cada grup de nodes pot pensar que l'altre ha caigut i continuar pel seu compte: tindríem **dos** serveis escrivint dades diferents (*split brain*). Per evitar-ho, només continua el grup que té la **majoria** dels vots. Amb tres nodes, la majoria és dos. Per això un clúster de dos nodes necessita un **testimoni** (un petit disc o una carpeta compartida que fa de vot de desempat), i un de tres no.
 
 **La IP flotant.** Els clients no es connecten a un node, sinó a una adreça que Pacemaker posa al node que fa la feina. Si aquest cau, Pacemaker la mou a un altre.
 

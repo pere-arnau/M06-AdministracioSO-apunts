@@ -1,12 +1,12 @@
 [M06](../../README.md) › **Projecte 2 (PR2)** › [RA6 · Integració de sistemes](README.md)
 
-[← Anterior: e.1](04-e1-lun-iscsi.md) · [Inici](README.md) · [Següent: h.1 →](06-h1-documentacio.md)
+[← Anterior: d.1](03-d1-serveis-compartits.md) · [Inici](README.md) · [Següent: h.1 →](05-h1-documentacio.md)
 
 # f.1 · Comprovar els serveis compartits des de clients Windows i Linux
 
-> **Què has de saber:** Demostrar que cada servei compartit del PR2 funciona per als seus usuaris, des d'un client Windows i des d'un client Linux: correu amb Thunderbird, webmail, Jabber i els discos iSCSI als nodes.
+> **Què has de saber:** Demostrar que cada servei compartit del PR2 funciona per als seus usuaris, des d'un client Windows i des d'un client Linux: correu amb Thunderbird, webmail i Jabber.
 
-**Què demana la rúbrica:** *Comprova el funcionament de tots els serveis instal·lats.* (Proposta PR2: des de clients Windows i Linux: Thunderbird a tots dos, webmail, Jabber i discos iSCSI als nodes.)
+**Què demana la rúbrica:** *Comprova el funcionament de tots els serveis instal·lats.* (Proposta PR2: des de clients Windows i Linux: Thunderbird a tots dos, webmail i Jabber.)
 
 ### Què és
 
@@ -38,37 +38,16 @@ Instal·la un client XMPP a cada sistema (per exemple, Gajim, que n'hi ha per a 
 nc -zv mail.grupX.lan 5222          # abans de res, el port respon?
 ```
 
-#### 4. Discos iSCSI als nodes
-
-A cada node Hyper-V:
-
-```powershell
-Get-IscsiSession | Select-Object TargetNodeAddress, IsConnected, IsPersistent
-Get-Disk | Where-Object BusType -eq iSCSI | Format-Table Number, Size, OperationalStatus
-```
-
-Prova de funcionament real: a N1, crea un fitxer al disc de dades. Si el clúster ja hi és, mou el disc a N2 (*Failover Cluster Manager* → *Discos* → *Mou*) i comprova que el fitxer hi és.
-
-Des d'un Linux (UDG) pots demostrar que el target respon **sense connectar-hi** el disc (si el connectes i l'escrius, el corromps):
-
-```bash
-sudo apt install -y open-iscsi
-sudo iscsiadm -m discovery -t sendtargets -p 10.50.X.30
-```
-
-Si l'IQN de UDG no és a la llista d'iniciadors, el target no li deixarà fer login: és la prova negativa que la restricció funciona.
-
 ### Com es comprova
 
-Una taula amb una fila per prova: **servei · client (sistema) · què s'ha fet · resultat esperat · resultat obtingut · evidència**. Com a mínim: correu en tots dos sentits entre Windows i Linux, webmail des dels dos, Jabber entre els dos, i els discos a tots dos nodes.
+Una taula amb una fila per prova: **servei · client (sistema) · què s'ha fet · resultat esperat · resultat obtingut · evidència**. Com a mínim: correu en tots dos sentits entre Windows i Linux, webmail des dels dos, i Jabber entre els dos.
 
 ### Errors habituals
 
 - Comprovar-ho tot des del mateix sistema operatiu.
 - Comprovar el servei des del mateix servidor (`localhost`): no passa pel tallafocs ni pel DNS.
 - Acceptar el certificat autosignat sense dir-ho a la memòria.
-- Connectar el disc iSCSI des d'un tercer equip «per provar»: es pot fer malbé el disc del clúster.
 
 
 ---
-[← Anterior: e.1](04-e1-lun-iscsi.md) · [Inici](README.md) · [Següent: h.1 →](06-h1-documentacio.md)
+[← Anterior: d.1](03-d1-serveis-compartits.md) · [Inici](README.md) · [Següent: h.1 →](05-h1-documentacio.md)
