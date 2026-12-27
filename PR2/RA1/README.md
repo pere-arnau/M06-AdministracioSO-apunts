@@ -4,7 +4,7 @@
 
 Guia de consulta del CFGS ASIX (curs 2026-27). Al PR2 tornes a tenir un domini d'Active Directory. El que ja vas aprendre al PR1 (instal·lar el DC, crear objectes, unir clients) no es torna a explicar aquí: la pàgina de [context](00-infraestructura.md) t'hi porta. El que és nou al PR2 és **delegar** la gestió d'una part del directori, **cercar** objectes amb filtres LDAP, **comprovar** les GPO i **documentar** els canvis. Les impressores s'avaluen a la [RA5](../RA5/README.md). **No substitueix la rúbrica oficial ni les indicacions del professorat.**
 
-Versió 1.0 · 18/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA1_Guia.pdf`](pdf/PR2_M06_RA1_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
+Versió 1.1 · 27/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA1_Guia.pdf`](pdf/PR2_M06_RA1_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
 
 > **Rúbrica en revisió.** Aquesta guia segueix la proposta de rúbrica del PR2 que el professorat està validant (4 files, 12 punts). Si alguna fila canvia, la guia s'actualitzarà.
 

@@ -60,7 +60,8 @@ dsquery user -disabled
 
 - Fer servir només `(objectClass=user)`: també surten els equips.
 - Escriure l'operador al mig, com en matemàtiques (`(a)&(b)`): a LDAP va al davant, `(&(a)(b))`.
-- Copiar el DN malament (falta una UO o un `DC=`): la cerca no troba res i no dona error.
+- Escriure malament el DN de la **base** (falta una UO o un `DC=`): surt l'error *Directory object not found*. Copia'l de `Get-ADOrganizationalUnit -Filter *`.
+- Escriure malament un nom **dins del filtre** (l'atribut o el DN del grup): la cerca no troba res i **no dona cap error**. Prova sempre el filtre amb un cas que ja saps que ha de sortir.
 - Enganxar la sortida sense dir què volies trobar.
 
 ---

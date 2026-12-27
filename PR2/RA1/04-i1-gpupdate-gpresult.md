@@ -20,12 +20,23 @@ Fes servir les GPO del teu domini del PR2: la `GPO-Usuaris` enllaçada a la UO `
 
 #### a) Ordres al client (WC1) i al DC (WS1)
 
+**Al client**, inicia la sessió amb l'usuari que vols comprovar i obre **dues finestres** de `cmd`. La part d'equip només es veu com a administrador, però una finestra oberta amb un altre compte no ensenya la part del teu usuari.
+
+A la finestra **normal** (la part d'usuari):
+
 ```cmd
 gpupdate /force
-gpresult /r
-gpresult /scope computer /r
-gpresult /h C:\informe-gpo.html
+gpresult /r /scope user
 ```
+
+A la finestra **d'administrador** (la part d'equip i l'informe web; canvia `DOMINI\usuari` pel teu usuari de prova):
+
+```cmd
+gpresult /r /scope computer
+gpresult /user DOMINI\usuari /h C:\informe-gpo.html
+```
+
+**Al DC**, en una finestra d'administrador, executa `gpupdate /force` i després `gpresult /r`.
 
 Què has de **comentar** de `gpresult /r`:
 
@@ -47,13 +58,14 @@ També pots fer servir `rsop.msc` al mateix client.
 
 ### Com es comprova
 
-- La sortida de `gpupdate /force` i `gpresult /r` **al client i al DC**, amb el comentari de cada bloc.
+- La sortida de `gpupdate /force` i `gpresult /r` **al client (part d'usuari i part d'equip) i al DC**, amb el comentari de cada bloc.
 - L'informe de la consola per a un **usuari** (b.1) i per a un **equip** (b.2), amb una GPO del PR2.
 
 ### Errors habituals
 
 - Enganxar la sortida sense comentar-la.
 - Executar `gpresult /scope computer` sense ser administrador: no mostra la part d'equip.
+- Buscar la part d'usuari en una finestra d'administrador oberta amb un altre compte: ensenya les GPO de l'administrador, o diu que l'usuari no té dades (*does not have RSOP data*). Fes servir la finestra normal o afegeix `/user DOMINI\usuari`.
 - Una GPO que no s'aplica i no mirar el bloc de *filtrades*, que en diu el motiu.
 
 ---
