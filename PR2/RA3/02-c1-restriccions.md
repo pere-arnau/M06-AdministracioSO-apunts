@@ -42,11 +42,13 @@ Aquest és el compte que farà la còpia de la [d.1](03-d1-copia-bbdd.md): no é
 
 ```bash
 echo -e "root\ncopies" | sudo tee /etc/cron.allow
-sudo chmod 600 /etc/cron.allow
-sudo install -m 600 /dev/null /etc/at.allow    # at.allow buit: només root pot fer servir at
+sudo chmod 644 /etc/cron.allow
+sudo install -m 644 /dev/null /etc/at.allow    # at.allow buit: només root pot fer servir at
 ```
 
 > **Per què `at.allow` buit i no `at.deny`.** `at` mira primer `at.allow`: si existeix, només hi poden els usuaris que hi surten (aquí, cap) i `root`. Si no existeix, mira `at.deny` i deixa tothom menys els que hi surten. Per tancar `at` a tothom, `at.allow` buit és el més segur; `at.deny` serveix per treure'n usuaris concrets.
+
+> **Per què 644 i no 600.** A Ubuntu, `crontab` i `at` no llegeixen aquests fitxers com a `root`. Amb permisos 600 no els poden obrir: `crontab` barra també l'usuari `copies`, i `at` fa el contrari i **deixa passar tothom**. Amb 644 només `root` els pot canviar, i les eines els poden llegir.
 
 > A AlmaLinux, `at` és el paquet `at` i el servei `atd`. A Ubuntu, `at` ja hi és o s'instal·la amb `apt install at`.
 
@@ -70,6 +72,7 @@ echo "date" | sudo -u alumne at now + 1 minute
 ### Errors habituals
 
 - Crear `cron.allow` buit: ningú (llevat de `root`) podrà programar res.
+- Posar permisos 600 a `at.allow` en un Ubuntu: `at` queda obert a tothom. Per això cal fer sempre la prova negativa.
 - Executar la còpia com a `root` «perquè funciona».
 - Oblidar `at`: restringir cron però deixar `at` obert a tothom.
 
