@@ -40,6 +40,52 @@ Un **servidor d'impressió** rep els treballs dels clients, els guarda en una **
 | IPP | Protocol de CUPS, port **631** |
 | SMB | Compartició de Windows, port **445** |
 | RAW / JetDirect | Del servidor a la impressora, port **9100** |
+| Impressora física | L'aparell que imprimeix, amb una IP. No és el mateix que la impressora lògica |
+| Port | Diu a on va el treball: TCP/IP, un fitxer o un URI (`ipp://`, `socket://`, `smb://`) |
+| Compartir | Fer que un altre equip hi pugui imprimir amb el nom (`\\ws1\Aula-BN`) |
+| Grup d'impressió (classe) | Una impressora lògica amb diverses de físiques al darrere: imprimeix la primera que estigui lliure |
+
+## Protocols i ports de cada tram (b.1)
+
+Un treball fa dos trams: del **client al servidor** i del **servidor a la impressora**.
+
+| Tram | Protocol | Port |
+|---|---|---|
+| WC1 → WS1 | SMB + RPC | 445 · 135 i ports dinàmics |
+| UD1 → US1 | IPP | 631 |
+| Navegador → web de CUPS | HTTPS | 631 |
+| WS1 → US1 (`US1-PDF`) | IPP | 631 |
+| US1 → WS1 (`WS1-PDF`) | SMB | 445 |
+| Servidor → impressora de l'aula | RAW · IPP | 9100 · 631 |
+| Descobrir impressores soles | mDNS | 5353 (UDP) |
+| Estat i tòner | SNMP | 161 (UDP) |
+| Protocol antic | LPD | 515 |
+
+Es demostra amb `ss -tlnp`, `Test-NetConnection -Port` i una captura amb `tcpdump` mentre imprimeixes.
+
+## Com es fa, pas a pas
+
+**Al WS1 (e.1 i e.2).** (1) Instal·la el rol. (2) Crea el port TCP/IP de la impressora de l'aula. (3) Crea `Aula-BN` i `Aula-Color` amb configuració o permisos **diferents**. (4) Comparteix-les i publica-les. (5) A *Seguretat*, dona **Imprimeix** a `G_Impressio` i treu-lo a *Tothom*. (6) Crea `PDF-Compartida` amb el controlador *Microsoft Print To PDF* i un **port que és un fitxer**, perquè un servidor no pot preguntar on s'ha de desar.
+
+**A US1 (d.1).** (1) Instal·la CUPS i CUPS-PDF i posa el teu usuari al grup `lpadmin`. (2) Obre la web a la xarxa del grup amb `cupsctl`. (3) Afegeix `Aula-CUPS` des de `https://us1…:631`. (4) Marca **Share This Printer** a totes dues.
+
+**Creuar els dos sistemes (h.1, h.2).**
+
+| | Windows fa servir Linux (US1-PDF) | Linux fa servir Windows (WS1-PDF) |
+|---|---|---|
+| Adreça | `http://us1…:631/printers/PDF` | `smb://usuari:…@GRUPX/ws1…/PDF-Compartida` |
+| Cal | *Internet Printing Client* i un controlador **PostScript** | El paquet `smbclient` i un usuari que **només** pot imprimir |
+| Compte amb | `PDF` i `pdf` no són el mateix a l'adreça | La cua és *raw*: envia-hi fitxers **PDF**, no `.txt` |
+
+**Repartir-la per GPO (g.2).** WC1 ha de ser a la UO `Equips-Aula`. A la GPO: *Configuració de l'equip → Preferències → Tauler de control → Impressores → Impressora compartida*. Després, `gpupdate /force`, reinicia i comprova-ho amb un usuari normal.
+
+**Les tres configuracions de Windows (i.2).**
+
+| Configuració | Qui gestiona la cua | On es veu el treball |
+|---|---|---|
+| A l'AD (`Aula-BN`) | WS1 | `Get-PrintJob` al WS1 |
+| A CUPS (`Aula-CUPS`) | US1 | `lpstat -W completed` a US1 |
+| Directa (port 9100) | El mateix client | A cap servidor |
 
 ## Ordres imprescindibles
 
@@ -52,6 +98,17 @@ Un **servidor d'impressió** rep els treballs dels clients, els guarda en una **
 | `Get-PrintJob` · `Remove-PrintJob` | `lpstat -o` · `cancel` · `lpmove` |
 | `Out-Printer -Name NOM` | `cupsenable` · `cupsdisable` · `cupsaccept` · `cupsreject` |
 
+## Gestionar la cua des de Linux (g.1)
+
+| Per a… | Ordre |
+|---|---|
+| Enviar un treball retingut · alliberar-lo | `lp -d WS1-PDF -H hold fitxer.pdf` · `lp -i WS1-PDF-7 -H resume` |
+| Cancel·lar · moure a una altra impressora | `cancel WS1-PDF-8` · `lpmove WS1-PDF-9 PDF` |
+| Aturar la **sortida** (la cua encara accepta treballs) | `sudo cupsdisable WS1-PDF` |
+| Tancar l'**entrada** (no accepta treballs nous) | `sudo cupsreject WS1-PDF` |
+
+A la g.1 també cal fer-ho amb una **eina gràfica**: *Configuració → Impressores* o `system-config-printer`. Al Windows Server, l'eina és `printmanagement.msc` (c.1).
+
 ## Errors que costen punts
 
 - Compartir sense **publicar** (no surt a la cerca de l'AD) o publicar sense **protegir** (*Tothom* pot imprimir).
@@ -59,3 +116,25 @@ Un **servidor d'impressió** rep els treballs dels clients, els guarda en una **
 - Posar la **web de CUPS** a l'apartat d'eines gràfiques (c.1 demana eines **no web**).
 - Imprimir des de Linux però no **gestionar la cua** (g.1).
 - Deixar **contrasenyes** visibles a les captures (`printers.conf`, URI `smb://`).
+
+## Si no funciona
+
+| Què veus | Què has de mirar |
+|---|---|
+| La cerca de l'AD no troba la impressora | Que estigui **publicada** i que WC1 faci servir el DNS del domini |
+| *Windows no es pot connectar a la impressora* | Falta el controlador al client: des de *PrintNightmare*, només el pot instal·lar un administrador |
+| La web de CUPS no s'obre des d'un altre equip | `cupsctl --remote-any` i el port 631 al tallafoc |
+| *Forbidden* a *Administration* | L'usuari no és del grup `lpadmin`, o falta `--remote-admin` |
+| El PDF de US1 no és a la teva carpeta | És a `/var/spool/cups-pdf/ANONYMOUS/` |
+| `lpinfo -v` no mostra `smb` | Falta el paquet `smbclient` |
+| *NT_STATUS_LOGON_FAILURE* · *ACCESS_DENIED* | Usuari o contrasenya incorrectes · falta el permís **Imprimeix** |
+| La impressora de la GPO no apareix | WC1 no és a la UO, o no l'has reiniciat |
+
+## Abans de lliurar
+
+- Cada prova té **data i hora** i es veu als **dos costats**: el client que envia i el servidor que rep.
+- **a.1 i e.1:** la prova positiva i la **negativa** (un usuari de fora de `G_Impressio` rep *Accés denegat*).
+- **b.1:** la taula només amb els trams del **teu** projecte, proves de port i una captura.
+- **c.1:** veure, afegir, configurar i gestionar cues, a Windows **i** a Linux.
+- **g.2:** WC1 abans i després, i `gpresult`.
+- **i.1:** la fitxa amb l'**ordre per tornar a crear** la impressora. **i.2:** un avantatge i un inconvenient de cada configuració.
