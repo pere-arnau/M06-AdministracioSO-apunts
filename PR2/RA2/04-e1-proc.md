@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Fer servir el directori /proc d'un procés (cmdline, exe, cwd, fd, status) per saber exactament què és, quin fitxer l'ha engegat, des d'on i amb quines connexions, i aplicar-ho al procés no identificat de l'h.1.
 
-**Què demana la rúbrica:** *Proposta PR2 (nova redacció): utilitza `/proc/<PID>` (cmdline, exe, fd, status) per identificar el procés de l'h.1 i el fitxer que l'ha engegat.*
+**Què demana la rúbrica:** *Al PR2: utilitza `/proc/<PID>` (cmdline, exe, fd, status) per identificar el procés de l'h.1 i el fitxer que l'ha engegat.*
 
 ### Què és
 

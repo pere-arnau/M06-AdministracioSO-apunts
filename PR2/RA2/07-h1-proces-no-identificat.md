@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Detectar en una màquina del PR2 un procés que no hauria de ser-hi (per exemple, una connexió cap a fora que s'engega sola), identificar-lo, aturar-lo i eliminar el mecanisme que el torna a engegar (cron o tasques programades).
 
-**Què demana la rúbrica:** *Proposta PR2 (fila nova, criteri h del currículum): detecta i atura un procés no identificat (una sessió inversa o una persistència a cron o a les tasques programades de l'entorn d'atacs): l'identifica (`ps`, `ss -tp`, `netstat -ano`), el finalitza i elimina la persistència.*
+**Què demana la rúbrica:** *Al PR2 (fila nova, criteri h del currículum): detecta i atura un procés no identificat (una sessió inversa o una persistència a cron o a les tasques programades de l'entorn d'atacs): l'identifica (`ps`, `ss -tp`, `netstat -ano`), el finalitza i elimina la persistència.*
 
 ### Què és
 

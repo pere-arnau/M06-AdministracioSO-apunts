@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Comprovar que el clúster del PR2 continua donant servei quan cau un node, explicar què passa quan en cauen dos (quòrum) i tornar-lo a deixar operatiu, mirant en cada moment l'estat dels processos implicats.
 
-**Què demana la rúbrica:** *Proposta PR2 (nova redacció de la g.3): comprova el funcionament del clúster: proves de caiguda d'un i de dos nodes, i estat dels processos implicats.*
+**Què demana la rúbrica:** *Al PR2 (nova redacció de la g.3): comprova el funcionament del clúster: proves de caiguda d'un i de dos nodes, i estat dels processos implicats.*
 
 ### Què és
 

@@ -47,6 +47,7 @@ Get-Help Set-NetConnectionProfile -Online     # obre la pàgina oficial al naveg
 
 ### Errors habituals
 
+- Els accents surten malament a la finestra: desa el guió en **UTF-8 amb BOM** (a VS Code, barra de sota → *UTF-8* → *Save with Encoding*).
 - Copiar la descripció de la documentació en anglès sense explicar-la.
 - Enllaçar blogs o fòrums en lloc de la documentació oficial.
 - Explicar només els cmdlets i oblidar els controls de la finestra i els esdeveniments.

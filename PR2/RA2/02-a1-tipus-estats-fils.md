@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Identificar, als serveis del PR2 (MariaDB, Apache, Corosync, Pacemaker, i un servei de Windows), de quin tipus és cada procés, en quin estat està i quants fils té, i explicar què vol dir cada estat.
 
-**Què demana la rúbrica:** *Proposta PR2 (fila nova, criteris a i c del currículum): identifica el tipus, l'estat i els fils dels processos dels serveis del PR2 (`ps -eLf`, `ps -o stat`, fils a `Get-Process`) i explica què vol dir cada estat.*
+**Què demana la rúbrica:** *Al PR2 (fila nova, criteris a i c del currículum): identifica el tipus, l'estat i els fils dels processos dels serveis del PR2 (`ps -eLf`, `ps -o stat`, fils a `Get-Process`) i explica què vol dir cada estat.*
 
 ### Què és
 

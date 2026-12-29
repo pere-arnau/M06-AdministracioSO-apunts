@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Decidir qui pot programar tasques en un servidor del PR2 (cron.allow, cron.deny, at.allow, at.deny), fer que cada tasca s'executi amb un compte amb els permisos justos, i demostrar-ho amb una prova positiva i una de negativa.
 
-**Què demana la rúbrica:** *Proposta PR2 (fila nova, criteri c del currículum): aplica restriccions de seguretat a les tasques programades: compte amb el mínim de privilegis i `cron.allow` / `at.deny`.*
+**Què demana la rúbrica:** *Al PR2 (fila nova, criteri c del currículum): aplica restriccions de seguretat a les tasques programades: compte amb el mínim de privilegis i `cron.allow` / `at.deny`.*
 
 ### Què és
 

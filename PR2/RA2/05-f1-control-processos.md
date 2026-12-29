@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Seguir els processos d'una màquina del PR2 (qui consumeix CPU i memòria) i controlar-los (canviar-ne la prioritat, aturar-los) amb ordres i amb eines gràfiques, a Linux i a Windows.
 
-**Què demana la rúbrica:** *Proposta PR2 (fila nova, criteri f del currículum): controla i segueix processos amb ordres i eines gràfiques (top o htop, `nice` / `renice`, Administrador de tasques, `Get-Process`) en una màquina del PR2.*
+**Què demana la rúbrica:** *Al PR2 (fila nova, criteri f del currículum): controla i segueix processos amb ordres i eines gràfiques (top o htop, `nice` / `renice`, Administrador de tasques, `Get-Process`) en una màquina del PR2.*
 
 ### Què és
 

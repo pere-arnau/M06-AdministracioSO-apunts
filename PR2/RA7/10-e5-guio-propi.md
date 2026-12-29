@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Dissenyar i fer un guió d'administració propi, amb finestra, diferent dels anteriors. L'exemple és un frontend d'nmap que descobreix els equips de la xarxa del grup i desa el resultat en un fitxer.
 
-**Què demana la rúbrica:** *Es queda, amb l'exemple (proposta PR2): guió d'administració propi amb interfície gràfica Windows Forms (pot ser el frontend d'nmap del PR2.3).*
+**Què demana la rúbrica:** *Es queda, amb l'exemple (PR2): guió d'administració propi amb interfície gràfica Windows Forms (pot ser el frontend d'nmap del PR2.3).*
 
 ### Què és
 

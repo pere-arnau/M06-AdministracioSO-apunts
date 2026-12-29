@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Engegar els serveis del clúster del PR2 (Corosync, Pacemaker i MariaDB Galera) en l'ordre correcte, incloent l'arrencada del primer node de Galera, i saber per què l'ordre importa.
 
-**Què demana la rúbrica:** *Proposta PR2 (nova redacció de la d.3): inici dels serveis del clúster d'alta disponibilitat (Corosync, Pacemaker i Galera) en l'ordre correcte, inclosa l'arrencada del primer node de Galera.*
+**Què demana la rúbrica:** *Al PR2 (nova redacció de la d.3): inici dels serveis del clúster d'alta disponibilitat (Corosync, Pacemaker i Galera) en l'ordre correcte, inclosa l'arrencada del primer node de Galera.*
 
 ### Què és
 

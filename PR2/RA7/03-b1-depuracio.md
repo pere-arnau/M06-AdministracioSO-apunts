@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Fer servir les eines de depuració de PowerShell (seguiment amb Set-PSDebug, punts d'interrupció a Visual Studio Code, Set-StrictMode i gestió d'errors amb try/catch) per trobar i corregir errors d'un guió teu.
 
-**Què demana la rúbrica:** *Proposta PR2 (fila nova, criteri b del currículum): depura un guió propi amb `Set-PSDebug -Trace`, punts d'interrupció a VS Code, `Set-StrictMode` i gestió d'errors amb `try` / `catch`.*
+**Què demana la rúbrica:** *Al PR2 (fila nova, criteri b del currículum): depura un guió propi amb `Set-PSDebug -Trace`, punts d'interrupció a VS Code, `Set-StrictMode` i gestió d'errors amb `try` / `catch`.*
 
 ### Què és
 
@@ -28,21 +28,21 @@ Agafa un guió teu (per exemple, el de la MAC de la [e.2](07-e2-mac-porta-enllac
 
 ```powershell
 $ruta = Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Select-Object -First 1
-$mac = (Get-NetNeighbor -IPAddress $ruta.NextHp).LinkLayerAddress    # NextHp: mal escrit
-"MAC: $mac"
+$vei  = Get-NetNeighbor | Where-Object IPAddress -eq $ruta.NextHp    # NextHp: mal escrit
+"Porta d'enllaç: $($ruta.NextHop)  MAC: $($vei.LinkLayerAddress)"
 ```
 
-Sense res més, el guió no dona error: `$ruta.NextHp` val «res» i `Get-NetNeighbor` retorna totes les adreces o cap. **L'error passa desapercebut.**
+Sense res més, el guió no dona cap error: `$ruta.NextHp` val «res», cap veí no té aquesta adreça i la MAC surt **buida**. **L'error passa desapercebut.**
 
 #### 1. Seguiment línia a línia
 
 ```powershell
 Set-PSDebug -Trace 1
-.\Comprova-Mac.ps1
+.\Error.ps1
 Set-PSDebug -Off
 ```
 
-Es veu `DEBUG:` davant de cada línia que s'executa.
+Es veu `DEBUG:` davant de cada línia que s'executa. Diu per on passa, però no on és l'error.
 
 #### 2. Mode estricte
 
@@ -52,7 +52,7 @@ Afegeix al principi del guió:
 Set-StrictMode -Version Latest
 ```
 
-Ara `$ruta.NextHp` dona un error que diu que la propietat no existeix: has trobat l'error.
+Ara surt un error: *The property 'NextHp' cannot be found on this object*. Ja l'has trobat. Potser en surt un segon, amb `LinkLayerAddress`: és conseqüència del primer. **Comença sempre pel de dalt.** El mode estricte protesta, però no atura el guió.
 
 #### 3. Punt d'interrupció a Visual Studio Code
 
@@ -61,7 +61,7 @@ Ara `$ruta.NextHp` dona un error que diu que la propietat no existeix: has troba
 3. Prem **F5**. El guió s'atura en aquella línia.
 4. Al panell **Variables** mira què val `$ruta`. Amb **F10** avances una línia.
 
-Sense VS Code, el mateix des de la consola: `Set-PSBreakpoint -Script .\Comprova-Mac.ps1 -Line 2`.
+Sense VS Code, el mateix des de la consola: `Set-PSBreakpoint -Script .\Error.ps1 -Line 2`.
 
 #### 4. Gestió d'errors
 
@@ -79,6 +79,15 @@ try {
 - L'error de partida i com es manifestava.
 - Una captura de cada eina fent la seva feina: el `DEBUG:` del seguiment, l'error de `Set-StrictMode`, el guió aturat al punt d'interrupció amb les variables, el missatge del `catch`.
 - La correcció i el guió funcionant.
+
+Una taula com aquesta ho resumeix. L'última columna diu què has **descobert**, no què és l'eina:
+
+| Eina | Pregunta que contesta | Què he descobert |
+|---|---|---|
+| `Set-PSDebug -Trace 1` | Per on passa? | Passa per totes les línies |
+| `Set-StrictMode` | Què no existeix? | `NextHp` |
+| Punt d'interrupció | Què val? | `NextHop` sí que té l'adreça |
+| `try` / `catch` | Què faig si falla? | Aviso i acabo amb un codi |
 
 ### Errors habituals
 
