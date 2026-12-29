@@ -4,9 +4,7 @@
 
 Guia de consulta del CFGS ASIX (curs 2026-27). La RA6 del PR2 tracta els **serveis compartits en una xarxa dividida en zones**: la connectivitat entre les zones de l'IPFire i entre grups, el correu, el webmail i el Jabber del Zentyal, i la comprovació de tot des de clients **Windows i Linux**. El que ja es va fer al PR1 (SMB, NFS *BackUps*, permisos, VirtualBox) no es repeteix. **No substitueix la rúbrica oficial ni les indicacions del professorat.**
 
-Versió 1.1 · 25/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA6_Guia.pdf`](pdf/PR2_M06_RA6_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
-
-> **Rúbrica en revisió.** Aquesta guia segueix la proposta de rúbrica del PR2 que el professorat està validant (4 files, 12 punts; la fila e.1, LUN iSCSI, és anul·lada). Si alguna fila canvia, la guia s'actualitzarà.
+Versió 1.2 · 29/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA6_Guia.pdf`](pdf/PR2_M06_RA6_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
 
 ## Índex
 
@@ -25,8 +23,8 @@ Comença per la [teoria](01-teoria-integracio-pr2.md) i el [context](00-infraest
 
 ## Fonts
 
-- Proposta de rúbrica PR2 - M06 (RA6) i enunciats PR2.2 (Zentyal, zones de l'IPFire).
+- Rúbriques PR2 - M06 (RA6), la versió que teniu aquest curs, i enunciats PR2.2 (Zentyal, zones de l'IPFire).
 - Teoria Base 0374 (MP06), RA6.
 - Documentació oficial: IPFire (*Default policy*, *DMZ pinholes*), Zentyal 8.1 (correu, SOGo, Jabber), Mozilla Thunderbird.
 
-Les ordres s'han contrastat amb la documentació oficial, però **no s'han provat al laboratori**: comprova-les al teu entorn i fes instantànies abans de les accions de risc.
+Les ordres de Linux, i el correu, el webmail i el xat, s'han provat en un Ubuntu 24.04 a part. Les de Windows s'han contrastat amb la documentació oficial. **Res no s'ha provat al laboratori**, ni amb un Zentyal: comprova-les al teu entorn i fes instantànies abans de les accions de risc.

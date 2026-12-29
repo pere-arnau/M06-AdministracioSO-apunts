@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Fer l'inventari dels serveis del PR2 que comparteixen recursos en xarxa (correu, missatgeria, webmail, NFS de les còpies, impressores): en quin sistema funciona cada un, qui el fa servir des de quin sistema, per quin port i per a què serveix.
 
-**Què demana la rúbrica:** *Especifica els serveis (i els sistemes informàtics en què funcionen) que permeten compartir recursos en xarxa mitjançant la infraestructura informàtica de l'empresa. Descriu breument la seva utilitat.* (Proposta PR2: correu, Jabber i webmail del Zentyal, NFS de les còpies de la BBDD, impressores.)
+**Què demana la rúbrica:** *Especifica els serveis (i els sistemes informàtics en què funcionen) que permeten compartir recursos en xarxa mitjançant la infraestructura informàtica de l'empresa. Descriu breument la seva utilitat.* (Al PR2: correu, Jabber i webmail del Zentyal, NFS de les còpies de la BBDD, impressores.)
 
 ### Què és
 
@@ -41,6 +41,15 @@ sudo ss -tlnp            # quins ports escolten i quin programa
 Get-NetTCPConnection -State Listen | Sort-Object LocalPort | Select-Object LocalPort, OwningProcess -Unique
 ```
 
+A la sortida del `ss`, mira la columna de l'adreça:
+
+```text
+0.0.0.0:993      users:(("dovecot"…      hi pot arribar tothom
+127.0.0.1:631    users:(("cupsd"…        només ell mateix: no està compartit
+```
+
+Un servei que només escolta a `127.0.0.1` **no va a l'inventari**: cap altre equip no hi pot arribar.
+
 Al Zentyal, el **tauler** (*Dashboard*) i *Mòduls* et diuen quins serveis estan actius. Al TrueNAS, *System → Services*.
 
 ### Com es comprova
@@ -52,6 +61,7 @@ Al Zentyal, el **tauler** (*Dashboard*) i *Mòduls* et diuen quins serveis estan
 
 - Confondre el **servidor** (on corre el servei) amb el **client** (des d'on s'hi accedeix).
 - Posar serveis que no comparteixen res (un SSH d'administració, per exemple) o oblidar el correu i la missatgeria perquè «no són carpetes».
+- Fer l'inventari de memòria, sense mirar els servidors.
 - Copiar la definició de la Viquipèdia en lloc de dir què fa **al vostre projecte**.
 
 
