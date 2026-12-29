@@ -27,9 +27,11 @@ O, a l'eina gràfica: *Configuració → Impressores → Afegeix una impressora*
 
 #### 2. Imprimir
 
+Fes servir un fitxer **PDF**, no un `.txt`: a l'Ubuntu 24.04, una cua creada amb `-m everywhere` pot fallar amb text (*Filter failed*).
+
 ```bash
-echo "Prova a.2 · $(whoami) · $(date)" > prova.txt
-lp -d US1-PDF prova.txt          # retorna «request id is US1-PDF-12»
+cp /usr/share/cups/data/default-testpage.pdf prova.pdf   # o qualsevol PDF teu
+lp -d US1-PDF prova.pdf          # retorna «request id is US1-PDF-12»
 lpstat -W completed -o           # treballs ja acabats
 ```
 
@@ -39,9 +41,11 @@ A US1, la impressora `PDF` (CUPS-PDF) desa el resultat com un fitxer. Els trebal
 
 ```bash
 sudo ls -l /var/spool/cups-pdf/ANONYMOUS/   # el PDF amb data i hora
-lpstat -W completed -o PDF                  # el treball, a la llista de completats
+lpstat -W completed -o PDF                  # el treball, a la llista de completats, amb l'usuari i l'hora
 sudo tail /var/log/cups/access_log          # la petició IPP que ha arribat
 ```
+
+> **Si a `ANONYMOUS` no hi ha res:** a US1 existeix un usuari amb el mateix nom que el d'UD1 (per exemple, `vagrant` a totes dues màquines). En aquest cas el PDF és a la carpeta `PDF` d'aquell usuari: `sudo ls -l /home/<usuari>/PDF`.
 
 Repeteix la prova amb `Aula-CUPS`: la prova és el paper que surt a l'aula.
 
@@ -55,7 +59,9 @@ Repeteix la prova amb `Aula-CUPS`: la prova és el paper que surt a l'aula.
 
 - `lpstat` diu *Unable to connect to server*: el port 631 de US1 no escolta cap a fora (vegeu [d.1](06-d1-cups-web.md), `cupsctl --remote-any`) o el tallafoc el talla.
 - El treball queda *held* o *stopped*: mira `lpstat -p` al servidor i torna a activar la impressora amb `sudo cupsenable PDF`.
-- Buscar el PDF a la carpeta personal (`~/PDF`): això només passa quan imprimeixes des de la mateixa US1.
+- *The printer or class is not shared*: falta marcar **Share This Printer** a la cua (vegeu [d.1](06-d1-cups-web.md), pas 4).
+- *Filter failed* al client: has enviat un `.txt`. Envia un PDF.
+- Buscar el PDF a la teva carpeta d'UD1: el fitxer és al servidor.
 
 
 ---

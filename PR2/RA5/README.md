@@ -4,7 +4,7 @@
 
 Guia de consulta del CFGS ASIX (curs 2026-27). La RA5 tracta la **impressió en xarxa**: muntar un servidor d'impressió a Windows Server (WS1) i un altre a Linux amb CUPS (US1), crear-hi impressores lògiques, publicar-les a l'Active Directory, compartir-les entre Windows i Linux, saber per quins ports i protocols viatgen els treballs i gestionar les cues. És una RA **nova al PR2**: al PR1 no es va treballar. **No substitueix la rúbrica oficial ni les indicacions del professorat.**
 
-Versió 1.0 · 18/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA5_Guia.pdf`](pdf/PR2_M06_RA5_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
+Versió 1.3 · 29/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA5_Guia.pdf`](pdf/PR2_M06_RA5_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
 
 ## Índex
 
@@ -37,4 +37,4 @@ Comença per la [teoria](01-teoria-impressio.md) i el [context](00-infraestructu
 - Teoria Base 0374 (MP06), RA5 (*Administració de servidors d'impressió*).
 - Documentació oficial: Microsoft Learn (*Print and Document Services*, mòdul `PrintManagement`, *RPC connection updates for print in Windows 11*, *Print to file without user intervention*), OpenPrinting CUPS (`lpadmin`, `cupsctl`, `cupsd.conf`), Ubuntu Server (*CUPS print server*) i Red Hat (*Using Samba to print to a Windows print server*).
 
-Les ordres s'han contrastat amb la documentació oficial, però **no s'han provat al laboratori**: comprova-les al teu entorn i fes instantànies abans de les accions de risc.
+Les ordres de Linux s'han provat en un Ubuntu 24.04 a part, amb un Samba en lloc de Windows. Les de Windows s'han contrastat amb la documentació oficial. **Res no s'ha provat al laboratori**: comprova-les al teu entorn i fes instantànies abans de les accions de risc.

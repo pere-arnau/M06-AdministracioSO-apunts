@@ -34,8 +34,7 @@ lpstat -p                                           # ja hi ha una impressora «
 
 ```bash
 sudo cupsctl --remote-admin --remote-any --share-printers
-sudo systemctl restart cups
-sudo ss -tlnp | grep 631            # ha d'escoltar a *:631, no només a 127.0.0.1
+sudo ss -tlnp | grep 631            # ha d'escoltar a 0.0.0.0:631, no només a 127.0.0.1
 sudo ufw allow from 10.20.0.0/16 to any port 631 proto tcp   # si fas servir ufw
 ```
 
@@ -53,6 +52,8 @@ Des d'UD1 o des del portàtil, obre `https://us1.grupX.xxx.yyy:631`. El certific
 
 #### 4. Compartir la impressora PDF
 
+La cua `PDF` es crea **sense compartir**, encara que hagis fet servir `--share-printers`. Són dos interruptors: un per al servidor i un per a cada impressora, i calen tots dos.
+
 A *Printers → PDF → Administration → Modify Printer*, marca **Share This Printer**. O amb una ordre:
 
 ```bash
@@ -69,7 +70,7 @@ sudo lpadmin -p PDF -o printer-is-shared=true
 
 - *Forbidden* o *Unauthorized* en entrar a *Administration*: l'usuari no és del grup `lpadmin`, o falta `--remote-admin`.
 - La web no carrega des d'una altra màquina: falta `--remote-any`, falta el `Listen` o el tallafoc té el 631 tancat.
-- Oblidar **Share This Printer**: la impressora funciona a US1, però els clients no la veuen.
+- Oblidar **Share This Printer**: la impressora funciona a US1, però els clients no la veuen o reben *The printer or class is not shared*.
 
 
 ---

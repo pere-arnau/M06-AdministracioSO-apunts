@@ -38,7 +38,7 @@ cupsctl                         # configuració general del servidor (compartir,
 | Compartida | Sí (`printer-is-shared=true`), IPP 631/TCP |
 | Qui la pot fer servir | Xarxa 10.20.0.0/16 (`cupsd.conf`) |
 | Com s'administra | Web `https://us1:631` (grup `lpadmin`) · ordres `lpadmin` |
-| Com es comprova | `lp -d Aula-CUPS prova.txt` i `lpstat -W completed` |
+| Com es comprova | `lp -d Aula-CUPS prova.pdf` i `lpstat -W completed` |
 | Ordre per tornar-la a crear | `lpadmin -p Aula-CUPS -E -v ipp://10.20.0.100/ipp/print -m everywhere -L "Aula 2.01" -o printer-is-shared=true` |
 
 ### Com es comprova

@@ -27,13 +27,15 @@ lp -d WS1-PDF -H hold document.pdf         # enviar-lo retingut
 lpstat -o WS1-PDF                          # veure la cua
 lp -i WS1-PDF-7 -H resume                  # alliberar el treball 7
 cancel WS1-PDF-8                           # cancel·lar el treball 8
-lpmove WS1-PDF-9 PDF                       # moure'l a una altra impressora
+lpmove WS1-PDF-9 PDF                       # moure'l a una altra impressora: ara es diu PDF-9
 sudo cupsdisable WS1-PDF                   # aturar la impressora (la cua continua acceptant treballs)
 sudo cupsenable  WS1-PDF                   # tornar-la a activar
 sudo cupsreject  WS1-PDF                   # no acceptar treballs nous
 sudo cupsaccept  WS1-PDF                   # tornar-los a acceptar
 lpstat -W completed -o                     # treballs acabats
 ```
+
+> **Un detall:** si mous un treball que estava retingut, continua retingut a la cua nova. Allibera'l amb el nom nou: `lp -i PDF-9 -H resume`.
 
 #### Amb eines gràfiques (UD1)
 

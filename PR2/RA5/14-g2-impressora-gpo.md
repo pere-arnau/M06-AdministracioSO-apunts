@@ -12,7 +12,7 @@
 
 Una **GPO** (directiva de grup) és un paquet de configuracions que el controlador de domini aplica als equips o als usuaris d'una **UO**. Ja les vas fer servir al PR1 (RA1). Aquí en fas servir una per repartir impressores.
 
-En lloc que cada usuari busqui i afegeixi la impressora, l'administrador crea una **GPO** que la reparteix. Quan la GPO s'aplica, la impressora **apareix sola**. Si després es treu la GPO (amb l'acció *Suprimeix*), la impressora també desapareix de tots els equips.
+En lloc que cada usuari busqui i afegeixi la impressora, l'administrador crea una **GPO** que la reparteix. Quan la GPO s'aplica, la impressora **apareix sola**. Si després treus la impressora de la GPO, també desapareix dels equips quan es tornen a engegar.
 
 Es pot assignar a l'**equip** (tothom qui hi entri la tindrà) o a l'**usuari** (la tindrà a qualsevol equip on iniciï sessió). Per evitar el problema dels controladors (vegeu la [teoria](01-teoria-impressio.md), apartat 6), aquí es fa a l'**equip**.
 
@@ -26,13 +26,14 @@ Es pot assignar a l'**equip** (tothom qui hi entri la tindrà) o a l'**usuari** 
 #### 2. Crear la GPO
 
 1. Obre `gpmc.msc` al WS1. Clic dret a la UO `Equips-Aula` → **Crea una GPO en aquest domini i enllaça-la aquí** → nom `GPO-Impressora-Aula`.
-2. Edita-la: *Configuració de l'equip → Preferències → Configuració del Tauler de control → Impressores*.
-3. Clic dret → *Nou → Impressora compartida*.
-   - **Acció:** *Actualitza*.
-   - **Camí compartit:** `\\ws1.grupX.xxx.yyy\Aula-BN`.
-   - Marca **Defineix aquesta impressora com a predeterminada** si vols.
+2. **Abans de continuar, fes la captura d'«abans»** a WC1: `Get-Printer`, sense `Aula-BN`.
+3. Al WS1, obre *Administració d'impressió* (`printmanagement.msc`) → *Impressores* → clic dret a `Aula-BN` → **Desplega amb la directiva de grup**.
+4. *Examina* → tria `GPO-Impressora-Aula`.
+5. Marca **Els equips als quals s'aplica aquest GPO (per equip)**, prem **Afegeix** i accepta. Si no prems *Afegeix*, no es desa res.
 
-També ho pots fer des de l'eina del servidor d'impressió: a *Administració d'impressió*, clic dret a `Aula-BN` → **Desplega amb la directiva de grup**, tria la GPO i marca *Equips als quals s'aplica aquest GPO*.
+Per comprovar-ho, edita la GPO: la impressora ha de ser a *Configuració de l'equip → Directives → Configuració de Windows → Impressores desplegades*.
+
+> **Atenció:** a la GPO també hi ha *Preferències → Tauler de control → Impressores → Impressora compartida*. Aquest element **només existeix a la part d'usuari**. Serveix si vols repartir la impressora a persones, però no el trobaràs a la part d'equip.
 
 #### 3. Aplicar-la al client
 
@@ -59,6 +60,7 @@ gpresult /scope computer /r                              # GPO-Impressora-Aula a
 ### Errors habituals
 
 - Enllaçar la GPO a una UO on no hi ha l'equip (o l'usuari, si l'has posada a la part d'usuari).
+- No prémer **Afegeix** a la finestra de desplegar: la GPO queda buida i no avisa.
 - WC1 al contenidor `Computers`: no rep cap GPO enllaçada a una UO.
 - Assignar-la a l'usuari i que surti un error de controlador: és la protecció de *PrintNightmare*. Fes-la a l'equip o instal·la el controlador abans.
 - No reiniciar: la configuració de l'equip s'aplica en arrencar.
