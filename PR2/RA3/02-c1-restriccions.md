@@ -52,7 +52,17 @@ sudo install -m 644 /dev/null /etc/at.allow    # at.allow buit: només root pot 
 
 > A AlmaLinux, `at` és el paquet `at` i el servei `atd`. A Ubuntu, `at` ja hi és o s'instal·la amb `apt install at`.
 
-#### 3. La prova positiva i la negativa
+#### 3. Mirar les tasques que ja hi havia
+
+`cron.allow` diu qui pot programar **a partir d'ara**. Una tasca que un usuari ja tenia es continua executant, encara que ell no surti a la llista. A Ubuntu, a més, l'ordre `crontab` es nega a tocar-la, també amb `sudo crontab -r -u`. Per això es miren els fitxers directament:
+
+```bash
+sudo ls -l /var/spool/cron/crontabs/          # Ubuntu; a AlmaLinux, /var/spool/cron/
+sudo cat /var/spool/cron/crontabs/alumne      # què feia la tasca que sobra
+sudo rm /var/spool/cron/crontabs/alumne       # i només llavors, esborrar-la
+```
+
+#### 4. La prova positiva i la negativa
 
 ```bash
 sudo crontab -u copies -l                 # root pot gestionar el crontab de copies
@@ -74,6 +84,7 @@ echo "date" | sudo -u alumne at now + 1 minute
 - Crear `cron.allow` buit: ningú (llevat de `root`) podrà programar res.
 - Posar permisos 600 a `at.allow` en un Ubuntu: `at` queda obert a tothom. Per això cal fer sempre la prova negativa.
 - Executar la còpia com a `root` «perquè funciona».
+- Creure que `cron.allow` atura les tasques que ja hi havia.
 - Oblidar `at`: restringir cron però deixar `at` obert a tothom.
 
 
