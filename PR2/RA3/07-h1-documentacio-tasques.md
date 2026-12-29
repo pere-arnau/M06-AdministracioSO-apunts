@@ -18,10 +18,12 @@ Les tasques programades són **invisibles**: s'executen soles i, si fallen, ning
 
 ```bash
 # Linux: a cada servidor
-for u in $(cut -d: -f1 /etc/passwd); do sudo crontab -l -u "$u" 2>/dev/null | grep -v '^#' | sed "s/^/$u: /"; done
+sudo grep -rvE '^(#|$)' /var/spool/cron/crontabs/   # Ubuntu; a AlmaLinux, /var/spool/cron/
 ls /etc/cron.d/ ; systemctl list-timers --all --no-pager
 ls -l /etc/cron.allow /etc/at.allow 2>/dev/null; cat /etc/cron.allow
 ```
+
+> **Per què no amb `crontab -l -u`.** A Ubuntu, `crontab` es nega a ensenyar la llista d'un usuari que no és a `cron.allow`. Són justament les tasques que més interessa trobar ([c.1](02-c1-restriccions.md)). Llegint els fitxers surten totes.
 
 ```powershell
 # Windows: les tasques que no són del sistema

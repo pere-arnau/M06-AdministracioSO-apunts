@@ -44,23 +44,34 @@ sudo chmod 600 /var/lib/copies/.my.cnf
 
 ```bash
 #!/bin/bash
+# Còpia de totes les bases de dades al servidor de còpies
 set -euo pipefail
+umask 077
+CNF=/var/lib/copies/.my.cnf
 DESTI=/mnt/copies/bd
 DIES=7
 DATA=$(date +%F_%H%M)
-mountpoint -q /mnt/copies || { echo "$(date) ERROR: NFS no muntat"; exit 1; }
+error() { echo "$(date '+%F %T') ERROR: $1"; exit 1; }
+
+mountpoint -q /mnt/copies || error "l'NFS no està muntat"
 mkdir -p "$DESTI"
-for BD in $(mysql --defaults-file=/var/lib/copies/.my.cnf -N -e "SHOW DATABASES" | grep -Ev '^(information_schema|performance_schema|sys)$'); do
-  mysqldump --defaults-file=/var/lib/copies/.my.cnf --single-transaction --routines --events "$BD" | gzip > "$DESTI/bd_${BD}_$DATA.sql.gz"
+
+BASES=$(mysql --defaults-file=$CNF -N -e "SHOW DATABASES" | grep -Ev '^(information_schema|performance_schema|sys)$') || error "no puc llegir la llista de bases de dades"
+
+for BD in $BASES; do
+  mysqldump --defaults-file=$CNF --single-transaction --routines --events "$BD" | gzip > "$DESTI/bd_${BD}_$DATA.sql.gz" || error "ha fallat la còpia de $BD"
 done
+
 find "$DESTI" -name 'bd_*.sql.gz' -mtime +$DIES -delete
-echo "$(date) OK $(ls "$DESTI"/bd_*_$DATA.sql.gz | wc -l) bases de dades copiades"
+echo "$(date '+%F %T') OK: $(echo $BASES | wc -w) bases de dades copiades"
 ```
 
 - `--single-transaction` fa la còpia **sense bloquejar** les taules (InnoDB).
 - Fa **un fitxer per base de dades**: així es pot restaurar només la que cal.
 - `find … -mtime +7 -delete` és la **rotació**.
 - Si l'NFS no està muntat, **no** escriu al disc local per error.
+- `error` escriu què ha passat i **atura** el guió. Si no pot llegir la llista de bases de dades o falla una còpia, no arriba a la línia que esborra les còpies velles.
+- `umask 077` fa que les còpies només les pugui llegir el compte `copies`: a dins hi ha totes les dades.
 
 #### 3. Programar-lo
 
@@ -99,6 +110,7 @@ Els dos números han de coincidir (o gairebé, si hi ha hagut canvis des de la c
 - Contrasenya dins del guió o a la línia de cron.
 - Còpia sense rotació: el TrueNAS s'omple.
 - Restaurar sobre la base de dades bona per provar-ho.
+- Un guió que escriu `OK` encara que no hagi copiat res. Prova-ho: canvia un moment la contrasenya de `.my.cnf` i mira què diu el registre.
 - No comprovar que l'NFS està muntat: la còpia s'escriu al disc local i ningú se n'adona.
 
 

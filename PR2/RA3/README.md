@@ -4,9 +4,9 @@
 
 Guia de consulta del CFGS ASIX (curs 2026-27). La RA3 del PR2 tracta l'**automatització amb seguretat**: qui pot programar tasques i amb quin compte s'executen, la **còpia de la base de dades** del PR2.1 cap al TrueNAS amb rotació i prova de restauració, l'**alta i baixa de comptes** a Linux a partir d'un fitxer, les **eines gràfiques** de planificació a Linux i a Windows, i la documentació de totes les tasques. El que ja es va fer al PR1 (apagada del Proxmox, Vagrant, còpies de les màquines) no es repeteix. **No substitueix la rúbrica oficial ni les indicacions del professorat.**
 
-Versió 1.1 · 25/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA3_Guia.pdf`](pdf/PR2_M06_RA3_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
+Versió 1.2 · 29/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA3_Guia.pdf`](pdf/PR2_M06_RA3_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
 
-> **Rúbrica en revisió.** Aquesta guia segueix la proposta de rúbrica del PR2 que el professorat està validant (6 files, 18 punts). Si alguna fila canvia, la guia s'actualitzarà.
+> **Rúbrica.** Aquesta guia segueix la rúbrica del PR2 aprovada el 29/12/2026 (6 files, 18 punts).
 
 ## Índex
 
@@ -27,7 +27,7 @@ Comença per la [teoria](01-teoria-automatitzacio-pr2.md) i el [context](00-infr
 
 ## Fonts
 
-- Proposta de rúbrica PR2 - M06 (RA3) i enunciat PR2.1 (punt 10, còpies de la base de dades al TrueNAS).
+- Rúbrica PR2 - M06 (RA3), aprovada el 29/12/2026, i enunciat PR2.1 (punt 10, còpies de la base de dades al TrueNAS).
 - Teoria Base 0374 (MP06), RA3.
 - Documentació oficial: pàgines de manual de Linux (`crontab`, `at`, `newusers`, `chpasswd`, `chage`), MariaDB (`mysqldump`), Webmin, Microsoft Learn (*Task Scheduler*, `ScheduledTasks`).
 

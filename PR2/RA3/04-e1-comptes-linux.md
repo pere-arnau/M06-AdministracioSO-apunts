@@ -58,30 +58,39 @@ baixa,bernat.soler,,
 
 ```bash
 #!/bin/bash
+# Altes i baixes a partir d'un CSV: accio,usuari,nom,grup
 set -u
+umask 077
 LOG=/var/log/comptes.log
-tail -n +2 "$1" | while IFS=, read -r accio usuari nom grup; do
+INICIALS=/root/contrasenyes-inicials.txt
+apunta() { echo "$(date '+%F %T') $1" >> "$LOG"; }
+[ -r "${1:-}" ] || { echo "Falta el fitxer: comptes.sh usuaris.csv"; exit 1; }
+
+tail -n +2 "$1" | tr -d '\r' | while IFS=, read -r accio usuari nom grup || [ -n "$accio" ]; do
   case "$accio" in
     alta)
+      if id "$usuari" &>/dev/null; then apunta "JA EXISTEIX $usuari"; continue; fi
       getent group "$grup" >/dev/null || groupadd "$grup"
-      if id "$usuari" &>/dev/null; then echo "$(date +%F\ %T) JA EXISTEIX $usuari" >> "$LOG"; continue; fi
-      useradd -m -s /bin/bash -c "$nom" -G "$grup" "$usuari"
+      if ! useradd -m -s /bin/bash -c "$nom" -G "$grup" "$usuari"; then apunta "ERROR $usuari"; continue; fi
       pass=$(openssl rand -base64 12)
       echo "$usuari:$pass" | chpasswd
       chage -d 0 "$usuari"
-      echo "$usuari:$pass" >> /root/contrasenyes-inicials.txt
-      echo "$(date +%F\ %T) ALTA $usuari ($grup)" >> "$LOG" ;;
+      echo "$usuari:$pass" >> "$INICIALS"
+      apunta "ALTA $usuari ($grup)" ;;
     baixa)
-      usermod -L -e 1 "$usuari" && echo "$(date +%F\ %T) BAIXA $usuari (bloquejat)" >> "$LOG" ;;
+      if usermod -L -e 1 "$usuari"; then apunta "BAIXA $usuari (bloquejat)"; else apunta "ERROR $usuari"; fi ;;
   esac
 done
-chmod 600 /root/contrasenyes-inicials.txt
 ```
 
 ```bash
 sudo bash /usr/local/sbin/comptes.sh usuaris.csv
 sudo tail /var/log/comptes.log
 ```
+
+- `tr -d '\r'` treu el caràcter que Windows afegeix al final de cada línia. Sense això, el grup surt malament.
+- `|| [ -n "$accio" ]` fa que també es llegeixi l'última línia si no acaba amb un salt de línia.
+- Si `useradd` falla, el registre diu `ERROR` i no `ALTA`.
 
 **Per què la baixa bloqueja i no esborra.** En una empresa, quan algú marxa primer es **bloqueja** el compte (`usermod -L -e 1`): així no pot entrar, però es conserven els fitxers per si cal recuperar-ne res. Esborrar-lo (`userdel -r`) és un pas posterior.
 
