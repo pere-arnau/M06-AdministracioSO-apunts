@@ -30,7 +30,7 @@ La xarxa del PR2 està dividida en **zones** (Red, Green, Orange, Blue). La zona
 |---|---|---|
 | **Green** (LAN) | Equips i servidors interns, UDG | A tot arreu |
 | **Orange** (DMZ) | Zentyal, nginx | Només a fora (Red). Cap a la Green, cal un forat |
-| **Blue** (Wi-Fi) | Dispositius sense fil | Enlloc, sense *Blue Access* |
+| **Blue** (Wi-Fi) | Dispositius sense fil | Enlloc, sense *Blue Access*. Cap a la Green, cal un forat |
 | **Red** (fora) | L'aula i la xarxa del pfSense | Enlloc, sense redirecció de port |
 
 L'Orange tampoc no pot fer servir el DNS ni el DHCP de l'IPFire.
@@ -66,7 +66,7 @@ L'Orange tampoc no pot fer servir el DNS ni el DHCP de l'IPFire.
 
 | Servei | Prova |
 |---|---|
-| Correu | Thunderbird: IMAP 993 (SSL/TLS) i SMTP 587 (STARTTLS). Windows → Linux, Linux → Windows i un altre grup |
+| Correu | Thunderbird, *Configura manualment*: IMAP 993 (SSL/TLS) i SMTP 587 (STARTTLS). Windows → Linux, Linux → Windows i un altre grup. Capçaleres amb **Ctrl+U** |
 | Webmail | `https://mail.grupX.lan/SOGo` des dels dos sistemes: hi ha els mateixos correus |
 | Jabber | Una conversa entre un Windows i un Linux (per exemple, amb Gajim) |
 
@@ -100,6 +100,7 @@ L'Orange tampoc no pot fer servir el DNS ni el DHCP de l'IPFire.
 | *Connection refused* | El paquet arriba, però el servei no escolta: `ss -tlnp` |
 | Des de l'Orange no es resolen noms | L'Orange no pot fer servir el DNS de l'IPFire: cal un DNS propi o una regla |
 | Un grup no arriba a un altre | La ruta o l'ACL del router |
+| Reps correu i no en pots enviar | El servidor de sortida: 587, STARTTLS i usuari |
 
 Per veure què descarta l'IPFire: *Logs → Firewall Logs*.
 

@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Comprovar que els sistemes de les diferents zones de l'IPFire (Red, Green, Orange i Blue) i dels altres grups es veuen quan s'han de veure i no es veuen quan no toca, i resoldre i registrar les incidències (rutes, NAT, redirecció de ports, forats de la DMZ, ACL).
 
-**Què demana la rúbrica:** *Comprova la interconnectivitat dels diferents nodes de la xarxa de la infraestructura informàtica de l'empresa. Resol els problemes de connectivitat apareguts en el desplegament i ús de la infraestructura.* (Proposta PR2: connectivitat entre sistemes diferents a les zones del tallafocs i entre grups, amb la resolució d'incidències.)
+**Què demana la rúbrica:** *Comprova la interconnectivitat dels diferents nodes de la xarxa de la infraestructura informàtica de l'empresa. Resol els problemes de connectivitat apareguts en el desplegament i ús de la infraestructura.* (Al PR2: connectivitat entre sistemes diferents a les zones del tallafocs i entre grups, amb la resolució d'incidències.)
 
 ### Què és
 
@@ -18,7 +18,7 @@ L'IPFire té quatre zones, i cada una té una **política per defecte**:
 |---|---|---|---|---|---|
 | **Green** (LAN) | Sí | — | Sí | Sí | Sí |
 | **Orange** (DMZ) | Sí | **No** (cal un *forat* o *pinhole*) | — | No | **No** (ni DNS ni DHCP) |
-| **Blue** (Wi-Fi) | No (cal *Blue Access*) | No | No | — | No |
+| **Blue** (Wi-Fi) | No (cal *Blue Access*) | No (cal un *forat*) | No (cal *Blue Access*) | — | No (cal *Blue Access*) |
 | **Red** (fora) | — | No (cal redirecció de port) | No (cal redirecció de port) | No | No |
 
 La idea és senzilla: **la zona de confiança (Green) pot anar a tot arreu; la resta només pot fer el que una regla li permeti**. La DMZ (Orange) té els servidors que es publiquen, i si un d'ells cau en mans d'un atacant, no ha de poder arribar a la LAN.
@@ -68,11 +68,25 @@ Una prova que **ha de fallar** també es fa i s'apunta: per exemple, des del Zen
 | *Connection refused* | El paquet arriba, però el servei no escolta | El servei (`ss -tlnp`, `Get-NetTCPConnection -State Listen`) |
 | Un grup no arriba a un altre | Ruta o **ACL** del router 1841 | Taula d'encaminament i ACL de l'MP de xarxes |
 
-Per veure què descarta l'IPFire, mira *Logs → Firewall Logs*: cada línia diu la zona d'origen, la de destinació i el port.
+Per veure què descarta l'IPFire, mira *Logs → Firewall Logs*: cada línia diu la zona d'origen, la de destinació i el port. Si el paquet **hi surt**, ha arribat al tallafocs i li falta una regla. Si **no hi surt**, s'ha perdut abans: mira les rutes.
+
+**Prova-ho a trossos**, i el primer que falla és el culpable:
+
+1. **Des del mateix servidor:** escolta? (`sudo ss -tlnp`)
+2. **Des d'una altra màquina de la mateixa zona:** hi arribo, sense passar pel tallafocs?
+3. **Des de l'altra zona:** hi arribo, passant-hi?
+
+**Quan obris un forat**, digues-ne les tres coses en veu alta: **un origen, una destinació i un port**. Després fes dues proves: la que fallava, que ja ha de passar, i una que ha de continuar tancada. La segona demostra que no has obert de més.
 
 #### 4. El registre d'incidències
 
-Cada problema, en una fila: **data, símptoma, prova que el demostra, causa, solució i prova que demostra que s'ha resolt**. És la part «resol els problemes» de la rúbrica: sense registre, només hi ha la meitat de la fila.
+Cada problema, en una fila: **data, símptoma, prova que el demostra, causa, solució i prova que demostra que s'ha resolt**. És la part «resol els problemes» de la rúbrica: sense registre, només hi ha la meitat de la fila. Un exemple *[FICTÍCIA]*:
+
+| Data | Símptoma | Prova | Causa | Solució | Prova que ja va |
+|---|---|---|---|---|---|
+| Setmana 6, 10:15 | Des de l'aula no s'obre el webmail | `Test-NetConnection` al 443: *False*. Al registre, paquet descartat a la RED | Falta la redirecció del 443 | 443 de la RED cap a `10.60.X.10` | *True*, i el 22 continua tancat |
+
+Apunta-la **el mateix dia**: al cap d'un mes ningú no recorda la prova.
 
 ### Com es comprova
 
