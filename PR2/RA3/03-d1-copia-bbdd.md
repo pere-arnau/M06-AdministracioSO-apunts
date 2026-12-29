@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Programar amb cron una còpia diària de la base de dades del PR2.1 (mysqldump) cap a l'NFS del TrueNAS, que guardi només les còpies dels últims dies (rotació), que deixi registre, i demostrar que una còpia es pot restaurar.
 
-**Què demana la rúbrica:** *Proposta PR2 (nova redacció; és el punt 10 de l'enunciat PR2.1): planifica la còpia periòdica de la BBDD (`mysqldump`) cap al TrueNAS amb cron, amb rotació i una prova de restauració.*
+**Què demana la rúbrica:** *Al PR2 (nova redacció; és el punt 10 de l'enunciat PR2.1): planifica la còpia periòdica de la BBDD (`mysqldump`) cap al TrueNAS amb cron, amb rotació i una prova de restauració.*
 
 ### Què és
 

@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Fer l'inventari de totes les tasques programades del PR2 (Linux i Windows): què fan, quan s'executen, amb quin compte, on deixen el registre i com es comprova que funcionen.
 
-**Què demana la rúbrica:** *Proposta PR2 (nova redacció): documenta les tasques programades del PR2: què fan, quan s'executen, amb quin compte i on deixen el registre.*
+**Què demana la rúbrica:** *Al PR2: documenta les tasques programades del PR2: què fan, quan s'executen, amb quin compte i on deixen el registre.*
 
 ### Què és
 

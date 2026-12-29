@@ -4,7 +4,7 @@
 
 Guia de consulta del CFGS ASIX (curs 2026-27). La RA3 del PR2 tracta l'**automatització amb seguretat**: qui pot programar tasques i amb quin compte s'executen, la **còpia de la base de dades** del PR2.1 cap al TrueNAS amb rotació i prova de restauració, l'**alta i baixa de comptes** a Linux a partir d'un fitxer, les **eines gràfiques** de planificació a Linux i a Windows, i la documentació de totes les tasques. El que ja es va fer al PR1 (apagada del Proxmox, Vagrant, còpies de les màquines) no es repeteix. **No substitueix la rúbrica oficial ni les indicacions del professorat.**
 
-Versió 1.2 · 29/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA3_Guia.pdf`](pdf/PR2_M06_RA3_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
+Versió 1.3 · 29/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA3_Guia.pdf`](pdf/PR2_M06_RA3_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
 
 > **Rúbrica.** Aquesta guia segueix la rúbrica del PR2 aprovada el 29/12/2026 (6 files, 18 punts).
 

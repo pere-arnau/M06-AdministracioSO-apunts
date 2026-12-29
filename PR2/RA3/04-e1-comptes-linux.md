@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Donar d'alta molts usuaris alhora en un Linux del PR2 a partir d'un fitxer (newusers, chpasswd o un guió), i donar-los de baixa de la mateixa manera, de forma repetible i segura.
 
-**Què demana la rúbrica:** *Proposta PR2 (fila nova, criteri e del currículum): automatitza l'alta i la baixa de comptes a Linux a partir d'un fitxer (`newusers` / `chpasswd` o un guió).*
+**Què demana la rúbrica:** *Al PR2 (fila nova, criteri e del currículum): automatitza l'alta i la baixa de comptes a Linux a partir d'un fitxer (`newusers` / `chpasswd` o un guió).*
 
 ### Què és
 

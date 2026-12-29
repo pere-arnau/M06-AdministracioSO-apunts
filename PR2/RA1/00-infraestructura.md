@@ -27,7 +27,7 @@ Al PR2 tornes a muntar un **controlador de domini** (WS1, ara en una VM del Prox
 | [i.1](04-i1-gpupdate-gpresult.md) | Forçar l'aplicació de les GPO i comprovar-ne el resultat, amb ordres i amb la consola |
 | [j.1](05-j1-documentacio.md) | Documentar el que és nou: UO, grups, delegació i GPO |
 
-Aquestes files segueixen la **proposta de rúbrica** que el professorat està validant. Si alguna canvia, la guia s'actualitzarà.
+Aquestes files són les de la rúbrica del PR2 d'aquest curs.
 
 ## Estructura d'exemple del PR2
 

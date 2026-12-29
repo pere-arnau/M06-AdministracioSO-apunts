@@ -140,9 +140,11 @@ A Linux tampoc no funcionen `Get-Service`, `Get-NetIPAddress` ni `Get-CimInstanc
 | El `catch` no captura l'error | Falta `-ErrorAction Stop` al cmdlet |
 | La finestra es tanca de seguida | Has fet servir `Show()` en lloc de `ShowDialog()` |
 | No troba la MAC de la porta d'enllaç | Falta el `ping` abans, o hi ha dues interfícies: mira la mètrica |
-| El guió no arrenca a Linux | Finals de línia `CRLF`: desa'l amb `LF` |
+| Els accents surten malament a la finestra | Desa el guió en UTF-8 **amb** BOM (PowerShell 5.1) |
+| El guió no arrenca a Linux | Finals de línia `CRLF` o BOM: desa'l amb `LF` i UTF-8 **sense** BOM |
 | `$IsWindows` és buit | L'has executat amb `powershell.exe` i no amb `pwsh` |
 | `Get-Help` no té exemples | Falta `Update-Help`, com a administrador |
+| `Get-Help` del teu guió només dona la sintaxi | Falta la línia en blanc entre `#!` i `<#` |
 
 ## Abans de lliurar
 

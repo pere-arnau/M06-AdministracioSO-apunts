@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Agafar un guió de Microsoft que funciona en mode consola, escriure una finestra de Windows Forms que demana els paràmetres i el crida, i mostrar el resultat a la finestra.
 
-**Què demana la rúbrica:** *Proposta PR2 (nova redacció): cerca un exemple del PowerShell Gallery o d'un repositori GitHub de Microsoft que funcioni en mode consola, indicant-ne l'enllaç, i l'adapta integrant-hi un frontend gràfic.*
+**Què demana la rúbrica:** *Al PR2: cerca un exemple del PowerShell Gallery o d'un repositori GitHub de Microsoft que funcioni en mode consola, indicant-ne l'enllaç, i l'adapta integrant-hi un frontend gràfic.*
 
 ### Què és
 

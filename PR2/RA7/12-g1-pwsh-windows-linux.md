@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Instal·lar PowerShell 7 (pwsh) a Windows i a l'Ubuntu del PR2, i fer que un mateix guió funcioni als dos sistemes, decidint què és portable i què depèn del sistema.
 
-**Què demana la rúbrica:** *Proposta PR2 (nova redacció): implanta el mateix guió a Windows i a Linux (PowerShell 7, `pwsh`).*
+**Què demana la rúbrica:** *Al PR2: implanta el mateix guió a Windows i a Linux (PowerShell 7, `pwsh`).*
 
 ### Què és
 
@@ -87,19 +87,23 @@ pwsh -File .\Get-InfoEquip.ps1                       # Windows
 chmod +x Get-InfoEquip.ps1 && ./Get-InfoEquip.ps1    # Linux (gràcies a la primera línia, #!)
 ```
 
-> **Final de línia.** Si escrius el guió a Windows i el copies a Linux, desa'l amb finals de línia **LF** (a VS Code, cantonada de baix a la dreta). Amb `CRLF`, la línia `#!` no funciona a Linux.
+> **Final de línia.** Si escrius el guió a Windows i el copies a Linux, desa'l amb finals de línia **LF** (a VS Code, cantonada de baix a la dreta). Amb `CRLF`, la línia `#!` no funciona a Linux: `/usr/bin/env: 'pwsh\r': No such file or directory`.
+
+> **Codificació.** Aquest fitxer es desa en **UTF-8 sense BOM**. El BOM és una marca invisible al principi del fitxer: Windows PowerShell 5.1 la necessita per llegir bé els accents, però a Linux no deixa reconèixer la línia `#!`. Com que aquest guió s'executa sempre amb `pwsh`, no li cal.
+
+> **Si hi afegeixes l'ajuda** ([i.1](14-i1-documentacio.md)), deixa **una línia en blanc** entre `#!/usr/bin/env pwsh` i `<#`. Si van enganxats, `Get-Help` no la troba.
 
 ### Com es comprova
 
 - `pwsh -Version` als dos sistemes.
-- El mateix fitxer executat a Windows i a Linux, amb les dues sortides.
+- El mateix fitxer executat a Windows i a Linux, amb les dues sortides. Per demostrar que és **el mateix**, compara'n l'empremta: `Get-FileHash` a Windows i `sha256sum` a Linux donen el mateix número.
 - L'explicació de què és portable i què no, i com ho resol el guió (`$IsWindows`).
 
 ### Errors habituals
 
 - Fer servir Windows Forms o `Get-Service` i esperar que funcioni a Linux.
 - Executar el guió amb `powershell.exe` (5.1) a Windows: `$IsWindows` no existeix i val buit.
-- Finals de línia `CRLF` a Linux.
+- Finals de línia `CRLF`, o BOM, a Linux.
 
 
 ---

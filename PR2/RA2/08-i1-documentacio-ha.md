@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Documentar quins processos formen el clúster del PR2, què fa cadascun, en quin ordre s'engeguen, de què depenen i com es relacionen els tres nodes.
 
-**Què demana la rúbrica:** *Proposta PR2 (nova redacció): documenta els processos del clúster HA, la seva funció i les dependències entre nodes.*
+**Què demana la rúbrica:** *Al PR2: documenta els processos del clúster HA, la seva funció i les dependències entre nodes.*
 
 ### Què és
 

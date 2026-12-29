@@ -4,9 +4,7 @@
 
 Guia de consulta del CFGS ASIX (curs 2026-27). La RA7 del PR2 tracta els **guions de PowerShell** per administrar sistemes: entendre i explicar el que escrius, **depurar-lo**, **llegir i adaptar** guions publicats per Microsoft, fer guions amb **finestra** (Windows Forms) per a la xarxa, la seguretat, l'Active Directory i la informació de l'equip, fer-ne la versió **no interactiva**, fer-los funcionar a **Windows i a Linux** amb PowerShell 7, fer servir l'**ajuda** i **documentar-los**. **No substitueix la rúbrica oficial ni les indicacions del professorat.**
 
-Versió 1.0 · 18/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA7_Guia.pdf`](pdf/PR2_M06_RA7_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
-
-> **Rúbrica en revisió.** Aquesta guia segueix la proposta de rúbrica del PR2 que el professorat està validant (13 files, 39 punts, el mateix total que ara). Si alguna fila canvia, la guia s'actualitzarà.
+Versió 1.1 · 29/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA7_Guia.pdf`](pdf/PR2_M06_RA7_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
 
 ## Índex
 
@@ -36,8 +34,8 @@ Els guions d'aquesta guia són **exemples** per entendre com es fa. Pots partir-
 
 ## Fonts
 
-- Proposta de rúbrica PR2 - M06 (RA7) i enunciat PR2.3 (punt 1, SSOO: automatització amb PowerShell i Windows Forms).
+- Rúbriques PR2 - M06 (RA7), la versió que teniu aquest curs, i enunciat PR2.3 (punt 1, SSOO: automatització amb PowerShell i Windows Forms).
 - Teoria Base 0374 (MP06), RA7.
 - Documentació oficial: Microsoft Learn (PowerShell, mòduls `NetConnection`, `NetTCPIP`, `ActiveDirectory`, `ScheduledTasks`, .NET `System.Windows.Forms`), PowerShell Gallery, nmap.org.
 
-Els guions s'han contrastat amb la documentació oficial, però **no s'han provat al laboratori**: prova'ls al teu entorn, primer en una màquina de proves.
+Tots els guions tenen la sintaxi comprovada, i els de la f.1 i la g.1 s'han executat amb PowerShell 7.4 en un Linux. **No s'ha provat res a Windows ni al laboratori**: prova'ls al teu entorn, primer en una màquina de proves.

@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Trobar un guió de configuració del sistema al PowerShell Gallery o en un repositori GitHub de Microsoft, descarregar-lo sense executar-lo, llegir-lo i explicar què fa i què canvia al sistema, pas a pas.
 
-**Què demana la rúbrica:** *Proposta PR2 (nova redacció): cerca un exemple de guió de configuració del sistema del PowerShell Gallery o d'un repositori GitHub de Microsoft, indicant-ne l'enllaç, i n'explica el funcionament.*
+**Què demana la rúbrica:** *Al PR2: cerca un exemple de guió de configuració del sistema del PowerShell Gallery o d'un repositori GitHub de Microsoft, indicant-ne l'enllaç, i n'explica el funcionament.*
 
 ### Què és
 

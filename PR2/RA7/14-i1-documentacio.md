@@ -67,6 +67,7 @@ Guardar els guions en un **repositori Git** del grup permet veure qui ha canviat
 
 ### Errors habituals
 
+- `Get-Help` només ensenya la sintaxi: el bloc no és al principi, o va enganxat a la línia `#!` (cal una línia en blanc).
 - Documentar només com s'instal·la, no com es fa servir.
 - Oblidar els requisits (administrador, RSAT, nmap, PowerShell 7).
 - Comentar cada línia òbvia i no explicar les parts difícils.

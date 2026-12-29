@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Programar amb el Programador de tasques de Windows (eina gràfica) l'execució periòdica de la versió no interactiva del guió que detecta si ha canviat la MAC de la porta d'enllaç, i comprovar-ne l'historial.
 
-**Què demana la rúbrica:** *Proposta PR2 (nova redacció de la g.2): programa amb el Programador de tasques (eina gràfica) l'execució periòdica del guió de canvi de MAC i en comprova l'historial.*
+**Què demana la rúbrica:** *Al PR2 (nova redacció de la g.2): programa amb el Programador de tasques (eina gràfica) l'execució periòdica del guió de canvi de MAC i en comprova l'historial.*
 
 ### Què és
 

@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Instal·lar en un Linux del PR2 una eina gràfica per gestionar les tasques programades (per exemple, el mòdul de tasques de Webmin), programar-hi una tasca, i comprovar que el que es fa a l'eina gràfica és el mateix que hi ha a cron.
 
-**Què demana la rúbrica:** *Proposta PR2 (fila nova, criteri f del currículum): instal·la i configura una eina gràfica de planificació a Linux (per exemple, Zeit o el mòdul de cron de Webmin).*
+**Què demana la rúbrica:** *Al PR2 (fila nova, criteri f del currículum): instal·la i configura una eina gràfica de planificació a Linux (per exemple, Zeit o el mòdul de cron de Webmin).*
 
 ### Què és
 

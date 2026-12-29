@@ -6,7 +6,7 @@
 
 > **Què has de saber:** Convertir el guió de la MAC de la e.2 en una versió sense finestres que rep les dades com a paràmetres, escriu un registre i acaba amb un codi de sortida, i provar-la en els tres casos (sense canvi, amb canvi i amb error).
 
-**Què demana la rúbrica:** *Proposta PR2 (nova redacció): crea i prova la versió no interactiva del guió de canvi de MAC (sense finestres, amb paràmetres, registre a fitxer i codi de sortida). La programació periòdica es fa a la RA3 (g.1).*
+**Què demana la rúbrica:** *Al PR2: crea i prova la versió no interactiva del guió de canvi de MAC (sense finestres, amb paràmetres, registre a fitxer i codi de sortida). La programació periòdica es fa a la RA3 (g.1).*
 
 ### Què és
 
