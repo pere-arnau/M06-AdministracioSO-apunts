@@ -18,9 +18,13 @@ L'eina ha canviat amb les versions:
 |---|---|---|
 | 20.04 i anteriors | **vino** | VNC (port 5900) |
 | 22.04 | **gnome-remote-desktop** | RDP (3389), amb una opció per activar VNC (5900) |
-| 24.04 | **gnome-remote-desktop** | RDP (3389). VNC es pot activar amb `grdctl` |
+| 24.04 | **gnome-remote-desktop** | **Només RDP** (3389). Ja no porta VNC |
 
-> Al PR2 el **xrdp** ([d.1](05-d1-xrdp.md)) farà servir el port 3389. Per no barallar-se pel mateix port, aquí s'activa la compartició **per VNC al 5900**. És el que demana l'enunciat («SSH, VNC i RDP»).
+Mira primer quina versió tens: `lsb_release -rs`.
+
+> **Un port, un programa.** Al PR2 el **xrdp** ([d.1](05-d1-xrdp.md)) farà servir el port 3389. Per no barallar-se pel mateix port, la compartició de la 24.04 es mou al **3390**. A la 22.04 i la 20.04 pots fer servir el VNC, al 5900.
+
+> **Compte amb els tutorials.** Molts diuen que a la 24.04 el VNC s'activa amb `grdctl vnc enable`. Aquesta ordre hi ensenya l'ajuda i prou: el paquet d'Ubuntu 24.04 ve sense VNC. La versió anterior d'aquesta guia també ho deia.
 
 ### Com es fa al PR2 (Ubuntu 22.04 o 24.04)
 
@@ -31,26 +35,24 @@ L'eina ha canviat amb les versions:
 1. Activa **Compartició de l'escriptori**.
 2. Activa **Control remot** (si no, només es pot mirar).
 3. Posa un **nom d'usuari** i una **contrasenya** d'accés.
-4. A la 22.04, activa **Habilita el protocol VNC antic** (*legacy VNC protocol*).
+4. Només a la 22.04: activa **Habilita el protocol VNC antic** (*legacy VNC protocol*), que obre el 5900.
 
-#### 2. Amb ordres (per activar el VNC a la 24.04)
+#### 2. El port, amb ordres (24.04)
 
 ```bash
-grdctl status                                  # estat de l'RDP i del VNC
-grdctl rdp disable                             # deixem el 3389 per al xrdp
-grdctl vnc enable
-grdctl vnc set-auth-method password
-grdctl vnc set-password                        # màxim 8 caràcters (limitació del VNC)
-grdctl vnc disable-view-only                   # permet controlar, no només mirar
-systemctl --user restart gnome-remote-desktop
-ss -tlnp | grep 5900
+grdctl rdp set-port 3390                       # deixem el 3389 per al xrdp
+systemctl --user restart gnome-remote-desktop  # perquè agafi el canvi
+grdctl status                                  # activada, port i si es pot controlar
+ss -tlnp | grep 339                            # qui escolta
 ```
+
+A `grdctl status` has de veure, a l'apartat RDP, `Status: enabled`, `Port: 3390` i `View-only: no`.
 
 > Les ordres `grdctl` s'executen amb **l'usuari que té la sessió oberta**, sense `sudo`: la compartició és de la seva sessió.
 
-#### 3. Obrir el port a l'IPFire
+A la 22.04, amb el VNC activat, apaga l'RDP de la compartició amb `grdctl rdp disable`, per deixar el 3389 al xrdp, i comprova el 5900 amb `ss -tlnp | grep 5900`.
 
-Igual que a l'[a.2](02-a2-ssh-des-de-windows.md), amb una regla de *port forwarding* TCP 5900 cap a 10.50.X.10, i el 5900 permès a la regla WAN del pfSense.
+La connexió des de Windows es fa a la [g.1](08-g1-vnc-des-de-windows.md), per VNC. A la 24.04 hi farà falta un programa més, i allà hi ha com es posa.
 
 #### Si encara teniu Ubuntu 20.04 (vino)
 
@@ -59,14 +61,15 @@ Igual que a l'[a.2](02-a2-ssh-des-de-windows.md), amb una regla de *port forward
 ### Com es comprova
 
 - Captura de la configuració amb la compartició activada, el control remot i l'autenticació per contrasenya.
-- `grdctl status` i `ss -tlnp | grep 5900` a UDG.
+- `grdctl status` i `ss -tlnp` a UDG, i una frase que digui **quina versió** d'Ubuntu és, **quin protocol** fa servir i **per quin port** (24.04: RDP, 3390; 22.04 i 20.04: VNC, 5900).
 - La prova de connexió des de Windows és la [g.1](08-g1-vnc-des-de-windows.md).
 
 ### Errors habituals
 
 - La compartició només funciona **amb la sessió oberta i desbloquejada** a UDG. Si la pantalla es bloqueja, molts clients es queden en negre.
 - Activar-la amb un usuari i executar `grdctl` amb un altre (o amb `sudo`).
-- Deixar l'RDP de gnome-remote-desktop i el xrdp alhora al 3389: un dels dos no arrenca.
+- Deixar la compartició i el xrdp alhora al 3389: el segon no arrenca.
+- Dir només «compartició activada», sense el protocol ni el port.
 
 
 ---

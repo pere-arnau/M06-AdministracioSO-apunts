@@ -37,7 +37,7 @@ L'IPFire **no** té gestió d'usuaris a la interfície web: només hi ha l'usuar
 - **SSH:** activa'l (*System → SSH Access*) només amb **clau pública**, i posa la clau de cada persona a `/root/.ssh/authorized_keys` amb un comentari amb el seu nom (`ssh-ed25519 AAAA… anna.garcia`). Al registre (`/var/log/messages`) es veu quina clau ha entrat.
 - **Web:** l'usuari `admin` es comparteix. Documenta-ho com a limitació del producte.
 
-> **Pendent de confirmar amb el professorat:** la rúbrica proposada demana administradors addicionals també a l'IPFire. Com que l'IPFire no en permet, aquí es demana l'alternativa amb claus per persona i la justificació.
+> **Què s'accepta a l'IPFire:** la rúbrica demana administradors addicionals també aquí. Com que l'IPFire no en permet, es demana l'alternativa: una clau per persona, i la limitació documentada (decidit el 18/12/2026).
 
 ### Com es comprova
 
