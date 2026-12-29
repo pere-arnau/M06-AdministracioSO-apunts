@@ -15,25 +15,26 @@ Al PR1 vas **explicar** quins fluxos anaven xifrats. Al PR2 ho has de **demostra
 | Protocol | Què es veu a la captura |
 |---|---|
 | SSH (22) | La versió (`SSH-2.0-OpenSSH_…`) i la negociació de claus. Després, tot xifrat |
-| RDP amb TLS (3389) | La negociació TLS (*Client Hello*, certificat). Després, tot xifrat |
+| RDP amb TLS (3389) | La salutació, on pot sortir el **nom d'usuari** (`mstshash=remot`), i la negociació TLS (*Client Hello*, *Server Hello*). Després, tot xifrat |
 | VNC sense TLS (5900) | La versió (`RFB 003.008`), el tipus d'autenticació i, després, les **tecles** i el ratolí (*KeyEvent*, *PointerEvent*) i la imatge |
 
 La contrasenya del VNC clàssic no viatja en clar (és un repte DES), però és **feble** i tota la resta sí que va en clar. Per això el VNC s'ha de fer passar per un **túnel SSH** o fer servir TLS.
 
 ### Com es fa al PR2
 
-A UDG, mentre et connectes des de l'aula amb cada protocol:
+**Primer engega la captura i després connecta't.** Si et connectes abans, Wireshark no veu la salutació del VNC i no sap traduir les tecles. A UDG:
 
 ```bash
 sudo tcpdump -i any -nn -w /tmp/remot.pcap 'port 22 or port 3389 or port 5900'
+# ara, connecta't des de l'aula per SSH, RDP i VNC, i escriu un text inventat a cadascun
 # Ctrl+C quan acabis
 ```
 
 Obre `remot.pcap` amb **Wireshark** (a UDG o copiant-lo per `scp`):
 
 - Filtre `ssh`: es veu el protocol i després *Encrypted packet*.
-- Filtre `tls` o `tcp.port==3389`: *Client Hello*, *Certificate* i després *Application Data*.
-- Filtre `vnc`: es veuen els missatges RFB. A *Key event* hi ha cada tecla que has premut (per exemple, el que has escrit al terminal remot).
+- Filtre `tls` o `tcp.port==3389`: *Client Hello*, *Server Hello* i després *Application Data*. El *Certificate* no hi surt si la connexió va amb TLS 1.3, perquè ja viatja xifrat: no és cap error.
+- Filtre `vnc`: es veuen els missatges RFB. Amb `vnc.client_message_type == 4` queden només les tecles (*Key Event*): hi pots llegir, lletra per lletra, el que has escrit.
 
 Sense Wireshark: `sudo tcpdump -i any -nn -A port 5900 | head -50` mostra `RFB 003.008` en clar.
 
@@ -44,7 +45,7 @@ ssh -L 5901:localhost:5900 usuari@10.30.X.254     # al Windows de l'aula
 # i el client VNC es connecta a localhost:5901
 ```
 
-Torna a capturar: ara el trànsit del VNC va **dins** de l'SSH (port 22) i ja no es veu.
+Torna a capturar: ara el trànsit del VNC va **dins** de l'SSH (port 22) i ja no es veu. El 5900 encara surt, però només de `127.0.0.1` a `127.0.0.1`: és dins d'UDG, i no ha passat per cap cable.
 
 ### Com es comprova
 
@@ -55,6 +56,7 @@ Torna a capturar: ara el trànsit del VNC va **dins** de l'SSH (port 22) i ja no
 ### Errors habituals
 
 - Capturar a la interfície equivocada (a UDG, `-i any` evita el problema).
+- Engegar la captura quan el VNC ja està connectat: no surten les tecles.
 - Ensenyar la captura sense explicar-la.
 - Deixar al document una captura amb contrasenyes o dades reals.
 

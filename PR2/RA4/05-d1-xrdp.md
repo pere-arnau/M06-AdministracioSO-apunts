@@ -55,7 +55,7 @@ I sobretot: **el mateix usuari no pot tenir la sessió oberta a la pantalla de U
 
 - Pantalla negra o la connexió es tanca en entrar: l'usuari té la sessió oberta a la pantalla de UDG.
 - El certificat TLS no es pot llegir (`xrdp` fora del grup `ssl-cert`): el client avisa d'error de seguretat.
-- Port 3389 ocupat per l'RDP de gnome-remote-desktop: `grdctl rdp disable` ([c.1](04-c1-compartir-escriptori.md)).
+- Port 3389 ocupat per la compartició integrada: mou-la amb `grdctl rdp set-port 3390` a la 24.04, o apaga'n l'RDP amb `grdctl rdp disable` a la 22.04 ([c.1](04-c1-compartir-escriptori.md)).
 - Finestres que demanen la contrasenya per «crear un dispositiu gestionat per color»: és una política de polkit. Es pot acceptar o cancel·lar, no impedeix treballar.
 
 

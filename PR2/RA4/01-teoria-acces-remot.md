@@ -44,10 +44,10 @@ A Windows, l'escriptori remot és sempre RDP. A Linux hi ha més opcions, i conv
 
 **Quina sessió?**
 
-- **Compartir l'escriptori:** veus **la mateixa sessió** que hi ha oberta a la pantalla. Serveix per donar suport a l'usuari que hi ha davant. A Ubuntu ho fa l'eina integrada: **vino** fins a la 20.04 i **gnome-remote-desktop** a partir de la 22.04.
+- **Compartir l'escriptori:** veus **la mateixa sessió** que hi ha oberta a la pantalla. Serveix per donar suport a l'usuari que hi ha davant. A Ubuntu ho fa l'eina integrada: **vino** fins a la 20.04 (VNC) i **gnome-remote-desktop** a partir de la 22.04 (RDP; a la 22.04 també pot fer VNC, a la 24.04 ja no).
 - **Sessió nova:** el servidor crea una sessió gràfica **només per a tu**, encara que no hi hagi ningú davant de la màquina. A Ubuntu ho fa **xrdp** (o, a la 24.04, l'*inici de sessió remot* de gnome-remote-desktop).
 
-Dos serveis no poden escoltar al mateix port. Si l'eina integrada fa servir RDP al 3389, el xrdp no hi pot escoltar. Al PR2 es reparteixen: **xrdp al 3389** i la **compartició per VNC al 5900**.
+Dos serveis no poden escoltar al mateix port. Si l'eina integrada fa servir RDP al 3389, el xrdp no hi pot escoltar. Al PR2 es reparteixen: **xrdp al 3389**, la **compartició integrada per RDP al 3390** (a la 24.04) i el **VNC al 5900**.
 
 ### 3. Claus SSH des de Windows
 
@@ -74,11 +74,11 @@ Una **captura de trànsit** desa els paquets que passen per una interfície. Amb
 sudo tcpdump -i any -nn -w captura.pcap port 5900
 ```
 
-En una connexió **xifrada** només es pot llegir la negociació inicial (la versió del protocol, el certificat). En una **sense xifrar** es veuen les dades: al VNC, cada **tecla** que es prem. La solució habitual per al VNC és un **túnel SSH** (`ssh -L`, que ja vas fer servir al PR1): el VNC viatja dins de l'SSH i queda xifrat.
+En una connexió **xifrada** només es pot llegir la negociació inicial (la versió del protocol i, a l'RDP, de vegades el nom d'usuari). En una **sense xifrar** es veuen les dades: al VNC, cada **tecla** que es prem. La solució habitual per al VNC és un **túnel SSH** (`ssh -L`, que ja vas fer servir al PR1): el VNC viatja dins de l'SSH i queda xifrat.
 
 ### Per saber-ne més
 
-- Ubuntu Desktop: *Share your desktop* i *Remote desktop* (ajuda de GNOME); `man grdctl`.
+- Ubuntu Desktop: *Share your desktop* i *Remote desktop* (ajuda de GNOME); `man grdctl`; `man x11vnc`.
 - xrdp: documentació del projecte (github.com/neutrinolabs/xrdp).
 - PuTTY: manual de PuTTYgen i Pageant.
 - IPFire: *Firewall Rules* i *Port forwarding* (wiki.ipfire.org). pfSense: *Firewall Rules* i *Interfaces* (docs.netgate.com).

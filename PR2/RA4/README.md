@@ -4,9 +4,9 @@
 
 Guia de consulta del CFGS ASIX (curs 2026-27). La RA4 del PR2 tracta l'**accés remot a una màquina que és darrere de dos tallafocs**: l'Ubuntu Desktop de la zona Green de l'IPFire, administrat des de l'ordinador de l'aula per **SSH** (amb contrasenya i amb clau), **VNC** (escriptori compartit) i **RDP** (xrdp), amb comptes d'administrador nominals i la demostració de quines connexions van xifrades. El que ja es va fer al PR1 (túnels, claus amb Ansible, RSAT, sessions simultànies al WS1) no es repeteix. **No substitueix la rúbrica oficial ni les indicacions del professorat.**
 
-Versió 1.0 · 18/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA4_Guia.pdf`](pdf/PR2_M06_RA4_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
+Versió 1.2 · 29/12/2026 · També la tens en PDF: [`pdf/PR2_M06_RA4_Guia.pdf`](pdf/PR2_M06_RA4_Guia.pdf) · Resum: [`RESUM.md`](RESUM.md)
 
-> **Rúbrica en revisió.** Aquesta guia segueix la proposta de rúbrica del PR2 que el professorat està validant (8 files, 24 punts). Si alguna fila canvia, la guia s'actualitzarà.
+> **Rúbrica.** Aquesta guia segueix la rúbrica del PR2 aprovada el 29/12/2026 (8 files, 24 punts).
 
 ## Índex
 
@@ -29,8 +29,8 @@ Comença per la [teoria](01-teoria-acces-remot.md) i el [context](00-infraestruc
 
 ## Fonts
 
-- Proposta de rúbrica PR2 - M06 (RA4) i enunciat PR2.2 (Fita 2, punt *Sistema d'accés remot dintre de la zona Green de l'IPFire*).
+- Rúbrica PR2 - M06 (RA4) i enunciat PR2.2 (Fita 2, punt *Sistema d'accés remot dintre de la zona Green de l'IPFire*).
 - Teoria Base 0374 (MP06), RA4 (*Administració remota*).
-- Documentació oficial: ajuda de GNOME i `grdctl` (gnome-remote-desktop), xrdp, PuTTY (PuTTYgen i Pageant), OpenSSH de Windows (Microsoft Learn), IPFire i pfSense (*Firewall rules*, *Port forwarding*), Wireshark.
+- Documentació oficial: ajuda de GNOME i `grdctl` (gnome-remote-desktop), `x11vnc`, xrdp, PuTTY (PuTTYgen i Pageant), OpenSSH de Windows (Microsoft Learn), IPFire i pfSense (*Firewall rules*, *Port forwarding*), Wireshark.
 
-Les ordres s'han contrastat amb la documentació oficial, però **no s'han provat al laboratori**: comprova-les al teu entorn i fes instantànies abans de les accions de risc.
+Les ordres s'han contrastat amb la documentació oficial. Les de Linux s'han provat en un Ubuntu 24.04 a part, sense l'escriptori GNOME. **No s'han provat al laboratori**, ni a Windows ni als tallafocs: comprova-les al teu entorn i fes instantànies abans de les accions de risc.
