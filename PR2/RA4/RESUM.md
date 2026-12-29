@@ -44,7 +44,7 @@ PC de l'aula (10.20.X.Y) → pfSense (WAN 10.20.X.254) → IPFire (RED 10.30.X.2
 | d.1 | Instal·lar xrdp (RDP 3389) | `systemctl status xrdp` · `ss -tlnp` |
 | e.1 | Connectar des de l'aula a UDG amb `mstsc` (xrdp) i gestionar la sessió | Escriptori remot obert · `who` · desconnectar i reconnectar |
 | f.2 | Administradors nominals a UDG (`sudo`), al pfSense (`admins`) i accés per clau nominal a l'IPFire | Entrada remota amb el compte nou · registre |
-| g.1 | Des de Windows, client VNC a l'escriptori compartit | Client connectat i la mateixa imatge a la consola del Proxmox |
+| g.1 | Des de Windows, client VNC (o RDP, al 3390) a l'escriptori compartit | Client connectat i la mateixa imatge a la consola del Proxmox |
 | h.1 | Captura de SSH, RDP i VNC; túnel SSH per al VNC | Wireshark: *Encrypted packet*, TLS, *Key Event* |
 
 ## Com es fa, pas a pas

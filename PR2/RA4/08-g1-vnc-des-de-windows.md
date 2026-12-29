@@ -30,6 +30,8 @@ x11vnc -rfbauth ~/.vnc/passwd -rfbport 5900 -forever -shared
 
 Ha de sortir `PORT=5900`. El terminal queda ocupat: si el tanques, s'acaba la compartició. S'atura amb Ctrl+C.
 
+> **També val per RDP.** A la 24.04 pots fer aquest apartat amb `mstsc` contra la compartició integrada de la [c.1](04-c1-compartir-escriptori.md): obre el port **3390** als tallafocs i connecta't a `10.30.X.254:3390`. El VNC et farà falta igualment per a la captura de l'[h.1](09-h1-xifratge-captura.md), i per això aquí s'explica amb VNC.
+
 #### 2. Obrir el port 5900
 
 Igual que a l'[a.2](02-a2-ssh-des-de-windows.md): a l'IPFire, una regla de *port forwarding* TCP 5900 cap a 10.50.X.10, i el 5900 permès a la regla WAN del pfSense.
@@ -43,9 +45,9 @@ Igual que a l'[a.2](02-a2-ssh-des-de-windows.md): a l'IPFire, una regla de *port
 
 ### Com es comprova
 
-- Captura del client VNC connectat, amb l'escriptori de UDG.
+- Captura del client VNC (o RDP) connectat, amb l'escriptori de UDG.
 - Captura de la consola de UDG al Proxmox **alhora**, on es veu el mateix: demostra que és la **mateixa sessió**.
-- A UDG, `ss -tnp | grep 5900` amb la connexió establerta.
+- A UDG, `ss -tnp | grep 5900` (o `3390`, per RDP) amb la connexió establerta.
 
 ### Errors habituals
 
