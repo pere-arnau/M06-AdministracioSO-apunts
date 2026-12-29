@@ -67,7 +67,7 @@ Es demostra amb `ss -tlnp`, `Test-NetConnection -Port` i una captura amb `tcpdum
 
 **Al WS1 (e.1 i e.2).** (1) Instal·la el rol. (2) Crea el port TCP/IP de la impressora de l'aula. (3) Crea `Aula-BN` i `Aula-Color` amb configuració o permisos **diferents**. (4) Comparteix-les i publica-les. (5) A *Seguretat*, dona **Imprimeix** a `G_Impressio` i treu-lo a *Tothom*. (6) Crea `PDF-Compartida` amb el controlador *Microsoft Print To PDF* i un **port que és un fitxer**, perquè un servidor no pot preguntar on s'ha de desar.
 
-**A US1 (d.1).** (1) Instal·la CUPS i CUPS-PDF i posa el teu usuari al grup `lpadmin`. (2) Obre la web a la xarxa del grup amb `cupsctl`. (3) Afegeix `Aula-CUPS` des de `https://us1…:631`. (4) Marca **Share This Printer** a totes dues.
+**A US1 (d.1).** (1) Instal·la CUPS i CUPS-PDF i posa el teu usuari al grup `lpadmin`. (2) Obre la web a la xarxa del grup amb `cupsctl`. (3) Afegeix `Aula-CUPS` des de `https://us1…:631`. (4) Marca **Share This Printer** a totes dues: la `PDF` es crea sense compartir.
 
 **Creuar els dos sistemes (h.1, h.2).**
 
@@ -77,7 +77,7 @@ Es demostra amb `ss -tlnp`, `Test-NetConnection -Port` i una captura amb `tcpdum
 | Cal | *Internet Printing Client* i un controlador **PostScript** | El paquet `smbclient` i un usuari que **només** pot imprimir |
 | Compte amb | `PDF` i `pdf` no són el mateix a l'adreça | La cua és *raw*: envia-hi fitxers **PDF**, no `.txt` |
 
-**Repartir-la per GPO (g.2).** WC1 ha de ser a la UO `Equips-Aula`. A la GPO: *Configuració de l'equip → Preferències → Tauler de control → Impressores → Impressora compartida*. Després, `gpupdate /force`, reinicia i comprova-ho amb un usuari normal.
+**Repartir-la per GPO (g.2).** WC1 ha de ser a la UO `Equips-Aula`. Crea la GPO i, al WS1, a *Administració d'impressió*: clic dret a `Aula-BN` → *Desplega amb la directiva de grup* → tria la GPO → marca *per equip* → **Afegeix**. Després, `gpupdate /force`, reinicia i comprova-ho amb un usuari normal.
 
 **Les tres configuracions de Windows (i.2).**
 
@@ -125,7 +125,9 @@ A la g.1 també cal fer-ho amb una **eina gràfica**: *Configuració → Impress
 | *Windows no es pot connectar a la impressora* | Falta el controlador al client: des de *PrintNightmare*, només el pot instal·lar un administrador |
 | La web de CUPS no s'obre des d'un altre equip | `cupsctl --remote-any` i el port 631 al tallafoc |
 | *Forbidden* a *Administration* | L'usuari no és del grup `lpadmin`, o falta `--remote-admin` |
-| El PDF de US1 no és a la teva carpeta | És a `/var/spool/cups-pdf/ANONYMOUS/` |
+| El PDF de US1 no és a la teva carpeta | És a `/var/spool/cups-pdf/ANONYMOUS/`, o a la carpeta `PDF` de l'usuari de US1 que es digui igual que tu |
+| *The printer or class is not shared* | Falta **Share This Printer** a aquella cua |
+| *Filter failed* en imprimir des d'UD1 | Has enviat un `.txt`: envia un PDF |
 | `lpinfo -v` no mostra `smb` | Falta el paquet `smbclient` |
 | *NT_STATUS_LOGON_FAILURE* · *ACCESS_DENIED* | Usuari o contrasenya incorrectes · falta el permís **Imprimeix** |
 | La impressora de la GPO no apareix | WC1 no és a la UO, o no l'has reiniciat |

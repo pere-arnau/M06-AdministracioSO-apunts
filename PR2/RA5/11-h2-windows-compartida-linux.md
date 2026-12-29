@@ -25,9 +25,11 @@ CUPS s'ha d'identificar al WS1. Crea a l'AD un usuari només per a això, per ex
 ```bash
 sudo apt install -y smbclient              # afegeix el backend smb de CUPS
 lpinfo -v | grep smb                       # «network smb»: el backend està disponible
+read -rs -p 'Contrasenya: ' P; echo        # la demana sense ensenyar-la, i no queda a l'historial
 sudo lpadmin -p WS1-PDF -E \
-  -v 'smb://svc_impressio:CONTRASENYA@GRUPX/ws1.grupX.xxx.yyy/PDF-Compartida' \
+  -v "smb://svc_impressio:$P@GRUPX/ws1.grupX.xxx.yyy/PDF-Compartida" \
   -m raw -L "WS1 · Windows Server" -o printer-is-shared=true
+unset P
 ```
 
 O a la web de CUPS: *Add Printer → Windows Printer via SAMBA* i el mateix URI.
@@ -47,7 +49,7 @@ Al WS1 apareix el PDF a `C:\Impressions\pdf-compartida.pdf`.
 
 ### Com es comprova
 
-- `lpstat -v WS1-PDF` amb l'URI `smb://` (pots tapar la contrasenya a la captura).
+- `lpstat -v WS1-PDF` amb l'URI `smb://`. CUPS n'amaga l'usuari i la contrasenya: és la captura bona per a la memòria.
 - La impressora **compartida** a US1: UD1 la pot fer servir (apartat [g.1](09-g1-linux-a-windows.md)).
 - El fitxer al WS1, amb la data i l'hora de la prova.
 
